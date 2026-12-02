@@ -1,0 +1,16 @@
+{
+  "schema": "archi.doc.artifact/1",
+  "artifact_id": "git:archimetrics:docs/document-context-engine/cadrage.md",
+  "project_id": "archimetrics",
+  "producer_id": "git",
+  "artifact_type": "git.markdown",
+  "title": "Document Context Engine : audit de l'existant et cadrage (AM-11)",
+  "location": { "path": "docs/document-context-engine/cadrage.md" },
+  "origin": { "repository": "JGrimbert/archimetrics", "commit": "a9721802f527397889400d41256dede25e85f057", "version": null },
+  "derived_from": [],
+  "content_hash": "sha256:75a786ea50bef4cc950d8674ce8ac3c3c77311d7d090862232742d620beecc4e",
+  "size_bytes": 27961,
+  "tokens": { "value": 6991, "measure": "estimé", "method": "caractères/4" },
+  "generated_at": null,
+  "freshness": "confirmé"
+}

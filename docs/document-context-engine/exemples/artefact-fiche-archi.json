@@ -1,0 +1,18 @@
+{
+  "schema": "archi.doc.artifact/1",
+  "artifact_id": "archi:archimetrics:lot/AM-13",
+  "project_id": "archimetrics",
+  "producer_id": "archi",
+  "artifact_type": "archi.fiche-lot",
+  "title": "AM-13 · Contrats du moteur documentaire",
+  "location": { "uri": "archi://lots/AM-13" },
+  "origin": { "repository": "archi", "commit": "90926ba15f5e64967a9307f2c7a4aba5d297d7a2", "version": null },
+  "derived_from": [
+    { "artifact_id": "git:archimetrics:docs/document-context-engine/cadrage.md", "content_hash": "sha256:75a786ea50bef4cc950d8674ce8ac3c3c77311d7d090862232742d620beecc4e" }
+  ],
+  "content_hash": "sha256:e846c38ea667481d1f981dc25eefe1777e83ba3889b6c750455c99b7bc2bcadf",
+  "size_bytes": 3676,
+  "tokens": { "value": 919, "measure": "estimé", "method": "caractères/4" },
+  "generated_at": null,
+  "freshness": "à vérifier"
+}

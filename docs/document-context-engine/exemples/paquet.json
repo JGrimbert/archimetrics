@@ -1,0 +1,59 @@
+{
+  "schema": "archi.doc.context-pack/1",
+  "engine_version": "archimetrics-documents 0.1.0",
+  "mission": { "project_id": "archimetrics", "lot": "AM-13", "objective": "Contrats du moteur documentaire" },
+  "profile": "lot",
+  "budget": {
+    "limit": 8000,
+    "estimated": { "value": 1559, "measure": "estimé", "method": "caractères/4" },
+    "measured": { "value": 1712, "measure": "réel", "method": "usage:api-modèle" }
+  },
+  "included": [
+    {
+      "passage": {
+        "schema": "archi.doc.passage/1",
+        "artifact_id": "archi:archimetrics:lot/AM-13",
+        "artifact_hash": "sha256:e846c38ea667481d1f981dc25eefe1777e83ba3889b6c750455c99b7bc2bcadf",
+        "section": [],
+        "lines": null,
+        "pointer": null,
+        "content_hash": "sha256:e846c38ea667481d1f981dc25eefe1777e83ba3889b6c750455c99b7bc2bcadf",
+        "tokens": { "value": 919, "measure": "estimé", "method": "caractères/4" }
+      },
+      "reason": "fiche du lot",
+      "explicit": true,
+      "freshness": "confirmé"
+    },
+    {
+      "passage": {
+        "schema": "archi.doc.passage/1",
+        "artifact_id": "git:archimetrics:docs/document-context-engine/cadrage.md",
+        "artifact_hash": "sha256:75a786ea50bef4cc950d8674ce8ac3c3c77311d7d090862232742d620beecc4e",
+        "section": ["5. Suite", "5.4 Ordre de construction et découpage en lots"],
+        "lines": [350, 364],
+        "pointer": null,
+        "content_hash": "sha256:5bbeaebf95092cdad9e00f8e8b83d654412515c29c05b73a24551e03b4ea1ba6",
+        "tokens": { "value": 640, "measure": "estimé", "method": "caractères/4" }
+      },
+      "reason": "résultat de recherche n° 1 (score 7.5)",
+      "explicit": false,
+      "freshness": "confirmé"
+    }
+  ],
+  "excluded": [
+    {
+      "passage": {
+        "schema": "archi.doc.passage/1",
+        "artifact_id": "archimetrics:archimetrics:metrics",
+        "artifact_hash": "sha256:4b5f447c3035686868ecbc1612d72bd2719b3e11a8c4b2f71f5dccdd29336e92",
+        "section": ["files"],
+        "lines": null,
+        "pointer": "/files",
+        "content_hash": "sha256:34ff45d1bb0c728f3e491a6cf049ba1efcccb3ae6251f6373d95b6335d13555a",
+        "tokens": { "value": 61200, "measure": "estimé", "method": "caractères/4" }
+      },
+      "reason": "budget"
+    }
+  ],
+  "overruns": []
+}

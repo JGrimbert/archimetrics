@@ -1,0 +1,10 @@
+{
+  "schema": "archi.doc.passage/1",
+  "artifact_id": "git:archimetrics:docs/document-context-engine/cadrage.md",
+  "artifact_hash": "sha256:75a786ea50bef4cc950d8674ce8ac3c3c77311d7d090862232742d620beecc4e",
+  "section": ["5. Suite", "5.4 Ordre de construction et découpage en lots"],
+  "lines": [350, 364],
+  "pointer": null,
+  "content_hash": "sha256:5bbeaebf95092cdad9e00f8e8b83d654412515c29c05b73a24551e03b4ea1ba6",
+  "tokens": { "value": 640, "measure": "estimé", "method": "caractères/4" }
+}

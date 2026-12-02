@@ -1,0 +1,16 @@
+{
+  "schema": "archi.doc.artifact/1",
+  "artifact_id": "archimetrics:archimetrics:metrics",
+  "project_id": "archimetrics",
+  "producer_id": "archimetrics",
+  "artifact_type": "archimetrics.metrics",
+  "title": "Relevé de métriques d'architecture (archimetrics.metrics/1)",
+  "location": { "path": ".archimetrics/metrics.json" },
+  "origin": { "repository": "JGrimbert/archimetrics", "commit": "a9721802f527397889400d41256dede25e85f057", "version": "archimetrics 0.1.0" },
+  "derived_from": [],
+  "content_hash": "sha256:4b5f447c3035686868ecbc1612d72bd2719b3e11a8c4b2f71f5dccdd29336e92",
+  "size_bytes": 412580,
+  "tokens": { "value": 103145, "measure": "estimé", "method": "caractères/4" },
+  "generated_at": "2026-12-02T23:10:00+01:00",
+  "freshness": "confirmé"
+}
