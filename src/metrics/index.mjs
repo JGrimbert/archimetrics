@@ -23,6 +23,8 @@ export const RULES = {
   nesting: 'Imbrication trop profonde',
   filesPerDir: 'Dossiers trop peuplés',
   docMaxLines: 'Docs de dossier trop longues',
+  docMaxBytes: 'Docs de dossier trop lourdes (octets)',
+  docChainBytes: 'Piles de docs trop lourdes (racine → dossier, octets)',
   docRequired: 'Dossiers sans doc',
   docLinks: 'Chemins morts dans les docs',
   cycles: "Cycles d'imports",

@@ -33,6 +33,20 @@ const normPath = (p) => {
   return out.join('/')
 }
 
+// La taille en octets des `docName` (D-121) : `docMaxBytes` par fichier ; `docChainBytes` sur la pile que Claude Code
+// charge en descendant l'arborescence, de la racine jusqu'au dossier inclus. Clé : le `docName` du dossier ; `chain` : la pile.
+export function docSizeViolations(L, docStats, violations) {
+  if (L.docMaxBytes) for (const d of docStats) if (d.bytes > L.docMaxBytes) violations.docMaxBytes.push({ key: d.file, value: d.bytes, limit: L.docMaxBytes })
+  if (!L.docChainBytes) return
+  const byDir = new Map(docStats.map((d) => [dirOf(d.file), d]))
+  for (const d of docStats) {
+    const chain = []
+    for (let dir = dirOf(d.file); ; dir = dirOf(dir)) { if (byDir.has(dir)) chain.unshift(byDir.get(dir)); if (dir === '.') break }
+    const value = chain.reduce((s, c) => s + c.bytes, 0)
+    if (value > L.docChainBytes) violations.docChainBytes.push({ key: d.file, value, limit: L.docChainBytes, chain: chain.map((c) => c.file) })
+  }
+}
+
 export function organisationMetrics(cfg, codeFiles, allFiles) {
   const L = cfg.limits
   const perDir = new Map()
@@ -52,16 +66,20 @@ export function organisationMetrics(cfg, codeFiles, allFiles) {
     return false
   }
 
+  // `docMaxBytes` et `docChainBytes` n'apparaissent que si leur seuil est posé : sans eux, les sorties restent celles d'avant.
   const violations = { filesPerDir: [], docMaxLines: [], docRequired: [], docLinks: [] }
+  if (L.docMaxBytes) violations.docMaxBytes = []
+  if (L.docChainBytes) violations.docChainBytes = []
   if (L.filesPerDir) for (const [d, n] of perDir) if (n > L.filesPerDir) violations.filesPerDir.push({ key: d, value: n, limit: L.filesPerDir })
 
   const docs = cfg.docName ? allFiles.filter((f) => f.split('/').pop() === cfg.docName) : []
   const docDirs = new Set(docs.map(dirOf))
   const docStats = []
   for (const doc of docs) {
-    const text = readFileSync(join(cfg.root, doc), 'utf8')
+    const buf = readFileSync(join(cfg.root, doc))
+    const text = buf.toString('utf8')
     const lines = text.split(/\r?\n/).length - (text.endsWith('\n') ? 1 : 0)
-    docStats.push({ file: doc, lines })
+    docStats.push({ file: doc, lines, bytes: buf.length })
     if (L.docMaxLines && lines > L.docMaxLines) violations.docMaxLines.push({ key: doc, value: lines, limit: L.docMaxLines })
     if (L.docLinks) {
       const base = dirOf(doc)
@@ -78,6 +96,7 @@ export function organisationMetrics(cfg, codeFiles, allFiles) {
       }
     }
   }
+  docSizeViolations(L, docStats, violations)
   if (L.docRequiredFrom) for (const [d, n] of perDir) if (n >= L.docRequiredFrom && !docDirs.has(d)) violations.docRequired.push({ key: d, value: n, limit: L.docRequiredFrom })
   for (const k of Object.keys(violations)) violations[k].sort((a, b) => (b.value ?? 0) - (a.value ?? 0) || a.key.localeCompare(b.key))
 
@@ -86,7 +105,7 @@ export function organisationMetrics(cfg, codeFiles, allFiles) {
     dirs: perDir.size,
     maxFilesPerDir: counts.length ? Math.max(...counts) : 0,
     crowded: [...perDir].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([dir, n]) => ({ dir, files: n })),
-    docs: { count: docs.length, totalLines: docStats.reduce((s, d) => s + d.lines, 0), longest: docStats.sort((a, b) => b.lines - a.lines).slice(0, 10) },
+    docs: { count: docs.length, totalLines: docStats.reduce((s, d) => s + d.lines, 0), longest: docStats.sort((a, b) => b.lines - a.lines).slice(0, 10).map(({ file, lines }) => ({ file, lines })) },
     violations,
   }
 }

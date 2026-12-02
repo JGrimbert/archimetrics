@@ -106,6 +106,20 @@ node bin/archimetrics.mjs readme --root ../mon-projet --write README.md   # pose
 }
 ```
 
+### Taille des `CLAUDE.md` : `docMaxBytes` et `docChainBytes`
+
+Claude Code charge le `CLAUDE.md` du dossier où il travaille **et ceux de tous ses dossiers parents**. Deux seuils en
+octets, désactivés par défaut (`null`), gardent cette pile courte :
+
+| Seuil | Ce qui est mesuré | Violation (clé, puis champs) | Valeur conseillée |
+|---|---|---|---|
+| `docMaxBytes` | taille d'un `docName` | chemin du `docName` · `value`, `limit` | 2 048 |
+| `docChainBytes` | pour chaque dossier qui a un `docName`, somme des `docName` de la racine jusqu'à lui inclus | chemin du `docName` du dossier · `value`, `limit`, `chain` (chemins de la racine au dossier) | 6 144 |
+
+À poser par projet dans `archimetrics.config.json` :
+`"limits": { "docMaxBytes": 2048, "docChainBytes": 6144 }`. Les deux règles suivent le chemin commun (`check`, baseline,
+`diff`) : un écart déjà dans la baseline est toléré, un nouveau est ajouté.
+
 Un seuil à `null` désactive sa règle. Sans configuration, archimetrics **découvre** l'essentiel seul (zero config, voir
 ci-dessous) : on ne déclare que ce qu'il ne peut pas deviner, ou pour le corriger.
 

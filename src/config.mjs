@@ -37,6 +37,8 @@ export const DEFAULTS = {
     nesting: 5,           // imbrication des structures de contrôle dans une fonction
     filesPerDir: 40,      // fichiers de code directs d'un dossier (tests à part)
     docMaxLines: 200,     // lignes d'un fichier de doc de dossier (`docName`)
+    docMaxBytes: null,    // octets d'un `docName` (conseillé : 2048, D-121) ; null : règle désactivée
+    docChainBytes: null,  // octets des `docName` de la racine jusqu'à un dossier inclus (conseillé : 6144) ; null : désactivée
     docRequiredFrom: null, // à partir de combien de fichiers de code un dossier doit avoir son `docName` (null : jamais exigé)
     lcom: null,           // LCOM4 d'une classe (composantes de méthodes sans champ commun) ; null : rapporté, jamais bloquant
     cycles: true,         // un cycle d'imports entre fichiers est une violation
