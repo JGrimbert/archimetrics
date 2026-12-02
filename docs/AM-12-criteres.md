@@ -9,5 +9,5 @@
 - [x] Protocole reproductible (commits des sources, paramètres) et limites de la notation écrites
   — `mesure-initiale.md` § 2, § 4, § 5 ; scripts dans `mesures/annexe-scripts.md`.
 - [x] `node --test` vert (tests existants inchangés)
-  — 87/87 sur un clone local du bac (`bbb7370`) avec les `node_modules` du dépôt principal (même `package-lock.json`) ;
-  dans le bac même, rouge faute de `node_modules` (aucune installation faite). Aucun code ni test modifié.
+  — 87/87 dans le bac après `npm ci` (dépendances verrouillées de `package-lock.json`, `node_modules/` ignoré par Git ;
+  correction 1, la vérification avait échoué faute de `node_modules`). Aucun code ni test modifié.
