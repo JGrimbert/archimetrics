@@ -245,6 +245,20 @@ gardé tel quel (sans balises, le bloc est ajouté à la fin). Aucune date : deu
 fichier identique. **Sans `--ecrire`, rien n'est écrit.** Le dossier est relatif à `--root` s'il est donné, sinon au
 dossier courant ; la racine est `--root`, sinon le dépôt Git qui contient le dossier.
 
+## Inventaire documentaire : `archimetrics inventaire`
+
+```
+node bin/archimetrics.mjs inventaire                          # résumé par producteur et par fraîcheur
+node bin/archimetrics.mjs inventaire --archi ../archi --json  # avec fiches et décisions d'archi, liste JSON
+```
+
+Liste les artefacts documentaires au contrat `archi.doc.artifact/1` de trois producteurs : `git` (fichiers `.md`
+suivis par Git), `archimetrics` (relevés déjà écrits dans `.archimetrics/`) et `archi` (fiches `lots/*.md` et
+décisions d'un référentiel passé par `--archi`). Empreinte `sha256` après normalisation des fins de ligne ; un fichier
+modifié, supprimé ou illisible depuis le passage précédent passe `à vérifier`, sans être retiré. Sans LLM, sans réseau,
+sans base : seule écriture, le cache `.archimetrics/documents/inventaire.json`. Détails et limites :
+[`docs/document-context-engine/inventaire.md`](docs/document-context-engine/inventaire.md).
+
 ## Limites connues
 
 - Complexité cognitive approchée : ni sauts étiquetés ni récursion ; une fonction imbriquée est mesurée à part.
