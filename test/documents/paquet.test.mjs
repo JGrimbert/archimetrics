@@ -137,3 +137,17 @@ test('sélection explicite : artefact entier, lignes recoupées, pointeur ; iden
   assert.equal(pack.included.length, 0)
   assert.deepEqual(parseIds(' a, b ,,a '), ['a', 'b'])
 })
+
+test('remplissage continu (AM-19) : un résultat trop gros exclu pour budget n’arrête pas les suivants qui tiennent', () => {
+  const docs = { 'gros.md': `# Zorglub\n\nzorglub ${'mot '.repeat(300)}\n`, 'petit.md': '# Note\n\nzorglub\n' }
+  const opts = { mission: MISSION, engineVersion: ENGINE, query: 'zorglub', budget: 50 }
+  const a = assemble({ ...opts, entries: entriesOf(docs) })
+  const rankOf = (e) => Number(/n° (\d+)/.exec(e.reason)?.[1] ?? 0)
+  assert.deepEqual(a.pack.excluded.map((e) => [e.passage.artifact_id, e.reason]), [['git:factice:gros.md', 'budget']])
+  assert.deepEqual(ids(a.pack.included), ['petit.md:1-3'])
+  assert.equal(rankOf(a.pack.included[0]), 2, 'le rang 2 entre après le rang 1 exclu')
+  assert.ok(a.pack.budget.estimated.value <= 50)
+  assert.deepEqual(validateContextPack(a.pack).errors, [])
+  const b = assemble({ ...opts, entries: entriesOf(docs).reverse() })
+  assert.equal(JSON.stringify(b.pack), JSON.stringify(a.pack), 'déterministe')
+})

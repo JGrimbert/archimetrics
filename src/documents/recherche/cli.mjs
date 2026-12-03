@@ -1,4 +1,4 @@
-// COMMANDE `archimetrics chercher <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]` (AM-15) :
+// COMMANDE `archimetrics chercher [<requête>] [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]` (AM-15) :
 // la liste lisible (rang, score, document:lignes, raisons) ou le JSON des résultats `archi.doc.search-result/1`.
 
 import { validateSearchResult } from '../contrats/index.mjs'
@@ -41,18 +41,21 @@ export function formatResults(query, { results, unread, passages }) {
 
 /**
  * @param {string[]} argv arguments après `chercher`
- * @returns {number} code de sortie : 2 sans requête, 1 si un résultat ne passe pas le contrat
+ * @returns {number} code de sortie : 2 sans requête ni lot, 1 si un résultat ne passe pas le contrat ou si la fiche du
+ *   lot est introuvable (AM-19 : avec `--lot`, la requête est dérivée de la fiche, la requête donnée ajoutée)
  */
 export function runChercher(argv) {
-  const query = queryOf(argv)
-  if (!query) {
-    console.error('usage : archimetrics chercher <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]')
+  const given = queryOf(argv)
+  const lot = option(argv, 'lot')
+  if (!given && !lot) {
+    console.error('usage : archimetrics chercher <requête> | --lot <id> [<requête>] [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]')
     return 2
   }
   const max = Number.parseInt(option(argv, 'max') ?? '10', 10)
-  const run = search({ root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), depots: depotsOf(argv), lot: option(argv, 'lot'), query, max: Number.isFinite(max) ? max : 10 })
+  const run = search({ root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), depots: depotsOf(argv), lot, query: given, max: Number.isFinite(max) ? max : 10 })
   const invalid = run.results.flatMap((r) => validateSearchResult(r).errors)
-  if (argv.includes('--json')) console.log(JSON.stringify({ query, results: run.results, unread: run.unread, invalid }, null, 1))
-  else console.log(formatResults(query, run))
-  return invalid.length > 0 ? 1 : 0
+  if (run.ficheMissing) console.error(`⚠ fiche ${lot} introuvable dans l'inventaire (--archi ?) : requête non dérivée`)
+  if (argv.includes('--json')) console.log(JSON.stringify({ query: run.query, results: run.results, unread: run.unread, invalid, ...(lot ? { fiche: run.ficheMissing ? null : lot } : {}) }, null, 1))
+  else console.log(formatResults(run.query, run))
+  return invalid.length > 0 || run.ficheMissing ? 1 : 0
 }

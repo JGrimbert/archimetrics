@@ -1,7 +1,8 @@
 // LE PAQUET DE CONTEXTE D'UNE TÂCHE (`archimetrics contexte`, AM-8) : les cibles en entier, leurs voisins dans le graphe
 // (importés et importeurs, jusqu'à `profondeur`) réduits à leurs signatures et à leur JSDoc, les tests qui importent une
 // cible, et une estimation en jetons par section. Au-delà de `budget`, les voisins les plus lointains sont retirés les
-// premiers (à distance égale : le plus gros d'abord) ; les cibles ne sont jamais coupées. Lecture seule.
+// premiers (à distance égale : le plus gros d'abord) ; si les cibles seules dépassent encore (AM-19), leur corps est
+// réduit aux signatures, puis tronqué, en commençant par la dernière cible, jusqu'à tenir (`coupe.cibles`). Lecture seule.
 
 import { exportsOf, relPath, tokens } from './model.mjs'
 
@@ -41,9 +42,52 @@ function targetSection(model, t) {
     if (e.line) [a, b] = [e.docLine ?? e.line, e.endLine]
   }
   const texte = lines.slice(a - 1, b).join('\n')
-  const titre = t.symbol ? `${t.rel}#${t.symbol} (lignes ${a}-${b})` : `${t.rel} (entier)`
-  const rendu = `### ${titre}\n\n${fence(texte, f.ext)}\n`
-  return { chemin: t.rel, symbole: t.symbol, lignes: [a, b], texte, jetons: tokens(rendu), rendu }
+  return withText(model, { chemin: t.rel, symbole: t.symbol, lignes: [a, b] }, texte, null)
+}
+
+// Une section de cible pour un texte donné ; `note` (réduction) s'ajoute au titre.
+function withText(model, c, texte, note) {
+  const titre = (c.symbole ? `${c.chemin}#${c.symbole} (lignes ${c.lignes[0]}-${c.lignes[1]})` : `${c.chemin} (entier)`) + (note ? ` — ${note}` : '')
+  const rendu = `### ${titre}\n\n${fence(texte, model.byRel.get(c.chemin).ext)}\n`
+  return { chemin: c.chemin, symbole: c.symbole, lignes: c.lignes, texte, jetons: tokens(rendu), rendu }
+}
+
+// La cible réduite aux signatures et JSDoc de ses exports (du symbole visé seulement, s'il y en a un).
+function asSignatures(model, c) {
+  const exports = exportsOf(model.byRel.get(c.chemin)).filter((e) => !c.symbole || e.name === c.symbole)
+  return withText(model, c, exports.map(renderExport).join('\n\n') || '(aucun export)', 'réduite aux signatures (budget)')
+}
+
+// La cible tronquée : les premières lignes de son texte qui tiennent dans `room` jetons (au moins l'en-tête).
+function truncated(model, c, room) {
+  const lines = c.texte.split('\n')
+  const at = (k) => withText(model, c, [...lines.slice(0, k), `… (${lines.length - k} ligne(s) coupée(s))`].join('\n'), 'tronquée (budget)')
+  let [lo, hi] = [0, lines.length - 1]
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2)
+    if (at(mid).jetons <= room) lo = mid
+    else hi = mid - 1
+  }
+  return at(lo)
+}
+
+// Réduit les cibles de `excess` jetons : signatures d'abord, puis troncature, chaque fois depuis la dernière cible.
+function shrinkTargets(model, cibles, excess) {
+  const out = [...cibles]
+  const modes = cibles.map(() => null)
+  let left = excess
+  const steps = [['signatures', (c) => asSignatures(model, c)], ['tronquée', (c) => truncated(model, c, c.jetons - left)]]
+  for (const [mode, reduce] of steps) {
+    for (let i = out.length - 1; i >= 0 && left > 0; i--) {
+      const r = reduce(out[i])
+      if (r.jetons >= out[i].jetons) continue
+      left -= out[i].jetons - r.jetons
+      out[i] = r
+      modes[i] = mode
+    }
+  }
+  const reduites = cibles.flatMap((c, i) => (modes[i] ? [{ chemin: c.chemin, symbole: c.symbole, reduction: modes[i], jetonsRetires: c.jetons - out[i].jetons }] : []))
+  return { cibles: out, coupe: reduites.length ? { reduites, jetonsRetires: reduites.reduce((s, r) => s + r.jetonsRetires, 0) } : null }
 }
 
 // Les importeurs d'un fichier visé par symbole seulement : ceux qui importent l'un de ces symboles (ou tout le module).
@@ -111,7 +155,7 @@ function cut(voisins, fixed, budget) {
     retires.push({ chemin: v.chemin, distance: v.distance, jetons: v.jetons })
   }
   const profondeurGardee = voisins.reduce((m, v) => Math.max(m, v.distance), 0)
-  return { voisins, coupe: { budget, retires, profondeurGardee, tenu: total() <= budget } }
+  return { voisins, coupe: { budget, retires, profondeurGardee, tenu: total() <= budget, cibles: null } }
 }
 
 function associatedTests(model, targets) {
@@ -128,11 +172,17 @@ function associatedTests(model, targets) {
  * @param {{ profondeur?: number, budget?: number | null }} [opts]
  */
 export function buildPaquet(model, targets, { profondeur = 1, budget = null } = {}) {
-  const cibles = targets.map((t) => targetSection(model, t))
+  let cibles = targets.map((t) => targetSection(model, t))
   const tests = associatedTests(model, targets)
   const testsRendu = tests.length ? tests.map((t) => `- ${t.chemin}`).join('\n') + '\n' : '(aucun)\n'
   const fixed = cibles.reduce((s, c) => s + c.jetons, 0) + tokens(testsRendu)
   const { voisins, coupe } = cut(neighbours(model, targets, profondeur).map((n) => neighbourSection(model, n)), fixed, budget)
+  if (coupe && !coupe.tenu) {
+    const shrunk = shrinkTargets(model, cibles, fixed - budget)
+    cibles = shrunk.cibles
+    coupe.cibles = shrunk.coupe
+    coupe.tenu = cibles.reduce((s, c) => s + c.jetons, 0) + tokens(testsRendu) <= budget
+  }
   const jetons = { cibles: cibles.reduce((s, c) => s + c.jetons, 0), voisins: voisins.reduce((s, v) => s + v.jetons, 0), tests: tokens(testsRendu) }
   jetons.total = jetons.cibles + jetons.voisins + jetons.tests
   const inPaquet = new Set([...cibles, ...voisins].map((x) => x.chemin))
@@ -143,8 +193,9 @@ export function buildPaquet(model, targets, { profondeur = 1, budget = null } = 
 function cutText(coupe) {
   if (!coupe) return null
   const list = coupe.retires.map((r) => `${r.chemin} (distance ${r.distance}, ${r.jetons} jetons)`).join(', ')
-  const reste = coupe.tenu ? '' : ' — budget toujours dépassé : les cibles ne sont jamais coupées'
-  return `Coupé au budget de ${coupe.budget} jetons : voisins gardés jusqu'à la distance ${coupe.profondeurGardee} ; retirés : ${list}${reste}.`
+  const reduites = coupe.cibles ? ` ; cibles réduites (${coupe.cibles.jetonsRetires} jetons retirés) : ${coupe.cibles.reduites.map((r) => `${r.symbole ? `${r.chemin}#${r.symbole}` : r.chemin} (${r.reduction}, ${r.jetonsRetires} jetons)`).join(', ')}` : ''
+  const reste = coupe.tenu ? '' : ' — budget toujours dépassé : les en-têtes des cibles et la liste des tests seuls le dépassent'
+  return `Coupé au budget de ${coupe.budget} jetons : voisins gardés jusqu'à la distance ${coupe.profondeurGardee} ; retirés : ${list || '(aucun)'}${reduites}${reste}.`
 }
 
 export function paquetMarkdown(p) {

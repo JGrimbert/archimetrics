@@ -149,8 +149,34 @@ test("contexte : --profondeur étend le voisinage ; --budget coupe d'abord les p
   assert.match(paquetMarkdown(cut), /Coupé au budget de \d+ jetons : voisins gardés jusqu'à la distance 1 ; retirés : src\/c\.mjs \(distance 2/)
   const tiny = buildPaquet(model, t, { profondeur: 2, budget: 1 })
   assert.equal(tiny.voisins.length, 0)
-  assert.equal(tiny.coupe.tenu, false)
-  assert.equal(tiny.cibles.length, 1, 'les cibles ne sont jamais coupées')
+  assert.equal(tiny.coupe.tenu, false, 'les en-têtes seuls dépassent 1 jeton')
+  assert.equal(tiny.cibles.length, 1, 'la cible est réduite, jamais retirée (AM-19)')
+  assert.match(paquetMarkdown(tiny), /budget toujours dépassé : les en-têtes des cibles/)
+})
+
+test('contexte --budget (AM-19) : cibles seules au-delà du budget → signatures puis troncature depuis la dernière, coupe décrite', () => {
+  const root = fixture('coupe-cibles')
+  const model = loadModel(root)
+  const t = [resolveTarget(model, 'src/a.mjs'), resolveTarget(model, 'src/c.mjs')]
+  const full = buildPaquet(model, t)
+  assert.equal(full.coupe, null)
+  assert.equal(full.cibles[1].texte, FIXTURE['src/c.mjs'], 'sans budget : cibles entières')
+  const budget = full.jetons.cibles + full.jetons.tests - 20
+  const cut = buildPaquet(model, t, { budget })
+  assert.ok(cut.jetons.total <= budget && cut.coupe.tenu)
+  assert.equal(cut.voisins.length, 0)
+  assert.deepEqual(cut.coupe.cibles.reduites.map((r) => [r.chemin, r.reduction]), [['src/c.mjs', 'signatures']], 'la dernière cible d’abord')
+  assert.equal(cut.cibles[0].texte, full.cibles[0].texte, 'la première cible reste entière')
+  assert.match(cut.cibles[1].texte, /class Gamma \{\n {2}run\(n\)\n\}/, 'corps réduit aux signatures')
+  assert.equal(cut.coupe.cibles.jetonsRetires, full.jetons.cibles - cut.jetons.cibles)
+  const tight = buildPaquet(model, t, { budget: 60 })
+  assert.ok(tight.jetons.total <= 60 && tight.coupe.tenu)
+  assert.deepEqual(tight.coupe.cibles.reduites.map((r) => [r.chemin, r.reduction]), [['src/a.mjs', 'signatures'], ['src/c.mjs', 'signatures']])
+  const lower = tight.jetons.total - 3
+  const trunc = buildPaquet(model, t, { budget: lower })
+  assert.ok(trunc.jetons.total <= lower && trunc.coupe.tenu, 'signatures puis troncature')
+  assert.ok(trunc.coupe.cibles.reduites.some((r) => r.reduction === 'tronquée'))
+  assert.match(paquetMarkdown(trunc), /cibles réduites \(\d+ jetons retirés\) : .*tronquée/)
 })
 
 test('contexte --json : sortie stable (archimetrics.contexte/1), deux passages identiques', () => {

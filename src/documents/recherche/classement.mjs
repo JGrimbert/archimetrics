@@ -1,6 +1,6 @@
 // CLASSEMENT LEXICAL EXPLICABLE (AM-15) : chaque critère donne une raison `{ criterion, weight, value }` et le score
 // est la somme des `weight × value`. Termes de la requête par champ (BM25), références explicites (D-xxx, lot, #n),
-// bonus du lot visé. Égalités départagées par l'identifiant du passage ; doublons (même `content_hash`) fusionnés.
+// bonus du lot visé et du projet de sa fiche (AM-19). Égalités départagées par l'identifiant du passage ; doublons (même `content_hash`) fusionnés.
 // Résultats au contrat `archi.doc.search-result/1`. Pur : aucune lecture de fichier, aucun réseau, aucun LLM.
 
 import { SEARCH_RESULT_SCHEMA } from '../contrats/index.mjs'
@@ -11,6 +11,9 @@ import { referencePattern, splitReferences, tokenize } from './termes.mjs'
 /** Poids d'une référence explicite citée par la requête, et du lot visé (`--lot`). */
 export const REFERENCE_WEIGHT = 4
 export const LOT_WEIGHT = 2
+/** Poids et valeur du bonus au projet de la fiche (AM-19) : un passage déjà retenu dont le `project_id` est celui du lot. */
+export const PROJECT_WEIGHT = 2
+export const PROJECT_VALUE = 1
 /** Valeur d'une référence : 1 si elle désigne le document (titre, chemin, titres), 0,5 si le texte la cite. */
 export const IDENTITY_VALUE = 1
 export const CITED_VALUE = 0.5
@@ -45,6 +48,9 @@ function reasonsOf(index, doc, query) {
     const value = referenceValue(doc.entry, query.lot)
     if (value > 0) reasons.push({ criterion: `lot visé ${query.lot}`, weight: LOT_WEIGHT, value })
   }
+  if (query.project && reasons.length > 0 && doc.entry.artifact.project_id === query.project) {
+    reasons.push({ criterion: `projet du lot ${query.project}`, weight: PROJECT_WEIGHT, value: PROJECT_VALUE })
+  }
   return reasons
 }
 
@@ -68,12 +74,12 @@ function mergeDuplicates(hits) {
  * Classe des passages pour une requête.
  * @param {string} query texte de la requête
  * @param {{ artifact: object, passage: object, freshness: string }[]} entries passages (avec `text`) et leur artefact
- * @param {{ lot?: string|null, max?: number }} [opts]
+ * @param {{ lot?: string|null, project?: string|null, max?: number }} [opts] `project` : projet de la fiche du lot (bonus)
  * @returns {object[]} résultats `archi.doc.search-result/1`, rang 1 en tête
  */
-export function rank(query, entries, { lot = null, max = 10 } = {}) {
+export function rank(query, entries, { lot = null, project = null, max = 10 } = {}) {
   const { references, rest } = splitReferences(query)
-  const q = { terms: [...new Set(tokenize(rest))], references, lot }
+  const q = { terms: [...new Set(tokenize(rest))], references, lot, project }
   const index = buildIndex(entries)
   const hits = []
   for (const doc of index.docs) {

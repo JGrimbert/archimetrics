@@ -12,17 +12,18 @@
 //   archimetrics review    [<commit>|<a>..<b>] [--root .] [--out d] [--no-llm] [--allow-remote] …   revue d'un changement →
 //                          review.json (archimetrics.review/1) + review.md ; LLM local facultatif (src/review/cli.mjs)
 //   archimetrics contexte  <fichier|symbole|fichier#nom>... [--profondeur n] [--budget jetons] [--json] [--root .]
-//                          paquet de contexte d'une tâche : cibles en entier, voisins en signatures, tests associés, jetons
+//                          paquet de contexte d'une tâche : cibles en entier (coupées au budget), voisins en signatures, tests associés, jetons
 //   archimetrics claude-md [<dossier>] [--ecrire] [--root r]   partie calculée du CLAUDE.md du dossier (imprimée ; posée
 //                          entre balises avec --ecrire, texte manuel gardé) (src/contexte/cli.mjs)
 //   archimetrics inventaire [--root .] [--archi <dossier>] [--depot <dossier>]… [--json]   inventaire des artefacts
 //                          documentaires (archi.doc.artifact/1) : .md et code suivis, relevés, fiches et décisions d'archi,
 //                          dépôts liés lus sans écriture ; fraîcheur (src/documents/inventaire)
-//   archimetrics chercher  <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]   passages de
-//                          l'inventaire classés par score lexical explicable (archi.doc.search-result/1) (src/documents/recherche)
-//   archimetrics paquet    --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--archi <dossier>] [--depot <dossier>]… [--json | --texte]
+//   archimetrics chercher  <requête> | --lot <id> [<requête>] [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]   passages de
+//                          l'inventaire classés par score lexical explicable (archi.doc.search-result/1) ; --lot : requête dérivée de la fiche (src/documents/recherche)
+//   archimetrics paquet    [--requete <q>] [--lot <id>] [--inclure <id,…>] [--budget n] [--archi <dossier>] [--depot <dossier>]… [--json | --texte]
 //                          paquet de contexte budgété (archi.doc.context-pack/1) : sélection explicite gardée, exclusions
-//                          motivées, dépassements ; résumé, manifeste ou texte assemblé (src/documents/paquet)
+//                          motivées, dépassements ; --lot : requête et références de la fiche ; résumé, manifeste ou texte
+//                          assemblé (src/documents/paquet)
 // Options : --no-git (sans points chauds) ; --summary <fichier> (compte rendu Markdown du check, ex. $GITHUB_STEP_SUMMARY).
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'

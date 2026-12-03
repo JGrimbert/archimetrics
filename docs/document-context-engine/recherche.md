@@ -7,14 +7,23 @@ raison) et se rejoue (mêmes entrées, mêmes sources → même sortie, ordre co
 L'assemblage budgété d'un paquet de contexte est la partie 2 (AM-16).
 
 ```
-archimetrics chercher <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]
+archimetrics chercher <requête> | --lot <id> [<requête>] [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]
 ```
 
 Sans `--json` : une ligne par résultat (rang, score, `document:lignes` ou `document#pointeur`, ⚠ si la source n'est
 pas confirmée), le chemin de titres (`§ A › B`), puis les raisons sous la forme `critère poids×valeur + …`.
 Avec `--json` : `{ "query", "results": [...], "unread": [...], "invalid": [...] }` ; chaque résultat est au contrat
 `archi.doc.search-result/1` (AM-13), son passage au contrat `archi.doc.passage/1`, sans le texte. Code de sortie : 2
-sans requête, 1 si un résultat échouait au contrat, 0 sinon. `--max` vaut 10 par défaut.
+sans requête ni lot, 1 si un résultat échouait au contrat ou si la fiche du lot est introuvable, 0 sinon. `--max`
+vaut 10 par défaut.
+
+**Requête dérivée de la fiche (AM-19).** Avec `--lot <id>`, la requête est construite depuis la fiche inventoriée
+(`archi://lots/<id>`, donc avec `--archi`) : le champ `chantier:`, le premier paragraphe de `## Objectif` (jusqu'à la
+première ligne vide ou au titre suivant) et les chemins du `perimetre` (jokers ôtés : `src/a/**` → `src/a`,
+`test/*.test.mjs` → `test`), joints par une espace ; une requête donnée s'y **ajoute** (en fin), elle ne la remplace
+pas. La requête effective est rendue en tête de la liste lisible et dans le champ `query` du JSON (et de chaque
+résultat), avec `fiche` (l'identifiant, ou `null`). Fiche introuvable : avertissement sur la sortie d'erreur, requête
+donnée seule, code 1. Code : `src/documents/recherche/fiche.mjs`.
 
 La recherche lance l'inventaire **sans écrire son cache** (`runInventory({ write: false })`) : la fraîcheur reportée
 est celle constatée face au dernier `archimetrics inventaire`. `--depot` (répétable, AM-18) ajoute les artefacts et
@@ -65,6 +74,7 @@ résultat ; une requête qui ne trouve rien rend une liste vide.
 | `corps` | 1 | BM25 dans le texte du passage |
 | `référence X` | 4 | pour chaque référence explicite de la requête (`D-046`, `AM-15`, `#8`) : 1 si elle désigne le document (titre, chemin, titres), + 0,5 si le texte la cite |
 | `lot visé X` | 2 | avec `--lot X`, même valeur que ci-dessus pour X ; seulement sur un passage déjà retenu par un autre critère |
+| `projet du lot X` | 2 | valeur 1 (AM-19) : avec `--lot`, pour un passage dont le `project_id` est X, le `projet:` de la fiche ; seulement sur un passage déjà retenu par un autre critère (le bonus seul ne crée pas de résultat) |
 
 - **Termes** : la requête, références ôtées, est découpée sur tout ce qui n'est ni lettre ni chiffre puis sur les
   frontières camelCase (`getUserList` → `get user list`), mise en minuscules sans accents ; mots vides FR/EN et termes
@@ -113,7 +123,7 @@ Recopie adaptée en ESM, mention de la source en commentaire ; aucun import d'un
 ## Limites de la V1
 
 - Recherche exacte après normalisation : ni racinisation (`passage` ≠ `passages`), ni synonymes, ni faute de frappe.
-- Poids fixés à la main (3 / 2 / 1,5 / 1 / 4 / 2), non appris ; à recalibrer sur un corpus de requêtes (AM-16 ou après).
+- Poids fixés à la main (3 / 2 / 1,5 / 1 / 4 / 2 / 2), non appris ; à recalibrer sur un corpus de requêtes (AM-16 ou après).
 - Les références reconnues ont la forme `XX-n` (1 à 4 majuscules) ou `#n` ; une référence en minuscules n'est pas
   reconnue comme telle (elle reste deux termes).
 - Lignes d'une décision relatives à sa section du registre, pas au fichier `ARCHI_DECISIONS.md`.

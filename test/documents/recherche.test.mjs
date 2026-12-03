@@ -3,7 +3,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { validateSearchResult } from '../../src/documents/contrats/index.mjs'
-import { rank } from '../../src/documents/recherche/classement.mjs'
+import { makeArtifact } from '../../src/documents/inventaire/commun.mjs'
+import { passagesOf } from '../../src/documents/passages/index.mjs'
+import { PROJECT_VALUE, PROJECT_WEIGHT, rank } from '../../src/documents/recherche/classement.mjs'
 import { buildIndex, corpusFingerprint, idf } from '../../src/documents/recherche/index-lexical.mjs'
 import { splitReferences, tokenize } from '../../src/documents/recherche/termes.mjs'
 import { entriesOf } from './corpus-factice.mjs'
@@ -111,4 +113,25 @@ test('empreinte du corpus : index réutilisé à l’identique, invalidé si un 
   const changed = entriesOf({ ...CORPUS, 'lots/AM-15.md': CORPUS['lots/AM-15.md'] + 'ajout\n' })
   assert.notEqual(corpusFingerprint(changed), corpusFingerprint(entries))
   assert.equal(rank('classement', entries, { max: 1 }).length, 1)
+})
+
+/** Les entrées d'un même texte dans un projet donné (AM-19). */
+function inProject(project, path, text) {
+  const artifact = makeArtifact({ producer: 'git', project, type: 'git.markdown', title: path, location: { path }, origin: { repository: 'o/r', commit: 'abc' }, text, bytes: Buffer.byteLength(text) })
+  return passagesOf(artifact, text).map((passage) => ({ artifact, passage, freshness: 'confirmé' }))
+}
+
+test('bonus projet du lot (AM-19) : à scores égaux par ailleurs, le passage du projet de la fiche passe devant ; jamais seul', () => {
+  const text = '# Note\n\nTexte sur le zorglub.\n'
+  const entries = [...inProject('aaa', 'note.md', text.replace('Texte', 'Texte alpha')), ...inProject('zzz', 'note.md', text.replace('Texte', 'Texte bravo'))]
+  const plain = rank('zorglub', entries, { max: 5 })
+  assert.equal(plain[0].score, plain[1].score, 'scores égaux sans bonus')
+  assert.equal(plain[0].passage.artifact_id, 'git:aaa:note.md', 'départage par identifiant')
+  const ranked = rank('zorglub', entries, { project: 'zzz', max: 5 })
+  assert.equal(ranked[0].passage.artifact_id, 'git:zzz:note.md')
+  assert.deepEqual(ranked[0].reasons.at(-1), { criterion: 'projet du lot zzz', weight: PROJECT_WEIGHT, value: PROJECT_VALUE })
+  assert.equal(ranked[0].score, plain[0].score + 2)
+  assert.ok(ranked[1].reasons.every((r) => !r.criterion.startsWith('projet du lot')))
+  assert.deepEqual(rank('xylophone', entries, { project: 'zzz' }), [], 'le bonus seul ne crée pas de résultat')
+  assert.deepEqual(validateSearchResult(ranked[0]).errors, [])
 })

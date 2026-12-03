@@ -210,8 +210,12 @@ Le paquet minimal d'une tâche, pour qu'une session parte de lui au lieu d'explo
 - **Tests associés** : les fichiers de test qui importent une cible (chemins).
 - **Jetons** : estimation à 4 caractères par jeton, par section (`cibles`, `voisins`, `tests`) et au total.
 - **`--budget <jetons>`** : si le total le dépasse, les voisins les plus lointains sont retirés les premiers (à distance
-  égale, le plus gros d'abord) jusqu'à tenir ; la sortie dit où elle a coupé (distance gardée, voisins retirés). Les
-  cibles ne sont jamais coupées : si elles dépassent seules le budget, la sortie le dit.
+  égale, le plus gros d'abord) jusqu'à tenir ; la sortie dit où elle a coupé (distance gardée, voisins retirés). Si les
+  cibles seules dépassent encore le budget (AM-19), leur corps est **réduit aux signatures** (exports, JSDoc), puis
+  **tronqué** (premières lignes gardées, `… (n ligne(s) coupée(s))`), en commençant par la dernière cible, jusqu'à
+  tenir ; le titre de la cible le dit (`— réduite aux signatures (budget)`, `— tronquée (budget)`) et `coupe.cibles`
+  décrit la coupe. Si même les en-têtes des cibles et la liste des tests dépassent, la sortie le dit (`tenu: false`).
+  Sans `--budget`, la sortie est inchangée.
 
 Sortie Markdown par défaut. **`--json`** rend un objet `"schemaVersion": "archimetrics.contexte/1"`, stable (aucune
 date, clés et ordre fixes : voisins par distance puis chemin, tests par chemin) :
@@ -223,7 +227,7 @@ date, clés et ordre fixes : voisins par distance puis chemin, tests par chemin)
 | `cibles[]` | `chemin`, `symbole` (`null` pour un fichier), `lignes` (`[début, fin]`), `texte`, `jetons` |
 | `voisins[]` | `chemin`, `distance`, `relation` (`["importé"]`, `["importeur"]` ou les deux), `exports[]` (`nom`, `genre`, `signature`, `jsdoc`, `commentaire`), `jetons` |
 | `tests[]` | `chemin` |
-| `coupe` | `null`, ou `{ budget, retires: [{ chemin, distance, jetons }], profondeurGardee, tenu }` |
+| `coupe` | `null`, ou `{ budget, retires: [{ chemin, distance, jetons }], profondeurGardee, tenu, cibles }` ; `cibles` (AM-19) : `null`, ou `{ reduites: [{ chemin, symbole, reduction, jetonsRetires }], jetonsRetires }` (`reduction` : `signatures` ou `tronquée`) |
 | `jetons` | `{ cibles, voisins, tests, total }` |
 | `avertissements` | analyses en échec parmi les fichiers du paquet |
 
@@ -268,13 +272,15 @@ dossier hors Git est signalé. Volumes, détails et limites :
 ```
 node bin/archimetrics.mjs chercher "fraîcheur empreinte AM-14"            # liste lisible, 10 résultats
 node bin/archimetrics.mjs chercher D-127 --archi ../archi --lot AM-15 --json --max 5
+node bin/archimetrics.mjs chercher --archi ../archi --lot AM-19                # requête dérivée de la fiche
 ```
 
 Découpe les artefacts de l'inventaire en passages `archi.doc.passage/1` (sections Markdown par titres, lignes
 1-indexées, sections longues bornées ; relevés JSON par pointeur ; code par en-tête puis une déclaration de premier
 niveau par passage, nom déclaré en section, `.vue` / `.svelte` par blocs) et les classe pour la requête : BM25 en JavaScript
 pur sur le titre (poids 3), le chemin de titres (2), le chemin du fichier (1,5) et le texte (1), références explicites
-`D-xxx`, `AM-15`, `#n` (4), bonus du lot visé (2). Le score est la somme de ses raisons, affichées ; égalités départagées
+`D-xxx`, `AM-15`, `#n` (4), bonus du lot visé (2), bonus du projet de la fiche du lot (2, AM-19). Avec `--lot`, la
+requête est dérivée de la fiche (chantier, objectif, chemins du périmètre), la requête donnée s'y ajoute. Le score est la somme de ses raisons, affichées ; égalités départagées
 par l'identifiant, doublons fusionnés, fraîcheur de la source reportée. Sans LLM, sans réseau, sans base, sans écriture.
 Critères, existant repris (lolve-cartography, Claudicator, cockpit) et limites :
 [`docs/document-context-engine/recherche.md`](docs/document-context-engine/recherche.md).
@@ -284,11 +290,13 @@ Critères, existant repris (lolve-cartography, Claudicator, cockpit) et limites 
 ```
 node bin/archimetrics.mjs paquet --requete "budget jetons" --lot AM-16 --budget 4000          # résumé
 node bin/archimetrics.mjs paquet --requete D-127 --archi ../archi --inclure archi:archimetrics:lots/AM-16 --texte
+node bin/archimetrics.mjs paquet --archi ../archi --lot AM-19 --budget 8000                  # piloté par la fiche
 ```
 
 Assemble pour une mission un paquet au contrat `archi.doc.context-pack/1` : les passages choisis par `--inclure`
-d'abord, gardés même au-delà du budget (chaque dépassement est un `overrun`), puis les résultats de `chercher` par rang
-tant que le budget tient. Chaque passage écarté a son motif (`doublon`, `périmé`, `score`, `budget`). Jetons estimés
+d'abord, gardés même au-delà du budget (chaque dépassement est un `overrun`), puis, avec `--lot` (AM-19), les
+références citées par la fiche (lots, décisions, chemins), puis les résultats de `chercher` par rang ; un passage qui
+ne tient pas est exclu pour `budget` et le remplissage continue avec les suivants. Chaque passage écarté a son motif (`doublon`, `périmé`, `score`, `budget`). Jetons estimés
 `caractères/4`, `measured` à `null`. Résumé, manifeste (`--json`) ou texte assemblé avec `document:lignes` (`--texte`).
 Sans LLM, sans réseau, sans base, sans écriture. Règles et limites :
 [`docs/document-context-engine/paquet.md`](docs/document-context-engine/paquet.md).

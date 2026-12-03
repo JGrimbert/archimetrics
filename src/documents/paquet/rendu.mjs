@@ -12,21 +12,25 @@ const countBy = (list, key) => {
 /**
  * Résumé lisible d'un paquet.
  * @param {object} pack manifeste `archi.doc.context-pack/1`
- * @param {{ missing?: string[], unread?: object[], invalid?: string[] }} [notes]
+ * @param {{ missing?: string[], unread?: object[], invalid?: string[], query?: string|null,
+ *   referencesMissing?: string[], ficheMissing?: string|null }} [notes] `query` : requête effective (AM-19)
  */
-export function summarizePack(pack, { missing = [], unread = [], invalid = [] } = {}) {
+export function summarizePack(pack, { missing = [], unread = [], invalid = [], query = null, referencesMissing = [], ficheMissing = null } = {}) {
   const { limit, estimated } = pack.budget
   const reasons = Object.entries(countBy(pack.excluded, 'reason')).map(([r, n]) => `${r} ${n}`).join(', ')
   const lines = [
     `Paquet ${pack.mission.project_id}${pack.mission.lot ? ` · ${pack.mission.lot}` : ''} : ${pack.included.length} passage(s) inclus, ${pack.excluded.length} exclu(s)${reasons ? ` (${reasons})` : ''}`,
     `Budget : ${estimated.value} / ${limit} jetons (${estimated.measure}, ${estimated.method})`,
   ]
+  if (query) lines.push(`Requête : « ${query} »`)
+  if (ficheMissing) lines.push(`  ⚠ fiche ${ficheMissing} introuvable dans l'inventaire : requête non dérivée`)
   for (const e of pack.included) {
     const fresh = e.freshness === 'confirmé' ? '' : `  ⚠ ${e.freshness}`
     lines.push(`  + ${locate(e.passage)}  ${e.passage.tokens.value} j  ${e.reason}${fresh}`)
   }
   for (const o of pack.overruns) lines.push(`  ⚠ dépassement de ${o.excess.value} jetons : ${o.reason}`)
   if (missing.length) lines.push(`  ⚠ sélection introuvable : ${missing.join(', ')}`)
+  if (referencesMissing.length) lines.push(`  ⚠ référence(s) de la fiche introuvable(s) : ${referencesMissing.join(', ')}`)
   if (unread.length) lines.push(`  ⚠ ${unread.length} source(s) non relue(s) : ${unread.map((u) => u.artifact_id).join(', ')}`)
   if (invalid.length) lines.push(`  ✗ manifeste invalide : ${invalid.join(' ; ')}`)
   return lines.join('\n')

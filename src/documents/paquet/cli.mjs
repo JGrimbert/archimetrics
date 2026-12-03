@@ -1,12 +1,13 @@
-// COMMANDE `archimetrics paquet --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t]
+// COMMANDE `archimetrics paquet [--requete <q>] [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t]
 // [--archi <dossier>] [--depot <dossier>]… [--root .] [--json | --texte]` (AM-16, AM-18) : résumé du paquet (inclus, exclus, dépassements, budget
-// estimé), manifeste `archi.doc.context-pack/1` en JSON, ou texte assemblé.
+// estimé), manifeste `archi.doc.context-pack/1` en JSON, ou texte assemblé. Avec `--lot` (AM-19), la requête est
+// dérivée de la fiche (la requête donnée s'y ajoute) et les références de la fiche sont prises d'office.
 
 import { validateContextPack } from '../contrats/index.mjs'
 import { depotsOf } from '../inventaire/cli.mjs'
 import { DEFAULT_BUDGET, DEFAULT_MAX, buildPack, parseIds, renderPack, summarizePack } from './index.mjs'
 
-const USAGE = 'usage : archimetrics paquet --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t] [--archi <dossier>] [--depot <dossier>]… [--root .] [--json | --texte]'
+const USAGE = 'usage : archimetrics paquet [--requete <q>] [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t] [--archi <dossier>] [--depot <dossier>]… [--root .] [--json | --texte]'
 
 function option(argv, name) {
   const i = argv.indexOf('--' + name)
@@ -26,18 +27,28 @@ export function parsePaquetArgs(argv) {
   const explicit = parseIds(option(argv, 'inclure'))
   const budget = count(argv, 'budget', DEFAULT_BUDGET)
   const max = count(argv, 'max', DEFAULT_MAX)
-  if (!query.trim() && explicit.length === 0) return { error: 'requête ou sélection explicite attendue' }
+  const lot = option(argv, 'lot')
+  if (!query.trim() && explicit.length === 0 && !lot) return { error: 'requête, lot ou sélection explicite attendu' }
   if (budget === null || max === null) return { error: '--budget et --max attendent un entier positif ou nul' }
   return {
-    root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), depots: depotsOf(argv), lot: option(argv, 'lot'),
+    root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), depots: depotsOf(argv), lot,
     objective: option(argv, 'objectif'), query, explicit, budget, max,
   }
 }
 
+/** Signalements sur la sortie d'erreur quand la sortie standard porte le JSON ou le texte. */
+function reportErrors({ missing, invalid, referencesMissing, ficheMissing }) {
+  if (ficheMissing) console.error(`⚠ fiche ${ficheMissing} introuvable dans l'inventaire (--archi ?) : requête non dérivée`)
+  for (const m of missing) console.error(`⚠ sélection introuvable : ${m}`)
+  for (const r of referencesMissing) console.error(`⚠ référence de la fiche introuvable : ${r}`)
+  for (const e of invalid) console.error(`✗ ${e}`)
+}
+
 /**
  * @param {string[]} argv arguments après `paquet`
- * @returns {number} code de sortie : 2 sur un usage invalide, 1 si le manifeste échoue au contrat ou si une sélection
- *   explicite ne désigne rien, 0 sinon
+ * @returns {number} code de sortie : 2 sur un usage invalide, 1 si le manifeste échoue au contrat, si une sélection
+ *   explicite ne désigne rien ou si la fiche du lot est introuvable, 0 sinon. Avec `--lot`, `--json` rend
+ *   `{ requete, fiche, references_introuvables, pack }` (AM-19) : la requête effective hors du manifeste.
  */
 export function runPaquet(argv) {
   const opts = parsePaquetArgs(argv)
@@ -47,12 +58,11 @@ export function runPaquet(argv) {
   }
   const run = buildPack(opts)
   const invalid = validateContextPack(run.pack).errors
-  if (argv.includes('--json')) console.log(JSON.stringify(run.pack, null, 1))
+  const fiche = opts.lot && !run.ficheMissing ? opts.lot : null
+  const notes = { missing: run.missing, unread: run.unread, invalid, query: run.query, referencesMissing: run.referencesMissing, ficheMissing: run.ficheMissing ? opts.lot : null }
+  if (argv.includes('--json')) console.log(JSON.stringify(opts.lot ? { requete: run.query, fiche, references_introuvables: run.referencesMissing, pack: run.pack } : run.pack, null, 1))
   else if (argv.includes('--texte')) process.stdout.write(renderPack(run.pack, run.texts))
-  else console.log(summarizePack(run.pack, { missing: run.missing, unread: run.unread, invalid }))
-  if (argv.includes('--json') || argv.includes('--texte')) {
-    for (const m of run.missing) console.error(`⚠ sélection introuvable : ${m}`)
-    for (const e of invalid) console.error(`✗ ${e}`)
-  }
-  return invalid.length > 0 || run.missing.length > 0 ? 1 : 0
+  else console.log(summarizePack(run.pack, notes))
+  if (argv.includes('--json') || argv.includes('--texte')) reportErrors(notes)
+  return invalid.length > 0 || run.missing.length > 0 || run.ficheMissing ? 1 : 0
 }
