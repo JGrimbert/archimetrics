@@ -1,0 +1,87 @@
+# Paquet de contexte — archimetrics · AM-8
+Budget : 1141 / 677 jetons (estimé, caractères/4)
+
+## archi:archimetrics:lots/AM-8:1-13
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+---
+id: AM-8
+projet: archimetrics
+chantier: evolution
+statut: prévu
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 2h }
+perimetre: [src/contexte/**, src/analyze/script.mjs, src/graph.mjs, bin/archimetrics.mjs, test/**, README.md, chantiers/evolution/**, docs/AM-8-criteres.md]
+interdit: [push, remote, fusion par l'agent du lot, PR, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, écriture d'un CLAUDE.md dans un dépôt autre que celui des tests, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm, appel à un LLM (local ou distant), réseau dans npm test, modification ou suppression d'un test existant (ajout seulement), changement des seuils ou d'une baseline, opération destructive hors du dossier temporaire]
+depend_de: [D-086, AF-7]
+branche: lot/AM-8
+---
+
+## archi:archimetrics:lots/AM-8:14-37 — § Objectif
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Objectif
+**Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le
+but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la
+consommation distante.
+
+1. **Signatures exportées** : pour chaque fichier JS/TS, les exports avec leur signature (paramètres, et type de
+   retour quand il est écrit) et leur JSDoc, en extension d'`analyzeScript`.
+2. **`archimetrics contexte <fichier|symbole>... [--profondeur <n>] [--budget <jetons>] [--json]`**, en lecture seule.
+   La commande rend :
+   - les cibles **en entier** ;
+   - leurs voisins dans le graphe (importés et importeurs), **réduits à leurs signatures et à leur JSDoc**. La
+     profondeur vaut 1 par défaut et peut être étendue (réponse 2). Si `--budget` est dépassé, on coupe d'abord les
+     voisins les plus lointains, et la sortie dit où elle a coupé ;
+   - les tests associés : fichiers de `test/` qui importent une cible ;
+   - une estimation en jetons, par section et au total.
+3. **`archimetrics claude-md [<dossier>] [--ecrire]`** : il génère la partie calculée du `CLAUDE.md` d'un dossier
+   (fichiers, rôle tiré du commentaire d'en-tête, exports, dépendances entrantes et sortantes), entre deux balises
+   `<!-- archimetrics:debut -->` et `<!-- archimetrics:fin -->`. Le texte écrit à la main hors des balises est
+   préservé. Sans `--ecrire`, la commande imprime seulement (réponse 1).
+
+- [CONSTAT `src/graph.mjs:1-2`] le graphe résout déjà les imports vers les fichiers du projet.
+- [CONSTAT `src/analyze/script.mjs:4`, `:238`] les imports et les noms exportés sont relevés ; [À VÉRIFIER] les
+  signatures et la JSDoc ne le sont pas.
+- [CONSTAT `bin/archimetrics.mjs:40-41`] les sous-commandes sont réparties par `cmd` ; on en ajoute deux.
+
+## archi:archimetrics:lots/AM-8:39-52 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Critères d'acceptation (vérifiables)
+<!-- copie de travail : docs/AM-8-criteres.md, mêmes cases -->
+- [ ] `analyzeScript` rend, pour chaque export, son nom, sa signature et sa JSDoc (fonctions, classes, constantes,
+      ré-exports) (tests sur des sources en mémoire)
+- [ ] `contexte` : cibles en entier, voisins en signatures, tests associés, jetons par section ; une cible peut être
+      un chemin ou un symbole exporté ; un symbole ambigu est refusé et la sortie le nomme (tests sur un dépôt fixture)
+- [ ] `--profondeur <n>` étend le voisinage ; `--budget` coupe d'abord les voisins les plus lointains et la sortie
+      dit où elle a coupé (tests)
+- [ ] `--json` : sortie stable, documentée dans `README.md` (test)
+- [ ] `claude-md` : bloc généré entre balises ; texte manuel hors balises préservé ; deux passages successifs rendent
+      un fichier identique ; sans `--ecrire`, rien n'est écrit (tests dans un dossier temporaire)
+- [ ] Mesure sur ArchiMetrics même, pour 3 fichiers cibles : jetons du paquet comparés à la somme des fichiers lus
+      en entier (cibles et voisins), consignée dans `chantiers/evolution/state.md` (calculée, D-029)
+- [ ] `npm test` vert ; `archi verify AM-8` : 0 violation ajoutée
+
+## archi:archimetrics:lots/AM-8:54-55 — § Critères de terminaison
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Critères de terminaison
+Cases cochées, ou budget atteint : le lot s'arrête et le journal dit ce qui reste.
+
+## archi:archimetrics:lots/AM-8:57-60 — § Décisions à soumettre
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Décisions à soumettre
+[À VÉRIFIER] La forme du symbole cible (`fichier#nom` ou `nom` seul) : la fiche propose les deux, avec un refus si le
+symbole est ambigu. La génération réelle des `CLAUDE.md` dans les autres dépôts est un geste de l'auteur, mené dans
+chacun de ces dépôts (règle 1) : ce lot ne livre que l'outil.
+
+## archi:archimetrics:lots/AM-8:62-65 — § Journal
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Journal
+- 2026-11-26 : fiche écrite par une session d'archi, à la demande de l'auteur, volet ArchiMetrics de D-086 (a)
+  (validée). À lancer après AF-7 (réponse de l'auteur). En attente de l'accord de l'auteur.
+- 2026-11-27 : fiche acceptée par l'auteur (« Accord et lancement depuis le cockpit »).

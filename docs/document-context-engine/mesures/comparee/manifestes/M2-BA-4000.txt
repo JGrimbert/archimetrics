@@ -1,0 +1,75 @@
+# Paquet de contexte — archimetrics · AM-9
+Budget : 866 / 0 jetons (estimé, caractères/4)
+
+## archi:archimetrics:lots/AM-9:1-13
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+---
+id: AM-9
+projet: archimetrics
+chantier: Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121)
+statut: prévu
+autonomie: N2
+chaine: courte
+budget: { iterations: 2, duree: 30min }
+perimetre: [src/config.mjs, src/metrics/organisation.mjs, src/metrics/index.mjs, test/**, README.md, docs/**, docs/AM-9-criteres.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm nouvelle, changement d'une limite existante ou de sa valeur par défaut, opération destructive hors du dossier temporaire]
+depend_de: [D-121]
+branche: lot/AM-9
+---
+
+## archi:archimetrics:lots/AM-9:14-32 — § Objectif
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Objectif
+**Un `CLAUDE.md` de dossier reste une carte courte, et la pile que Claude Code charge en descendant l'arborescence
+aussi.** Dans scribe, 132 `CLAUDE.md` (médiane 4,5 ko, maximum 25 ko) ajoutent environ 45 k jetons par session, parce
+que Claude Code charge aussi ceux des dossiers parents (rétro n° 2, D-121).
+
+- [CONSTAT `src/config.mjs:39-43`] `docMaxLines: 200` (lignes d'un `docName`), `docRequiredFrom`, `docLinks` ; aucune
+  limite en octets, rien sur la chaîne des dossiers parents.
+- [CONSTAT `src/metrics/organisation.mjs:55-77`] les violations d'organisation sont `filesPerDir`, `docMaxLines`,
+  `docRequired` et `docLinks`.
+
+Le lot fait ceci, et rien de plus :
+1. **`docMaxBytes`** (défaut `null`, la règle est désactivée) : taille en octets d'un `docName`. Une violation porte
+   `key` (chemin), `value` et `limit`.
+2. **`docChainBytes`** (défaut `null`) : pour chaque dossier qui a un `docName`, la somme des tailles des `docName` de
+   la racine jusqu'à lui inclus. La violation porte la chaîne (chemins), `value` et `limit`.
+3. Les deux règles passent par le chemin commun (`check`, baseline, `diff` : écart ajouté ou toléré), comme les règles
+   d'organisation existantes.
+4. **`README.md`** et la doc des limites : valeurs conseillées 2 048 et 6 144 (D-121 (a)), à poser par projet dans
+   `archimetrics.config.json`.
+
+## archi:archimetrics:lots/AM-9:34-35 — § Attendus de tests changés
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Attendus de tests changés
+- Aucun : défauts `null`, les sorties actuelles sont inchangées.
+
+## archi:archimetrics:lots/AM-9:37-42 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Critères d'acceptation (vérifiables)
+- [ ] `docMaxBytes: 2048` sur un arbre factice avec un `CLAUDE.md` de 3 000 octets → une violation avec chemin, valeur, limite (test)
+- [ ] `docChainBytes: 6144` : chaîne racine (3 k) + dossier (2 k) + sous-dossier (2 k) → violation sur le sous-dossier seul, chaîne citée (test)
+- [ ] Défauts `null` : aucune violation nouvelle sur les fixtures existantes (test)
+- [ ] `diff` classe ces écarts en ajoutés ou tolérés selon la baseline (test)
+- [ ] `node --test` vert ; README et doc des limites à jour
+
+## archi:archimetrics:lots/AM-9:44-46 — § Critères de terminaison
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Critères de terminaison
+Critères cochés dans `docs/AM-9-criteres.md` sur la branche du lot, ou budget épuisé : arrêt avec compte rendu,
+sans élargir le périmètre.
+
+## archi:archimetrics:lots/AM-9:48-53 — § Journal
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Journal
+- 2026-12-02 : fiche écrite dans une session d'archi à la demande de l'auteur (« Accorde et commit mais surtout je ne
+  veux pas perdre ce travail dans la masse : il faut bien enregistrer toutes les directives et préparer les fichiers
+  idoines ») ; D-121 (a) validée le même jour. En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche écrite par `archi lot ecrire` (depuis C:/Users/33688/AppData/Local/Temp/claude/da35ea37291a2a04/4ab560fb-9229-4e30-aa43-e5e2c914bff6/scratchpad/AM-9.md). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche acceptée par l'auteur (« Tu peux accorder »).

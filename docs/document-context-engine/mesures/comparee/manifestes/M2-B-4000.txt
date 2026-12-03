@@ -1,0 +1,246 @@
+# Paquet de contexte — archimetrics · AM-9
+Budget : 3884 / 4000 jetons (estimé, caractères/4)
+
+## archi:archimetrics:lots/AM-9:1-13
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+---
+id: AM-9
+projet: archimetrics
+chantier: Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121)
+statut: prévu
+autonomie: N2
+chaine: courte
+budget: { iterations: 2, duree: 30min }
+perimetre: [src/config.mjs, src/metrics/organisation.mjs, src/metrics/index.mjs, test/**, README.md, docs/**, docs/AM-9-criteres.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm nouvelle, changement d'une limite existante ou de sa valeur par défaut, opération destructive hors du dossier temporaire]
+depend_de: [D-121]
+branche: lot/AM-9
+---
+
+## archi:archimetrics:lots/AM-9:14-32 — § Objectif
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Objectif
+**Un `CLAUDE.md` de dossier reste une carte courte, et la pile que Claude Code charge en descendant l'arborescence
+aussi.** Dans scribe, 132 `CLAUDE.md` (médiane 4,5 ko, maximum 25 ko) ajoutent environ 45 k jetons par session, parce
+que Claude Code charge aussi ceux des dossiers parents (rétro n° 2, D-121).
+
+- [CONSTAT `src/config.mjs:39-43`] `docMaxLines: 200` (lignes d'un `docName`), `docRequiredFrom`, `docLinks` ; aucune
+  limite en octets, rien sur la chaîne des dossiers parents.
+- [CONSTAT `src/metrics/organisation.mjs:55-77`] les violations d'organisation sont `filesPerDir`, `docMaxLines`,
+  `docRequired` et `docLinks`.
+
+Le lot fait ceci, et rien de plus :
+1. **`docMaxBytes`** (défaut `null`, la règle est désactivée) : taille en octets d'un `docName`. Une violation porte
+   `key` (chemin), `value` et `limit`.
+2. **`docChainBytes`** (défaut `null`) : pour chaque dossier qui a un `docName`, la somme des tailles des `docName` de
+   la racine jusqu'à lui inclus. La violation porte la chaîne (chemins), `value` et `limit`.
+3. Les deux règles passent par le chemin commun (`check`, baseline, `diff` : écart ajouté ou toléré), comme les règles
+   d'organisation existantes.
+4. **`README.md`** et la doc des limites : valeurs conseillées 2 048 et 6 144 (D-121 (a)), à poser par projet dans
+   `archimetrics.config.json`.
+
+## archi:archimetrics:lots/AM-9:34-35 — § Attendus de tests changés
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Attendus de tests changés
+- Aucun : défauts `null`, les sorties actuelles sont inchangées.
+
+## archi:archimetrics:lots/AM-9:37-42 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Critères d'acceptation (vérifiables)
+- [ ] `docMaxBytes: 2048` sur un arbre factice avec un `CLAUDE.md` de 3 000 octets → une violation avec chemin, valeur, limite (test)
+- [ ] `docChainBytes: 6144` : chaîne racine (3 k) + dossier (2 k) + sous-dossier (2 k) → violation sur le sous-dossier seul, chaîne citée (test)
+- [ ] Défauts `null` : aucune violation nouvelle sur les fixtures existantes (test)
+- [ ] `diff` classe ces écarts en ajoutés ou tolérés selon la baseline (test)
+- [ ] `node --test` vert ; README et doc des limites à jour
+
+## archi:archimetrics:lots/AM-9:44-46 — § Critères de terminaison
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Critères de terminaison
+Critères cochés dans `docs/AM-9-criteres.md` sur la branche du lot, ou budget épuisé : arrêt avec compte rendu,
+sans élargir le périmètre.
+
+## archi:archimetrics:lots/AM-9:48-53 — § Journal
+(sélection explicite (archi:archimetrics:lots/AM-9))
+
+## Journal
+- 2026-12-02 : fiche écrite dans une session d'archi à la demande de l'auteur (« Accorde et commit mais surtout je ne
+  veux pas perdre ce travail dans la masse : il faut bien enregistrer toutes les directives et préparer les fichiers
+  idoines ») ; D-121 (a) validée le même jour. En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche écrite par `archi lot ecrire` (depuis C:/Users/33688/AppData/Local/Temp/claude/da35ea37291a2a04/4ab560fb-9229-4e30-aa43-e5e2c914bff6/scratchpad/AM-9.md). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche acceptée par l'auteur (« Tu peux accorder »).
+
+## archi:scribe:lots/SC-1:43-48 — § Critères d'acceptation (vérifiables)
+(résultat de recherche n° 1 (score 47.6052))
+
+## Critères d'acceptation (vérifiables)
+- [ ] Taille totale des `CLAUDE.md` divisée par 3 au moins (860 ko → ≤ 290 ko), mesure dans `docs/SC-1-criteres.md`
+- [ ] Les 4 `CLAUDE.md` les plus chargés ≤ 2 048 octets ; racine ≤ 4 096
+- [ ] Chaque contenu retiré est retrouvable dans `docs/` (table de correspondance par fichier)
+- [ ] `archimetrics check` avec `docMaxBytes` et `docChainBytes` : 0 écart hors baseline ; `docLinks` sans lien mort
+- [ ] `npm test` vert (inchangé : aucun code touché)
+
+## archi:archi:decisions/D-121:1-24 — § D-121 — `CLAUDE.md` de dossier : une carte courte et bornée
+(résultat de recherche n° 2 (score 44.9866))
+
+### D-121 — `CLAUDE.md` de dossier : une carte courte et bornée
+- **Date** : 2026-12-02 · **Statut** : **validée** (2026-12-02, par l'auteur : « Je veux que tu crées une fiche et retiennes tes décisions recommandées »), option **(a)** recommandée · source rétrospective n° 2 ; question de l'auteur sur la règle de
+  scribe (« des petits Claude.md dans des dossiers organisés en pleins de petites sections … ça peut aider ? »)
+- **Contexte** (40 sessions récentes par dépôt, transcriptions Claude Code) :
+  - [CONSTAT] scribe : 132 `CLAUDE.md` (860 ko ; médiane 4,5 ko, p90 13,9 ko, max 25 ko
+    `frontend/src/components/CLAUDE.md`) ; 350 chargements `nested_memory`, ≈ 45 k jetons par session ; coût par tour
+    51 k Je contre 23 k dans archi ; contexte maximal médian 351 k. Claude Code charge aussi les dossiers parents.
+  - [CONSTAT] ArchiForge : 7 `CLAUDE.md` de dossier de 1,9 à 2,6 ko (le bon format), mais **0 chargement** dans les
+    sessions d'ArchiForge et 13 en tout dans les 119 sessions de lot : les agents lisent par `cat`/`sed` (8 447 appels
+    Bash contre 490 `Read`). [HYPOTHÈSE] le chargement imbriqué ne se déclenche qu'avec l'outil `Read`.
+  - [CONSTAT `C:/jgr/archimetrics/src/contexte/claude-md.mjs:1`] `archimetrics claude-md` (AM-8) écrit déjà dans
+    chaque `CLAUDE.md` une partie calculée (fichiers de code du dossier) ; D-101 (b) exige un `CLAUDE.md` dès 8
+    fichiers. [À VÉRIFIER] la part de cette partie calculée dans la taille des `CLAUDE.md` de scribe.
+- **Options** :
+  - (a) **Carte bornée** : un `CLAUDE.md` de dossier fait au plus 2 ko (rôle du dossier, fichiers clés, invariants ;
+    ni journal ni historique de lots, qui vont dans `docs/`) ; la chaîne racine → dossier reste sous 6 ko ; plafond
+    contrôlé par ArchiMetrics (règle d'organisation, écart critique au-delà) ; les agents lisent par `Read` dans les
+    dossiers qui ont un `CLAUDE.md` (règle de D-111). ArchiForge d'abord ; scribe ensuite, dans sa session.
+  - (b) Pas de `CLAUDE.md` imbriqués : tout dans `docs/`, cité par la fiche.
+  - (c) Statu quo.
+- **Recommandation** : **(a)** : la carte remplace des tours d'exploration (≈ 31 % du coût) pour 1 à 2 ko, à
+  condition d'être bornée et réellement chargée.
+- **Conséquences** : un lot ArchiMetrics (plafond de taille du `CLAUDE.md` et de la chaîne) ; règle de lecture dans
+  D-111 ; ArchiForge (D-117) et scribe réduits chacun dans leur session.
+
+## archi:scribe:lots/SC-1:14-38 — § Objectif
+(résultat de recherche n° 3 (score 42.3319))
+
+## Objectif
+**Garder la règle de scribe (un `CLAUDE.md` par dossier) tout en réduisant ce que chaque session charge.** D'après la
+rétrospective n° 2 (D-121) :
+- les `CLAUDE.md` imbriqués ajoutent environ 45 k jetons par session (350 chargements sur 40 sessions) ;
+- un tour coûte 51 k jetons-équivalents dans scribe, contre 23 k dans archi ;
+- le contexte maximal médian d'une session atteint 351 k.
+
+- [CONSTAT] 132 `CLAUDE.md`, 860 ko au total ; médiane 4,5 ko, p90 13,9 ko ; les plus gros :
+  `frontend/src/components/CLAUDE.md` (24,9 ko), `frontend/src/components/maquette/lambeaux/CLAUDE.md` (23,2 ko),
+  `frontend/src/components/ui/molecules/CLAUDE.md` (20,7 ko) ; racine 10,7 ko.
+- [CONSTAT] les plus chargés : `frontend/CLAUDE.md` (48), `frontend/src/components/CLAUDE.md` (43),
+  `frontend/src/script/CLAUDE.md` (32), `frontend/src/composables/CLAUDE.md` (30).
+- [CONSTAT `archimetrics.config.json`] `docMaxLines: 200`, `docRequiredFrom: 8`.
+- [À VÉRIFIER] la part de la partie calculée par `archimetrics claude-md` (AM-8, liste des fichiers du dossier) dans
+  ces tailles.
+
+Le lot fait ceci, et rien de plus :
+1. **Cartes** : chaque `CLAUDE.md` de dossier garde le rôle du dossier, ses fichiers clés et ses invariants, en
+   2 048 octets au plus. Les glossaires, les historiques et les explications longues vont dans `docs/` (fichier du
+   sujet), avec un pointeur. Racine ≤ 4 096 octets.
+2. **Chaînes** : la somme racine → dossier reste ≤ 6 144 octets. Une même information n'apparaît qu'à un niveau, le
+   plus haut qui la concerne.
+3. **`archimetrics.config.json`** : `docMaxBytes: 2048`, `docChainBytes: 6144` (AM-9), avec une baseline si un
+   reliquat reste justifié.
+4. Les plus chargés d'abord, dans l'ordre du constat ; arrêt au budget avec la liste de ce qui reste.
+
+## archi:archiforge:lots/AF-88:14-40 — § Objectif
+(résultat de recherche n° 4 (score 23.9388))
+
+## Objectif
+**Ce que chaque tour relit tient en quelques ko et sert à chaque fois.** Le `CLAUDE.md` racine est chargé à chaque
+tour des sessions d'ArchiForge et des sessions de lot.
+
+- [CONSTAT] `CLAUDE.md` fait 16 823 octets (≈ 5 k jetons) ; celui d'archi en fait 2,6 k. Il a deux sections, `## Règles`
+  (`:6`) et `## Commandes (détail dans README.md)` (`:100`).
+- [CONSTAT] 6 `CLAUDE.md` de dossier, de 1,9 à 2,6 ko (`src/cockpit`, `src/sources`, `ui/src/logique`…), mais 0
+  chargement dans les sessions d'ArchiForge et 13 dans les sessions de lot, parce que les agents lisent par `cat` et
+  `sed` (rétro n° 2, D-121).
+
+Le lot fait ceci, et rien de plus :
+1. **`CLAUDE.md` racine ≤ 4 096 octets** : les règles (formulées sans exemple long), les commandes courantes (dont
+   `npm run controle` quand AF-83 est livré) et une carte du dépôt (un dossier par ligne, renvoi à son `CLAUDE.md` ou
+   à son doc). Tout le reste est déplacé, pas supprimé, dans `docs/` (fichier existant du sujet, ou
+   `docs/regles-detaillees.md`), avec un pointeur depuis `CLAUDE.md`.
+2. **Section « Économie »** (≤ 8 lignes) :
+   - regrouper les lectures dans un seul appel ;
+   - lire avec `Read` dans les dossiers qui ont un `CLAUDE.md` ;
+   - écrire tout script de plus de quelques lignes dans un fichier, pas en heredoc ;
+   - confier l'exploration large au sous-agent `chercheur` (point 5), qui rend une conclusion avec chemins (D-118) ;
+   - vérifier le cockpit par le texte de la page, capture d'écran en dernier recours (D-119) ;
+   - tests ciblés pendant le développement, contrôle groupé avant les critères (D-108) ;
+   - repartir à neuf après chaque sujet clos (D-107).
+3. **`CLAUDE.md` de dossier ≤ 2 048 octets** chacun (D-121) : les plus longs sont resserrés, et leur détail va dans
+   `docs/`.
+4. Liens morts vérifiés (`archimetrics` règle `docLinks`).
+5. **Sous-agent `chercheur`** : `.claude/agents/chercheur.md`, adapté de celui d'archi (`C:/jgr/archi/.claude/agents/chercheur.md`) : modèle `haiku`, outils `Read, Grep, Glob, Bash` en lecture seule, réponse de 40 lignes au plus avec `[CONSTAT chemin:ligne]` ; cité dans la section « Économie ».
+
+## archi:archi:decisions/D-101:1-40 — § D-101 — Seuils d'organisation plus bas dans les projets jeunes (dossier à 15 fichiers, `CLAUDE.md` exigé dès 8) ; « violation » devient « écart critique »
+(résultat de recherche n° 5 (score 22.03))
+
+### D-101 — Seuils d'organisation plus bas dans les projets jeunes (dossier à 15 fichiers, `CLAUDE.md` exigé dès 8) ; « violation » devient « écart critique »
+- **Date** : 2026-12-01 · **Statut** : **validée** (2026-12-01, par l'auteur), option **(b)** recommandée · s'appuie sur D-086 (validée : 40 fichiers par dossier, un
+  `CLAUDE.md` à chaque racine) et D-029 (mesure calculée) ; touche ArchiForge d'abord
+- **Contexte** : l'auteur (2026-12-01) : 40 fichiers par dossier, « c'est beaucoup » ; `src/cockpit` aurait mérité
+  une architecture plus tôt ; une violation plus précoce aurait déclenché une refonte réfléchie en sous-dossiers, chacun
+  documenté par un `CLAUDE.md`.
+  - [CONSTAT `C:/jgr/archimetrics/src/config.mjs:38-40`] la règle existe : `filesPerDir: 40` et
+    `docRequiredFrom: null` (doc de dossier jamais exigée) par défaut ; le README d'ArchiMetrics donne
+    `docRequiredFrom: 8` en exemple. Aucun outil à écrire : c'est un réglage par projet (`archimetrics.config.json`).
+  - [CONSTAT] ArchiForge n'a ni `archimetrics.config.json` ni baseline : il tourne sur les défauts. Un seul `CLAUDE.md`,
+    à la racine.
+  - [CONSTAT, compte du 2026-12-01, tests à part] `src/cockpit` 28 fichiers (≈ 4 100 lignes, des gestes au serveur
+    HTTP en passant par les lectures Git), `ui/src/logique` 25, `ui/src/composants` 21, `src/sources` 20,
+    `src/moteur` 15, `ui/src/ui/atoms` 8. Aucun n'a jamais franchi 40 : la règle n'a rien signalé.
+  - [CONSTAT `C:/jgr/archiforge/src/moteur/passe.js:24`] un lot n'a pas le droit de toucher la configuration ni la
+    baseline : abaisser un seuil est un geste de l'auteur ou un lot dédié qui l'autorise.
+  - [CONSTAT] scribe a vécu le cas : 4 dossiers au-delà de 40 ramenés à 0 par le chantier D
+    (`C:/jgr/marvarid/scribe/tools/dette-technique/roadmap.md:592-635`) ; la refonte arrive tard et coûte cher.
+  - [INTERPRÉTATION] À 40, la violation arrive quand le découpage est déjà difficile. Un seuil bas signale le moment
+    où un dossier commence à mêler plusieurs responsabilités ; la `CLAUDE.md` exigée oblige à nommer la responsabilité,
+    et rend le paquet de contexte de D-086 plus petit.
+- **Options** :
+  - (a) **Abaisser par défaut dans ArchiMetrics** (`filesPerDir: 15`, `docRequiredFrom: 8`) : tous les projets
+    d'un coup. Simple, mais scribe et Claudicator se mettent à échouer sans baseline.
+  - (b) **Par projet, en commençant par ArchiForge** : `archimetrics.config.json` avec `filesPerDir: 15`,
+    `docRequiredFrom: 8`, plus une **baseline** qui tolère l'existant (4 dossiers trop peuplés, 6 sans `CLAUDE.md`).
+    Le garde-fou n'échoue que sur une violation nouvelle ; chaque dossier toléré devient un lot de refonte, à mener
+    quand l'auteur le choisit. Défauts d'ArchiMetrics inchangés.
+  - (c) **(b) sans baseline** : les 10 violations apparaissent tout de suite, et la refonte de `src/cockpit` devient le
+    prochain lot. Pousse à agir, mais bloque la boucle de production le temps de ranger.
+- **Recommandation** : **(b)**. Elle donne le signal précoce voulu sans geler la boucle (mémoire « boucle de
+  production d'abord ») ; le premier lot de refonte vise `src/cockpit` (le plus gros, le plus ancien, le plus
+  hétérogène). Pour un projet neuf, poser ces seuils dès le premier lot.
+- **Questions ouvertes** :
+  1. **Seuil** : **15, tranché par l'auteur (2026-12-01)**.
+  2. **Contenu d'une `CLAUDE.md` de dossier** : responsabilité en une phrase, fichiers d'entrée, ce qui n'a pas sa
+     place ici, dépendances permises ; 60 lignes au plus (recommandé) plutôt que les 200 du défaut ?
+  3. **Vue** : un seuil qui s'approche (par exemple 12/15) affiché au cockpit, ou seulement l'écart critique ?
+- **Terminologie** (demande de l'auteur, 2026-12-01) : le terme « violation » devient **« écart critique »**.
+  - [CONSTAT] le mot est partout : 24 fichiers d'ArchiMetrics, 117 d'ArchiForge, 367 d'archi (journaux `runs/`
+
+## archi:archiforge:lots/AF-88:45-52 — § Critères d'acceptation (vérifiables)
+(résultat de recherche n° 6 (score 21.4474))
+
+## Critères d'acceptation (vérifiables)
+- [ ] `CLAUDE.md` racine ≤ 4 096 octets (`wc -c`)
+- [ ] Chaque règle de l'ancien `CLAUDE.md` est retrouvable (dans le nouveau, ou dans le doc pointé) : table de correspondance dans `docs/AF-88-criteres.md`
+- [ ] Section « Économie » présente (points du §2)
+- [ ] `.claude/agents/chercheur.md` présent (modèle `haiku`, outils en lecture seule, format de réponse borné) et cité dans `CLAUDE.md`
+- [ ] Chaque `CLAUDE.md` de dossier ≤ 2 048 octets
+- [ ] `archimetrics diff` : 0 écart ajouté (dont `docLinks`)
+- [ ] `npm test` vert (inchangé)
+
+## archi:scribe:lots/SC-1:1-13
+(résultat de recherche n° 7 (score 17.8634))
+
+---
+id: SC-1
+projet: scribe
+chantier: `CLAUDE.md` de scribe en cartes bornées — ≤ 2 ko par dossier, ≤ 6 ko par chaîne, le détail dans `docs/` (D-121)
+statut: prévu
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 75min }
+perimetre: [CLAUDE.md, frontend/**/CLAUDE.md, backend/**/CLAUDE.md, packages/**/CLAUDE.md, docs/**, archimetrics.config.json, docs/SC-1-criteres.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt que scribe, git fetch/pull/push/reset/rebase/clean/branch -D, changement de code (fichiers .ts, .js, .vue, .py, .prisma), règle ou invariant supprimé sans être déplacé, dépendance nouvelle, opération destructive hors du dossier temporaire]
+depend_de: [D-121, AM-9]
+branche: lot/SC-1
+---

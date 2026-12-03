@@ -1,0 +1,1496 @@
+{
+ "schema": "archi.doc.context-pack/1",
+ "engine_version": "archimetrics-documents 0.1.0",
+ "mission": {
+  "project_id": "archimetrics",
+  "lot": "AM-8",
+  "objective": null
+ },
+ "profile": "lot",
+ "budget": {
+  "limit": 677,
+  "estimated": {
+   "value": 1141,
+   "measure": "estimé",
+   "method": "caractères/4"
+  },
+  "measured": null
+ },
+ "included": [
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-8",
+    "artifact_hash": "sha256:5dba40b016ffdb238b5e9dad7662cee4fa5897e092054dec5f3f8810eb034ee5",
+    "section": [],
+    "lines": [
+     1,
+     13
+    ],
+    "pointer": null,
+    "content_hash": "sha256:fcf724790745791d0a8b06b22f45b760738c93eae1dd3bec23e8a411f145aafb",
+    "tokens": {
+     "value": 200,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "sélection explicite (archi:archimetrics:lots/AM-8)",
+   "explicit": true,
+   "freshness": "confirmé"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-8",
+    "artifact_hash": "sha256:5dba40b016ffdb238b5e9dad7662cee4fa5897e092054dec5f3f8810eb034ee5",
+    "section": [
+     "Objectif"
+    ],
+    "lines": [
+     14,
+     37
+    ],
+    "pointer": null,
+    "content_hash": "sha256:6c1ea5c3666c0a19c2f1cccdab1ae6ffd664fd6e7237ea47028fe6a4d3f5ee71",
+    "tokens": {
+     "value": 451,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "sélection explicite (archi:archimetrics:lots/AM-8)",
+   "explicit": true,
+   "freshness": "confirmé"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-8",
+    "artifact_hash": "sha256:5dba40b016ffdb238b5e9dad7662cee4fa5897e092054dec5f3f8810eb034ee5",
+    "section": [
+     "Critères d'acceptation (vérifiables)"
+    ],
+    "lines": [
+     39,
+     52
+    ],
+    "pointer": null,
+    "content_hash": "sha256:f9f950f907bbab46bf511aa975f632f074ecd2f2b9961b6f00151c8748ada7cb",
+    "tokens": {
+     "value": 306,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "sélection explicite (archi:archimetrics:lots/AM-8)",
+   "explicit": true,
+   "freshness": "confirmé"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-8",
+    "artifact_hash": "sha256:5dba40b016ffdb238b5e9dad7662cee4fa5897e092054dec5f3f8810eb034ee5",
+    "section": [
+     "Critères de terminaison"
+    ],
+    "lines": [
+     54,
+     55
+    ],
+    "pointer": null,
+    "content_hash": "sha256:837cc83827424e155fca5e6e3fdcce8f05f22e8ec3d75347aa56f5e51152223f",
+    "tokens": {
+     "value": 28,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "sélection explicite (archi:archimetrics:lots/AM-8)",
+   "explicit": true,
+   "freshness": "confirmé"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-8",
+    "artifact_hash": "sha256:5dba40b016ffdb238b5e9dad7662cee4fa5897e092054dec5f3f8810eb034ee5",
+    "section": [
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     57,
+     60
+    ],
+    "pointer": null,
+    "content_hash": "sha256:6f88a642c702b3bb5e39537adf265ca1e6407b83a38ddde433f061e38d9b7953",
+    "tokens": {
+     "value": 80,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "sélection explicite (archi:archimetrics:lots/AM-8)",
+   "explicit": true,
+   "freshness": "confirmé"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-8",
+    "artifact_hash": "sha256:5dba40b016ffdb238b5e9dad7662cee4fa5897e092054dec5f3f8810eb034ee5",
+    "section": [
+     "Journal"
+    ],
+    "lines": [
+     62,
+     65
+    ],
+    "pointer": null,
+    "content_hash": "sha256:f7066c64fb344bbce1dd7a390b51c674ecbb43991c95c5d8f557c99474455695",
+    "tokens": {
+     "value": 76,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "sélection explicite (archi:archimetrics:lots/AM-8)",
+   "explicit": true,
+   "freshness": "confirmé"
+  }
+ ],
+ "excluded": [
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état"
+    ],
+    "lines": [
+     1,
+     6
+    ],
+    "pointer": null,
+    "content_hash": "sha256:f11c4ad147cb790ec6fbf64aed65fa3aa185e252e29ead37ac69f829c22ea71d",
+    "tokens": {
+     "value": 108,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne"
+    ],
+    "lines": [
+     1,
+     9
+    ],
+    "pointer": null,
+    "content_hash": "sha256:d18fa25d927ba2eb0b745b2dbf64f999c4c41fb9d51492621249fe45a1d48fba",
+    "tokens": {
+     "value": 157,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Où en est-on"
+    ],
+    "lines": [
+     8,
+     47
+    ],
+    "pointer": null,
+    "content_hash": "sha256:1ba4761ba6c6d53b6e2bb45ef050ae8f937990d058f2c28cfc0db82f4a030a83",
+    "tokens": {
+     "value": 998,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Où en est-on"
+    ],
+    "lines": [
+     48,
+     48
+    ],
+    "pointer": null,
+    "content_hash": "sha256:0d4bda1a78bc8c58f318a29a68b49cbe8afffcbdcbd4e982752e1d8c4350e739",
+    "tokens": {
+     "value": 13,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Journal"
+    ],
+    "lines": [
+     301,
+     334
+    ],
+    "pointer": null,
+    "content_hash": "sha256:5436290b0bcd47c9660f3ac2aee4096566ac14b24eb28da34c40cfde258ed250",
+    "tokens": {
+     "value": 838,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-3",
+    "artifact_hash": "sha256:7bb45d453aea5e466e83861153ce89f9ea8688562dc3feb5bc2fcfc2b3413620",
+    "section": [],
+    "lines": [
+     1,
+     13
+    ],
+    "pointer": null,
+    "content_hash": "sha256:3d402059ff9d608a26827f84ffcee1aa5160b706703b8dee6bdd24cf354c9be7",
+    "tokens": {
+     "value": 107,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4",
+    "artifact_hash": "sha256:c780fc3a0fdab5c5d0a904053f639ea6fcb829044939af1ff5b905c0dc38958c",
+    "section": [],
+    "lines": [
+     1,
+     13
+    ],
+    "pointer": null,
+    "content_hash": "sha256:5e41bd99c4a9fb5bd21f08aec23ad2f24cfa93a67ad9a8044c7e1a12cdfa045a",
+    "tokens": {
+     "value": 122,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-2",
+    "artifact_hash": "sha256:81a2f24f8508a1ea698eb4715879184a7c3c85fccfe0ff3c6c08b3fe8cd25f2e",
+    "section": [],
+    "lines": [
+     1,
+     13
+    ],
+    "pointer": null,
+    "content_hash": "sha256:9171a5d5b189ad8124c2dfe2f854aceec81b84e8489aac31ef3a8e9016837605",
+    "tokens": {
+     "value": 129,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Revue (AM-4)"
+    ],
+    "lines": [
+     187,
+     222
+    ],
+    "pointer": null,
+    "content_hash": "sha256:942c0fbcb90101ae396f4eef881f5ad0be4cfdb5023c651cc012723af1d1e1e6",
+    "tokens": {
+     "value": 954,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     253,
+     256
+    ],
+    "pointer": null,
+    "content_hash": "sha256:bba78fedc98dcaa896cd28ff6554659919166423fbdcb9a26729d4e75b5a005a",
+    "tokens": {
+     "value": 51,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Décisions tranchées"
+    ],
+    "lines": [
+     258,
+     258
+    ],
+    "pointer": null,
+    "content_hash": "sha256:ad19d7d21df1a5d06a818571a56edfee6059d26ee62879e6669b64e0c279d2a3",
+    "tokens": {
+     "value": 6,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-2",
+    "artifact_hash": "sha256:81a2f24f8508a1ea698eb4715879184a7c3c85fccfe0ff3c6c08b3fe8cd25f2e",
+    "section": [
+     "Critères de terminaison"
+    ],
+    "lines": [
+     32,
+     34
+    ],
+    "pointer": null,
+    "content_hash": "sha256:963065f25a6a9a7bbb3b496a9028b549ce83047067739354df9f7f350f926f3c",
+    "tokens": {
+     "value": 61,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Découverte vérifiée (AM-2)"
+    ],
+    "lines": [
+     111,
+     150
+    ],
+    "pointer": null,
+    "content_hash": "sha256:daeb2513bda546f0723532dca3cbc42f540edd8882390fcb3b1958a59f39ebc8",
+    "tokens": {
+     "value": 987,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Découverte vérifiée (AM-2)"
+    ],
+    "lines": [
+     151,
+     156
+    ],
+    "pointer": null,
+    "content_hash": "sha256:47cff7f5aefaa1bb094bdf36c113e6f7d95bbccab19de5fe47deaefb7d3fd884",
+    "tokens": {
+     "value": 170,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Banc de revue (AM-3)"
+    ],
+    "lines": [
+     158,
+     185
+    ],
+    "pointer": null,
+    "content_hash": "sha256:1e468ee9d6dae77669339f8b8a9e8457535355911e8af86b334a133323a4766b",
+    "tokens": {
+     "value": 773,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Comparaison vérifiée sur scribe (AM-1)"
+    ],
+    "lines": [
+     75,
+     109
+    ],
+    "pointer": null,
+    "content_hash": "sha256:24bfe42d1da2c905f7732ecfa8658b8cb4055fbc3c985f8ca54a21c69d5542ea",
+    "tokens": {
+     "value": 662,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Rappel de la revue (AM-4b)"
+    ],
+    "lines": [
+     224,
+     251
+    ],
+    "pointer": null,
+    "content_hash": "sha256:180b4f028037547510ff7e4a86d22060cba7b7b7396837eb05491b605ce089d9",
+    "tokens": {
+     "value": 615,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-2",
+    "artifact_hash": "sha256:81a2f24f8508a1ea698eb4715879184a7c3c85fccfe0ff3c6c08b3fe8cd25f2e",
+    "section": [
+     "Objectif"
+    ],
+    "lines": [
+     14,
+     20
+    ],
+    "pointer": null,
+    "content_hash": "sha256:5a82c98966caf103e48d78643dc87e1bd83175df86b530c337c527349f7b06c0",
+    "tokens": {
+     "value": 154,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Audit de l'existant face à la cible de la Phase 2"
+    ],
+    "lines": [
+     50,
+     63
+    ],
+    "pointer": null,
+    "content_hash": "sha256:744f35ebd05507415bb85243c26d9b472cb4e583a202ae77b42521bb01451779",
+    "tokens": {
+     "value": 887,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-3",
+    "artifact_hash": "sha256:7bb45d453aea5e466e83861153ce89f9ea8688562dc3feb5bc2fcfc2b3413620",
+    "section": [
+     "Objectif"
+    ],
+    "lines": [
+     14,
+     20
+    ],
+    "pointer": null,
+    "content_hash": "sha256:601e158cfb813f52147b6d6d3e5dfacf2c5d21368a3c19c126721772b1fbf4a9",
+    "tokens": {
+     "value": 171,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "budget"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "AM-6 · Autodiagnostic"
+    ],
+    "lines": [
+     81,
+     86
+    ],
+    "pointer": null,
+    "content_hash": "sha256:38d487785f482f4e7ca0ee1299c4487163b400038b0e92b5f966074d94bf63b2",
+    "tokens": {
+     "value": 112,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "Risques transverses"
+    ],
+    "lines": [
+     88,
+     93
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a48abcc651221528d06cb2d0d6b90e55946155944778b917ba97ecd3137d6e9f",
+    "tokens": {
+     "value": 89,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4b",
+    "artifact_hash": "sha256:bd0e21d986689a03edb546c93fef2f0070ab2b446a9f1595b02590deba3ed768",
+    "section": [],
+    "lines": [
+     1,
+     13
+    ],
+    "pointer": null,
+    "content_hash": "sha256:516c2aeca9b540aac17a36f9b712f53e8d24ac5086275f9068629288f93fec08",
+    "tokens": {
+     "value": 121,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-2",
+    "artifact_hash": "sha256:81a2f24f8508a1ea698eb4715879184a7c3c85fccfe0ff3c6c08b3fe8cd25f2e",
+    "section": [
+     "Critères d'acceptation (vérifiables)"
+    ],
+    "lines": [
+     22,
+     30
+    ],
+    "pointer": null,
+    "content_hash": "sha256:cd4a435ee97cc14fa5dcaf158001d795008a2ec52a22962b3cd07faf453a27e5",
+    "tokens": {
+     "value": 220,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Audit de l'existant face à la cible de la Phase 2",
+     "Constats annexes"
+    ],
+    "lines": [
+     65,
+     73
+    ],
+    "pointer": null,
+    "content_hash": "sha256:0cc5613d1150f16cf218307395390159a7f21ff4f69352eb41fad1faf667a86a",
+    "tokens": {
+     "value": 168,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "AM-4 · `archimetrics review`"
+    ],
+    "lines": [
+     59,
+     67
+    ],
+    "pointer": null,
+    "content_hash": "sha256:b1bfd49e747054e6d540b1a19725a1c2f43623c4a15a7aded9e2ab040d647b2a",
+    "tokens": {
+     "value": 155,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Décisions tranchées",
+     "DS-2 — Champs garantis de `groups` — **tranchée : D-019, option (a)**"
+    ],
+    "lines": [
+     294,
+     299
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a6b621fcb4f74ed5266902045612e1fd0b7ed91b6efc075674ebeb809822644b",
+    "tokens": {
+     "value": 134,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "AM-2 · Découverte zero config"
+    ],
+    "lines": [
+     31,
+     48
+    ],
+    "pointer": null,
+    "content_hash": "sha256:51adadf01d1949890a3349a4feae684fb508d034f2986bf97df7c07bcf190615",
+    "tokens": {
+     "value": 436,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "AM-3 · Adaptateurs LLM et banc"
+    ],
+    "lines": [
+     50,
+     57
+    ],
+    "pointer": null,
+    "content_hash": "sha256:9822b6a1930576faadbf3a33c4ffe3f822d332d66c90ba70393dce61481e91e5",
+    "tokens": {
+     "value": 131,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "AM-5 · Restitution en quatre niveaux"
+    ],
+    "lines": [
+     69,
+     79
+    ],
+    "pointer": null,
+    "content_hash": "sha256:043b2420e73520d6b9a69e8c8af47a889af5592cff16f6b8d0e23c8c95069bfb",
+    "tokens": {
+     "value": 240,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Décisions tranchées",
+     "DS-3 — Configuration employée par `diff --base` — **tranchée : D-020, option (c)**"
+    ],
+    "lines": [
+     273,
+     283
+    ],
+    "pointer": null,
+    "content_hash": "sha256:1d804e3977b9330d124cc582a53cf816d0845e6698c81ace9cb23bb003e57a47",
+    "tokens": {
+     "value": 262,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Décisions tranchées",
+     "DS-4 — Où publier le relevé de découverte dans `metrics.json` — **tranchée : D-021, option (b)**"
+    ],
+    "lines": [
+     260,
+     271
+    ],
+    "pointer": null,
+    "content_hash": "sha256:14e38ad65c9132b416095cb33890f9b1e4941fc81b838eb1dbcd6a77ff3714d1",
+    "tokens": {
+     "value": 311,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/state.md",
+    "artifact_hash": "sha256:ac6c080679e33bdfd36c5d0097ada7946c2d3036b9346e6eb52eb44de6cc6ba3",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — état",
+     "Décisions tranchées",
+     "DS-1 — Forme garantie de `violations` dans `metrics.json` v1 — **tranchée : D-018, option (a)**"
+    ],
+    "lines": [
+     285,
+     292
+    ],
+    "pointer": null,
+    "content_hash": "sha256:f7ea55591d306f935fb5c13d72b132668bc7860f4b62fe9000549d58a74b11ac",
+    "tokens": {
+     "value": 189,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:chantiers/evolution/roadmap.md",
+    "artifact_hash": "sha256:731aeb3463edbfa7e7b42ed64d048e6697f6b1fd62e4e7ce4b7e6187be2e2648",
+    "section": [
+     "Chantier « évolution » d'ArchiMetrics — roadmap interne",
+     "AM-1 · Contrat `metrics.json` v1 et `archimetrics diff`"
+    ],
+    "lines": [
+     11,
+     29
+    ],
+    "pointer": null,
+    "content_hash": "sha256:79b39fbbaa9fd8fadc1f937f0b871b439c37497c8420a08df48981015914b2f7",
+    "tokens": {
+     "value": 424,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-2",
+    "artifact_hash": "sha256:81a2f24f8508a1ea698eb4715879184a7c3c85fccfe0ff3c6c08b3fe8cd25f2e",
+    "section": [
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     36,
+     38
+    ],
+    "pointer": null,
+    "content_hash": "sha256:840183d9f77ed03badae18aabc51319ed9000b176e195d7f837eff0abe97addf",
+    "tokens": {
+     "value": 38,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-2",
+    "artifact_hash": "sha256:81a2f24f8508a1ea698eb4715879184a7c3c85fccfe0ff3c6c08b3fe8cd25f2e",
+    "section": [
+     "Journal"
+    ],
+    "lines": [
+     40,
+     51
+    ],
+    "pointer": null,
+    "content_hash": "sha256:86fbca255562f08b68c6646029c11502b5b8c9298f4d0df340c8ddad5c2f48a8",
+    "tokens": {
+     "value": 297,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-3",
+    "artifact_hash": "sha256:7bb45d453aea5e466e83861153ce89f9ea8688562dc3feb5bc2fcfc2b3413620",
+    "section": [
+     "Critères d'acceptation (vérifiables)"
+    ],
+    "lines": [
+     22,
+     35
+    ],
+    "pointer": null,
+    "content_hash": "sha256:f3460a3dae3a13cd13c3943ad0707a7bb9b23359e170657dec2007cc316b24ea",
+    "tokens": {
+     "value": 314,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-3",
+    "artifact_hash": "sha256:7bb45d453aea5e466e83861153ce89f9ea8688562dc3feb5bc2fcfc2b3413620",
+    "section": [
+     "Critères de terminaison"
+    ],
+    "lines": [
+     37,
+     39
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a9ce95070fbd18e37c12600499e1933e07dcea2fba96720e6290a292c9a6d276",
+    "tokens": {
+     "value": 54,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4",
+    "artifact_hash": "sha256:c780fc3a0fdab5c5d0a904053f639ea6fcb829044939af1ff5b905c0dc38958c",
+    "section": [
+     "Critères de terminaison"
+    ],
+    "lines": [
+     36,
+     38
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a9ce95070fbd18e37c12600499e1933e07dcea2fba96720e6290a292c9a6d276",
+    "tokens": {
+     "value": 54,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "doublon"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-3",
+    "artifact_hash": "sha256:7bb45d453aea5e466e83861153ce89f9ea8688562dc3feb5bc2fcfc2b3413620",
+    "section": [
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     41,
+     43
+    ],
+    "pointer": null,
+    "content_hash": "sha256:3d332263c6159f9a53fa64486771bd9c425c67e3f9c173d8aa340fba63a1eacf",
+    "tokens": {
+     "value": 61,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-3",
+    "artifact_hash": "sha256:7bb45d453aea5e466e83861153ce89f9ea8688562dc3feb5bc2fcfc2b3413620",
+    "section": [
+     "Journal"
+    ],
+    "lines": [
+     45,
+     59
+    ],
+    "pointer": null,
+    "content_hash": "sha256:e6b16226d7d56a6b9ed31f42ecd1e6a1cea44afba82902c5bbf9de9f5ab94df5",
+    "tokens": {
+     "value": 395,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4",
+    "artifact_hash": "sha256:c780fc3a0fdab5c5d0a904053f639ea6fcb829044939af1ff5b905c0dc38958c",
+    "section": [
+     "Objectif"
+    ],
+    "lines": [
+     14,
+     18
+    ],
+    "pointer": null,
+    "content_hash": "sha256:033843eb8433fb0983cf020047b996c54026a070537fd25cf88f0166a1238655",
+    "tokens": {
+     "value": 120,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4",
+    "artifact_hash": "sha256:c780fc3a0fdab5c5d0a904053f639ea6fcb829044939af1ff5b905c0dc38958c",
+    "section": [
+     "Critères d'acceptation (vérifiables)"
+    ],
+    "lines": [
+     20,
+     34
+    ],
+    "pointer": null,
+    "content_hash": "sha256:80b63d81d5e2ccb89f46e49601a559b65a2b12e5eecc0182f54570b515cb78e0",
+    "tokens": {
+     "value": 341,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4",
+    "artifact_hash": "sha256:c780fc3a0fdab5c5d0a904053f639ea6fcb829044939af1ff5b905c0dc38958c",
+    "section": [
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     40,
+     42
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a047e08e9ed69a632d040c93c1243200fa64a7f9a89e09c23265391344f69735",
+    "tokens": {
+     "value": 57,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4",
+    "artifact_hash": "sha256:c780fc3a0fdab5c5d0a904053f639ea6fcb829044939af1ff5b905c0dc38958c",
+    "section": [
+     "Journal"
+    ],
+    "lines": [
+     44,
+     56
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a8a56a718f93ba265fb8ee75b3f61d946579fe47c53d3138700e109f503cc4c4",
+    "tokens": {
+     "value": 348,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4b",
+    "artifact_hash": "sha256:bd0e21d986689a03edb546c93fef2f0070ab2b446a9f1595b02590deba3ed768",
+    "section": [
+     "Objectif"
+    ],
+    "lines": [
+     14,
+     18
+    ],
+    "pointer": null,
+    "content_hash": "sha256:adbf87c318a8cc52f40ff143944d8c3eb0b298d8ebc7aec1f9905c0c70cd22c2",
+    "tokens": {
+     "value": 99,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4b",
+    "artifact_hash": "sha256:bd0e21d986689a03edb546c93fef2f0070ab2b446a9f1595b02590deba3ed768",
+    "section": [
+     "Critères d'acceptation (vérifiables)"
+    ],
+    "lines": [
+     20,
+     27
+    ],
+    "pointer": null,
+    "content_hash": "sha256:d1dbbec69968e03a15a9b046f222af642820e47210f693447514742fa7d82b23",
+    "tokens": {
+     "value": 155,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4b",
+    "artifact_hash": "sha256:bd0e21d986689a03edb546c93fef2f0070ab2b446a9f1595b02590deba3ed768",
+    "section": [
+     "Critères de terminaison"
+    ],
+    "lines": [
+     29,
+     31
+    ],
+    "pointer": null,
+    "content_hash": "sha256:4f0280593aa46d79321de5b5003fc06320b3f6e891ba7a0499cae51a0e44e048",
+    "tokens": {
+     "value": 52,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4b",
+    "artifact_hash": "sha256:bd0e21d986689a03edb546c93fef2f0070ab2b446a9f1595b02590deba3ed768",
+    "section": [
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     33,
+     35
+    ],
+    "pointer": null,
+    "content_hash": "sha256:fd9e6b18834be504efa54119ba0e2090d2d85a2ad7684f11701ea88854604a26",
+    "tokens": {
+     "value": 43,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archimetrics:lots/AM-4b",
+    "artifact_hash": "sha256:bd0e21d986689a03edb546c93fef2f0070ab2b446a9f1595b02590deba3ed768",
+    "section": [
+     "Journal"
+    ],
+    "lines": [
+     37,
+     60
+    ],
+    "pointer": null,
+    "content_hash": "sha256:2c73df38c72cee33aeda6d97406e4e292c7d074653489d80564a641ef0467fe4",
+    "tokens": {
+     "value": 654,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archi:decisions/D-018",
+    "artifact_hash": "sha256:7d6f74dfce4a5cee7661bedfef62f0e154d8cf8517c1931d605ca1f1719837ee",
+    "section": [
+     "D-018 — Forme garantie de `violations` dans `metrics.json` v1 (ArchiMetrics DS-1)"
+    ],
+    "lines": [
+     1,
+     5
+    ],
+    "pointer": null,
+    "content_hash": "sha256:16e4d995244f47fcaec3066bd3db14ddbc5c92fb8d99e891093a671967504b46",
+    "tokens": {
+     "value": 112,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archi:lots/F-5",
+    "artifact_hash": "sha256:0fb85550ec9ee6ce34913a32685a52ed84434344f447950598e8aec11731d1a8",
+    "section": [
+     "Critères d'acceptation (vérifiables)"
+    ],
+    "lines": [
+     17,
+     22
+    ],
+    "pointer": null,
+    "content_hash": "sha256:6d41bc1b81c843c67e3941a8c0a961dfda0719655ed82f48d41577e7ac23cc6e",
+    "tokens": {
+     "value": 127,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archiforge:lots/AF-5m",
+    "artifact_hash": "sha256:c50c470295a1967f38c0270785bf4b18d2fc24fc7c241cd12065e20f83f7e713",
+    "section": [
+     "Décisions à soumettre"
+    ],
+    "lines": [
+     53,
+     59
+    ],
+    "pointer": null,
+    "content_hash": "sha256:908e026514b7672b708f844a6fa3caaad0df4aee658116d813f348c52c99b132",
+    "tokens": {
+     "value": 163,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archi:lots/F-5",
+    "artifact_hash": "sha256:0fb85550ec9ee6ce34913a32685a52ed84434344f447950598e8aec11731d1a8",
+    "section": [
+     "Journal"
+    ],
+    "lines": [
+     31,
+     40
+    ],
+    "pointer": null,
+    "content_hash": "sha256:a7d091c53d976309c41818832daa6780ab64286286abb4ef2ac46e52c4dd36ae",
+    "tokens": {
+     "value": 236,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archi:decisions/D-020",
+    "artifact_hash": "sha256:bf9a567163abf190912485c19b82226f7a753d0dbac3122da19f19e426dcaa9c",
+    "section": [
+     "D-020 — Configuration employée par `archimetrics diff --base` (ArchiMetrics DS-3)"
+    ],
+    "lines": [
+     1,
+     11
+    ],
+    "pointer": null,
+    "content_hash": "sha256:d99c41fc731a755772d1116e567fc3ca7210272626f98b2aba4e535aa8a6d869",
+    "tokens": {
+     "value": 251,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "git:archimetrics:README.md",
+    "artifact_hash": "sha256:66491e870588cca3e19a8ff10d36fb95784ea420c37d04c9460b1dd71324c160",
+    "section": [
+     "archimetrics"
+    ],
+    "lines": [
+     1,
+     19
+    ],
+    "pointer": null,
+    "content_hash": "sha256:1beafc3f742d90e691007aedfcd9e1996245fd66194da360331e3fdbad2b19b6",
+    "tokens": {
+     "value": 389,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archi:decisions/D-021",
+    "artifact_hash": "sha256:c632be77dc286388030d407f2a416a5ccb76bbb8f30cf23f0468961665ac16fe",
+    "section": [
+     "D-021 — Où publier le relevé de découverte dans `metrics.json` (ArchiMetrics DS-4)"
+    ],
+    "lines": [
+     1,
+     20
+    ],
+    "pointer": null,
+    "content_hash": "sha256:67f40358eaccadfb34951d30718361cf435e73abff33398acb4bf3474f79edda",
+    "tokens": {
+     "value": 403,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  },
+  {
+   "passage": {
+    "schema": "archi.doc.passage/1",
+    "artifact_id": "archi:archi:decisions/D-040",
+    "artifact_hash": "sha256:7ecd0faacd9f59ebe811805e9a0a6d81e7d8adb135afc6328b074c1d7480293c",
+    "section": [
+     "D-040 — ArchiForge : ce qu'il possède en propre (issues, qualification, patches) et où cela vit (AF-2)"
+    ],
+    "lines": [
+     1,
+     40
+    ],
+    "pointer": null,
+    "content_hash": "sha256:02c281db7732f4d103287a3362118c9534cd0e422e8918a72d4e00271169ff25",
+    "tokens": {
+     "value": 939,
+     "measure": "estimé",
+     "method": "caractères/4"
+    }
+   },
+   "reason": "score"
+  }
+ ],
+ "overruns": [
+  {
+   "reason": "sélection explicite archi:archimetrics:lots/AM-8:39-52 au-delà du budget de 677 jetons",
+   "excess": {
+    "value": 280,
+    "measure": "estimé",
+    "method": "caractères/4"
+   }
+  },
+  {
+   "reason": "sélection explicite archi:archimetrics:lots/AM-8:54-55 au-delà du budget de 677 jetons",
+   "excess": {
+    "value": 28,
+    "measure": "estimé",
+    "method": "caractères/4"
+   }
+  },
+  {
+   "reason": "sélection explicite archi:archimetrics:lots/AM-8:57-60 au-delà du budget de 677 jetons",
+   "excess": {
+    "value": 80,
+    "measure": "estimé",
+    "method": "caractères/4"
+   }
+  },
+  {
+   "reason": "sélection explicite archi:archimetrics:lots/AM-8:62-65 au-delà du budget de 677 jetons",
+   "excess": {
+    "value": 76,
+    "measure": "estimé",
+    "method": "caractères/4"
+   }
+  }
+ ]
+}

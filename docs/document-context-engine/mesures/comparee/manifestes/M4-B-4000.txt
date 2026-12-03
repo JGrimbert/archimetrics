@@ -1,0 +1,205 @@
+# Paquet de contexte — archiforge · AF-94
+Budget : 3646 / 4000 jetons (estimé, caractères/4)
+
+## archi:archiforge:lots/AF-94:1-13
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+---
+id: AF-94
+projet: archiforge
+chantier: « Autres gestes » complet — tous les gestes du lot, disponibles ou bloqués, chacun avec sa raison en clair ; aucun geste masqué sans explication
+statut: prévu
+autonomie: N2
+chaine: courte
+budget: { iterations: 2, duree: 45min }
+perimetre: [src/cockpit/etat.js, src/cockpit/disposition.js, ui/src/composants/VueLot.vue, ui/src/composants/element/GestesEntete.vue, ui/src/composants/DetailIssue.vue, ui/src/logique/lot.js, ui/src/logique/colonne.js, test/**, ui/**/*.test.js, docs/cockpit.md, docs/AF-94-criteres.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiForge, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm nouvelle (racine ou ui/), changement des conditions d'exécution d'un geste (gestes.js : un geste bloqué aujourd'hui le reste), exécution d'un geste bloqué, opération destructive hors du dossier temporaire]
+depend_de: []
+branche: lot/AF-94
+---
+
+## archi:archiforge:lots/AF-94:14-45 — § Objectif
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Objectif
+**L'auteur doit voir, pour chaque lot, la liste de tous les gestes possibles : ceux qui sont disponibles, ceux qui
+sont bloqués et la raison de chaque blocage. Il ne doit pas avoir à lire le code ni à demander à un agent.** Le
+2026-12-02, SC-1 (validé, non fusionné, série non jugée) affichait « Étape : aucune ». « Autres gestes » proposait
+10 gestes, mais ni « Livrer », ni « Fusionner », ni « Rejuger et livrer ». Rien n'expliquait leur absence, et il a
+fallu une session d'agent pour retrouver la cause (un `main` en dur, `src/moteur/etats-lots.js:37`).
+
+- [CONSTAT `src/cockpit/etat.js:169-196`] les gestes de lot du catalogue passent par une chaîne de `.filter(...)` :
+  un geste qui ne remplit pas sa condition est **retiré** de la liste, sans raison (fusionner, pousser, livrer,
+  rejuger-livrer, repondre, fiche-accorder, accorder-lancer, valider-livrer, corriger, avancer, issue-publier,
+  reparer).
+- [CONSTAT `src/cockpit/etat.js:197-212`] un geste gardé dont le plan échoue reste affiché avec `commande: null` et
+  `raison` (message de `ErreurGeste`) : le modèle d'un geste bloqué avec sa raison existe déjà, mais seulement pour
+  ceux qui ont passé les filtres.
+- [CONSTAT `src/cockpit/gestes.js`] le catalogue compte 33 entrées `nom:`.
+- [CONSTAT `ui/src/composants/VueLot.vue:148-150`] « Autres gestes » n'affiche que `v.autres`. Le texte « Aucun geste
+  ne lève ce blocage depuis le cockpit : voir « Autres gestes » » renvoie vers une liste incomplète.
+- [À VÉRIFIER] l'emplacement des tests de `ui/` et la construction de `v.autres` (`ui/src/logique/lot.js`).
+
+Le lot fait ceci, et rien de plus :
+1. **API** (`GET /api/etat`, lot) : chaque geste de lot du catalogue figure dans `gestes`. Un geste qu'un filtre
+   retire aujourd'hui y figure avec `commande: null` et une `raison` en clair, qui nomme la condition non remplie et
+   l'état observé. Exemple : « fusionner : série non applicable contre master (série non jugée) ; geste qui la juge :
+   Juger la péremption ». Les conditions ne changent pas : seul leur résultat devient visible.
+2. **Raison actionnable** : quand un autre geste du cockpit lève le blocage, la raison le nomme (champ `debloque_par`,
+   nom du geste, facultatif). Si aucun geste ne le lève, la raison le dit.
+3. **Page du lot et détail d'issue** : « Autres gestes » montre deux groupes, **Disponibles** (bouton et commande),
+   puis **Bloqués** (grisés, avec leur raison et le lien vers le geste qui les débloque). Le compteur donne les deux
+   nombres. Le groupe « Bloqués » est replié par défaut, mais jamais absent.
+4. **Étape « aucune »** : sous la ligne « Étape », la page du lot renvoie au groupe « Disponibles » quand il n'est pas
+   vide (« Étape : aucune · N gestes disponibles »).
+5. **Docs** : section des gestes de `docs/cockpit.md` (règle : aucun geste de lot n'est masqué sans raison).
+
+## archi:archiforge:lots/AF-94:47-50 — § Attendus de tests changés
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Attendus de tests changés
+- Les tests du cockpit qui vérifient l'**absence** d'un geste filtré (lot validé sans « fusionner », lot sans
+  `repondre`, etc.) vérifient désormais sa **présence** avec `commande: null` et sa raison. Tous sont listés dans
+  `docs/AF-94-criteres.md`, avec leur raison (cette fiche).
+
+## archi:archiforge:lots/AF-94:52-59 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Critères d'acceptation (vérifiables)
+- [ ] Pour un lot de chaque statut (prévu, en cours, à valider, validé fusionné, validé non fusionné), `gestes` contient tous les gestes de lot du catalogue : nombre attendu = nombre d'entrées du catalogue ayant un paramètre `lot` (test)
+- [ ] Chaque geste à `commande: null` a une `raison` non vide ; aucun geste n'a à la fois une commande et une raison (test)
+- [ ] Cas SC-1 (validé, non fusionné, série non jugée, branche principale `master`) : « fusionner », « pousser » et « livrer » sont bloqués, leur raison cite la série et `debloque_par` vaut le geste de péremption (test)
+- [ ] Aucun geste bloqué ne s'exécute : un POST sur un geste bloqué est refusé avec la même raison (test, attendu inchangé)
+- [ ] UI : « Autres gestes » affiche les groupes « Disponibles » et « Bloqués », avec le compteur des deux, et la raison visible sur chaque geste bloqué (test de la logique `ui/`)
+- [ ] Tests existants dont l'attendu change listés dans `docs/AF-94-criteres.md`
+- [ ] `npm test` vert ; `npm run typecheck` vert ; `docs/cockpit.md` à jour
+
+## archi:archiforge:lots/AF-94:61-63 — § Critères de terminaison
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Critères de terminaison
+Critères cochés dans `docs/AF-94-criteres.md` sur la branche du lot, ou budget épuisé : arrêt avec compte rendu
+(`archiforge.fin/1`), sans élargir le périmètre.
+
+## archi:archiforge:lots/AF-94:65-70 — § Journal
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Journal
+- 2026-12-02 : fiche écrite dans une session d'archi à la demande de l'auteur (« il faut un ticket pour rendre
+  "autres gestes" utile… la liste de TOUTES les actions, ce qui les bloque, celles qui sont disponibles »), après le
+  blocage de SC-1 (« Étape : aucune »).
+- 2026-12-02 : fiche écrite par `archi lot ecrire` (depuis C:\Users\33688\AppData\Local\Temp\claude\54568c2ae80b70f4\5603e436-5d12-436e-b657-d984d834a208\scratchpad\AF-94.md). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche acceptée par l'auteur (« Accord et lancement depuis le cockpit »).
+
+## git:archiforge:docs/cockpit.md:184-223 — § Cockpit d'ArchiForge (AF-4, AF-8a, AF-8b, AF-8e, AF-8f, AF-8i, AF-10, AF-16, AF-19, AF-24) › Disposition : maître-détail (AF-8f) › Page du lot ordonnée selon son état (AF-14, D-088 (a))
+(résultat de recherche n° 1 (score 18.4951))
+
+### Page du lot ordonnée selon son état (AF-14, D-088 (a))
+
+La section qui fait décider vient juste sous l'en-tête, et la page n'a qu'**un seul** bouton primaire. Le serveur
+calcule la disposition (`src/cockpit/disposition.js`, `dispositionDuLot`, module pur) ; chaque lot de `GET /api/etat`
+la porte dans `disposition` : `{ tete, primaire, autres }`. `tete` ∈ `console` · `question` · `fiche` · `verdict` ;
+`primaire` est un nom de `lot.gestes` ou `null` ; `autres`, les autres noms de `lot.gestes`, dans l'ordre du
+catalogue. La page la rend telle quelle (aucun tri dans le composant ; `sectionsDuLot`, `gestesDeLaPage` de
+`ui/src/logique/lot.js`).
+
+Table de disposition, appliquée dans l'ordre (la première ligne qui s'applique gagne) :
+
+| Condition (champs du lot de `GET /api/etat`) | `tete` | `primaire` |
+|---|---|---|
+| `session.en_cours` | `console` | `null` (on regarde) |
+| `etat.demande` `quota` (AF-38) | `fiche` | `null` ; `desactive` : `{ geste: 'avancer', raison: etat.raison }` (« quota atteint, reprise le … »), jamais `relais` |
+| `fin.repondre` | `question` | `repondre` |
+| `statut` `prévu` et `accepte === false` | `fiche` | `accorder-lancer` |
+| `statut` `à valider` | `verdict` | `valider-livrer` ; AF-76 : `reparer` à sa place si la dernière vérification a ajouté un écart **critique** et que `reparer` est offert sans raison (`dispositionAvecReparation` de `etat.js`, `valider-livrer` en tête des autres) |
+| `etape` `clore` | `verdict` | `run-clore` |
+| `verdict` `ko` ou `incomplet`, lot ni `validé` ni `abandonné` | `verdict` si `corriger` est offert, sinon `bloque` (AF-40) | `corriger`, sinon `null` et bloc `bloque` ; **jamais `relais`** |
+| `statut` `validé` et `fusionne === true` (AF-39) | `verdict` | `null` ; `raison` : « livré » |
+| `statut` `validé` | `verdict` | `livrer` s'il est offert **sans raison** ; sinon `rejuger-livrer` s'il est offert (AF-28) ; sinon `livrer` grisé, ou `null` |
+| sinon | `fiche` | `avancer` s'il est offert, sinon `null` |
+
+**Bloc « Bloqué »** (AF-40) : un lot au verdict `ko` ou `incomplet` sans `corriger` offert (classe bloquante
+`perimetre` ou `environnement`, budget épuisé, non-progression, vérification périmée) a pour tête `bloque` et pour
+champ `bloque: { classe, elements, texte, chemins }` : la classe et les éléments de l'échec (lus dans l'empreinte
+`classe|e1|e2…` du champ `correction` du lot, par exemple « patch 1 (…) hors périmètre : src/x.js »), la raison en
+clair, et les chemins, chacun un geste de `lot.gestes` : `perimetre-etendre` pour la classe `perimetre` (s'il est
+offert sans raison), `corriger` s'il est offert. La page (en-tête, `VueLot.vue`) montre « Bloqué · <classe> », la
+raison, les éléments et un bouton par chemin ; sans chemin, elle renvoie aux autres gestes. **`relais` (prompt à
+copier) n'est jamais le geste principal** : il reste dans « Autres gestes ». Hors d'un blocage, `perimetre-etendre`
+n'est pas montré.
+
+**Périmètre étendu** (AF-95, D-126 (a)) : un lot dont la série est seulement hors périmètre ne passe plus en classe
+`perimetre` (seul l'interdit touché la donne) ; `avancer` étend lui-même le périmètre (docs/etats.md). Le lot de
+`GET /api/etat` porte `perimetre_etendu` : les fichiers des lignes du journal de la fiche écrites par `archi lot
+perimetre` avec la citation « D-126 : extension automatique » (`perimetreEtendu`, `src/analyse/patches.js`) ; la
+carte du lot (`VueLot.vue`, `textePerimetreEtendu` de `ui/src/logique/perimetre.js`) affiche « périmètre étendu :
+<fichiers> (D-126) ». Le geste `perimetre-etendre` reste disponible à la main (lot bloqué en `perimetre`).
+
+## archi:archiforge:lots/AF-91:49-57 — § Critères d'acceptation (vérifiables)
+(résultat de recherche n° 2 (score 18.4401))
+
+## Critères d'acceptation (vérifiables)
+- [ ] `CATALOGUE` sans `relais` ; clic `relais` refusé comme geste inconnu (test)
+- [ ] Disposition : aucun lot ne propose `relais`, ni en principal ni dans les autres gestes (tests)
+- [ ] `sortieACopier({ geste: 'relais' })` faux, `sortieACopier({ geste: 'fiche' })` vrai (test)
+- [ ] Un clic `relais` ancien s'affiche dans l'historique, sans relance (test d'interface)
+- [ ] `archiforge cadrer`, `qualifier-idee`, `planifier-idees` inchangés (leurs tests passent sans modification)
+- [ ] Tests dont l'attendu change listés dans `docs/AF-91-criteres.md`, chacun avec la raison
+- [ ] `npm test` vert ; `npm run typecheck` vert ; `npm --prefix ui run build` vert
+- [ ] `CLAUDE.md`, `README.md`, `docs/cockpit.md` sans `relais` dans le catalogue
+
+## git:archiforge:docs/cockpit.md:224-256 — § Cockpit d'ArchiForge (AF-4, AF-8a, AF-8b, AF-8e, AF-8f, AF-8i, AF-10, AF-16, AF-19, AF-24) › Disposition : maître-détail (AF-8f) › Page du lot ordonnée selon son état (AF-14, D-088 (a))
+(résultat de recherche n° 3 (score 17.2283))
+
+
+Geste composé **`perimetre-etendre`** (« Étendre le périmètre », confirmation, citation de l'auteur obligatoire) :
+fichiers hors périmètre de la série (`hors_perimetre` des patches de `serie.json`, uniques, dans l'ordre), puis, pas à
+pas, arrêt au premier échec : `archi lot perimetre <lot> --ajouter <a,b> --citation "<texte saisi>" --commit` (F-24,
+archi écrit sa fiche, D-017), `archiforge patch <lot>`, `archi verify <lot> --commit`. Refus nommés : aucun fichier
+hors périmètre, lot `validé` ou `abandonné`, chemin à virgule ou à « - » initial. Aucun LLM : la relance
+(`corriger`, `avancer`) reste un autre geste de l'auteur. Le plan est du type des gestes composés à pas
+(`accorder-lancer`, exécuté par `src/cockpit/composes.js`).
+
+Champ facultatif `desactive` (AF-38) : le geste principal désactivé jusqu'à l'heure de reprise du quota, et sa
+raison ; présent seulement pour un lot à la demande `quota` (docs/etats.md, « Fin `quota` »). Après la reprise, l'état
+reprend son cours et la table s'applique comme avant.
+
+Lot validé déjà fusionné (AF-39) : chaque lot de `GET /api/etat` porte `fusionne` (`true` : `lot/<id>` est dans
+`main` ; `false` : elle n'y est pas ; `null` : lot non validé, ou dépôt ou branche introuvable). Pour `fusionne === true`,
+ni `fusionner`, ni `livrer`, ni `rejuger-livrer` ne sont offerts ; `pousser` reste offert tant que `main` locale est
+en avance sur `origin/main` (`log --format=%H origin/main..main` non vide), il est retiré sinon (avance inconnue,
+`origin/main` introuvable par exemple : gardé, ses conditions relues au clic). La disposition n'a pas de geste
+principal, son champ facultatif `raison` vaut « livré », et la raison de l'état (`etat.raison`, affichée par la page)
+se termine par « ; livré ». Les conditions de `fusionner`, `pousser` et `livrer` à l'exécution ne changent pas. Un lot
+validé non fusionné est inchangé.
+
+Quand le geste désigné n'est pas dans `lot.gestes`, `primaire` vaut `null`. Quand il y est sans commande (`raison`),
+il reste primaire, rendu grisé avec sa raison en infobulle.
+
+Rendu : la section `tete` d'abord ; pour `question`, la question de l'agent (`fin.texte`) suivie du bouton primaire
+`repondre` ; sinon le bouton primaire vient juste après la section de tête (variante `accent` de `BoutonGeste`, qui
+passe par `demander`, donc par le panneau de confirmation). **« Autres gestes ▾ »** (`DisclosureToggle`, replié par
+défaut, replié à nouveau à chaque changement de lot) contient les `autres`, chacun avec sa commande. Les sections qui
+ne sont pas en tête suivent dans un ordre fixe (AF-19 : grille de modules, ci-dessous). Quand l'auteur choisit la
+session d'un lot dans la colonne (`#session/<id>`), le résumé de session passe en tête. Le verdict montre aussi `duree_reelle_min` et
+`ecart_estimation` du dernier journal (`verdictDuLot` de `GET /api/lot/<id>`, `null` s'ils manquent : jamais
+estimés, D-029). Écran large seulement (D-088, réponse 1).
+
+## archi:archiforge:lots/AF-76:74-88 — § Critères d'acceptation (vérifiables)
+(résultat de recherche n° 4 (score 16.4285))
+
+## Critères d'acceptation (vérifiables)
+- [x] `consigneReparation` : sur les rapports d'AF-67 (fixture d'AF-75), quatre lignes `filesPerDir` tolérées avec
+  valeur et seuil 15 ; écart critique en tête ; aucun écart → `null` (test)
+- [x] `archiforge reparer` : reprend la session d'un lot dont le dernier statut est `conclu` (agent injecté, `--resume
+  <session>`, prompt de réparation sur l'entrée) ; sans `--envoi-distant`, bac absent, session absente, fichier vide →
+  refus nommé, agent jamais appelé (tests)
+- [x] `repondre` refuse toujours un statut hors `bloque` / `decision` (tests existants verts)
+- [x] Geste `reparer` : plan composé dans l'ordre consigne → `run start --commit` → `reparer` → `avancer`, testé à
+  blanc ; arrêt au premier échec (tests)
+- [x] Conditions : offert seulement pour un lot `à valider` avec écart ajouté et bac présent ; principal si critique,
+  « Autres gestes » si toléré seul ; bac absent → grisé avec sa raison (tests de l'état)
+- [x] Onglet « Mesures » : bouton présent quand le geste est offert, absent sinon (test)
+- [x] `npm test` vert ; `npm run typecheck` sans erreur ; build de `ui/` vert
+- [x] `archi verify AF-76` : 0 écart critique ajouté
+- [x] `docs/cockpit.md` et `docs/etats.md` à jour ; `docs/AF-76-criteres.md` : critères cochés avec preuve

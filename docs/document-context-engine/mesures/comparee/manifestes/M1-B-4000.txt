@@ -1,0 +1,248 @@
+# Paquet de contexte — archimetrics · AM-8
+Budget : 3613 / 4000 jetons (estimé, caractères/4)
+
+## archi:archimetrics:lots/AM-8:1-13
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+---
+id: AM-8
+projet: archimetrics
+chantier: evolution
+statut: prévu
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 2h }
+perimetre: [src/contexte/**, src/analyze/script.mjs, src/graph.mjs, bin/archimetrics.mjs, test/**, README.md, chantiers/evolution/**, docs/AM-8-criteres.md]
+interdit: [push, remote, fusion par l'agent du lot, PR, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, écriture d'un CLAUDE.md dans un dépôt autre que celui des tests, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm, appel à un LLM (local ou distant), réseau dans npm test, modification ou suppression d'un test existant (ajout seulement), changement des seuils ou d'une baseline, opération destructive hors du dossier temporaire]
+depend_de: [D-086, AF-7]
+branche: lot/AM-8
+---
+
+## archi:archimetrics:lots/AM-8:14-37 — § Objectif
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Objectif
+**Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le
+but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la
+consommation distante.
+
+1. **Signatures exportées** : pour chaque fichier JS/TS, les exports avec leur signature (paramètres, et type de
+   retour quand il est écrit) et leur JSDoc, en extension d'`analyzeScript`.
+2. **`archimetrics contexte <fichier|symbole>... [--profondeur <n>] [--budget <jetons>] [--json]`**, en lecture seule.
+   La commande rend :
+   - les cibles **en entier** ;
+   - leurs voisins dans le graphe (importés et importeurs), **réduits à leurs signatures et à leur JSDoc**. La
+     profondeur vaut 1 par défaut et peut être étendue (réponse 2). Si `--budget` est dépassé, on coupe d'abord les
+     voisins les plus lointains, et la sortie dit où elle a coupé ;
+   - les tests associés : fichiers de `test/` qui importent une cible ;
+   - une estimation en jetons, par section et au total.
+3. **`archimetrics claude-md [<dossier>] [--ecrire]`** : il génère la partie calculée du `CLAUDE.md` d'un dossier
+   (fichiers, rôle tiré du commentaire d'en-tête, exports, dépendances entrantes et sortantes), entre deux balises
+   `<!-- archimetrics:debut -->` et `<!-- archimetrics:fin -->`. Le texte écrit à la main hors des balises est
+   préservé. Sans `--ecrire`, la commande imprime seulement (réponse 1).
+
+- [CONSTAT `src/graph.mjs:1-2`] le graphe résout déjà les imports vers les fichiers du projet.
+- [CONSTAT `src/analyze/script.mjs:4`, `:238`] les imports et les noms exportés sont relevés ; [À VÉRIFIER] les
+  signatures et la JSDoc ne le sont pas.
+- [CONSTAT `bin/archimetrics.mjs:40-41`] les sous-commandes sont réparties par `cmd` ; on en ajoute deux.
+
+## archi:archimetrics:lots/AM-8:39-52 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Critères d'acceptation (vérifiables)
+<!-- copie de travail : docs/AM-8-criteres.md, mêmes cases -->
+- [ ] `analyzeScript` rend, pour chaque export, son nom, sa signature et sa JSDoc (fonctions, classes, constantes,
+      ré-exports) (tests sur des sources en mémoire)
+- [ ] `contexte` : cibles en entier, voisins en signatures, tests associés, jetons par section ; une cible peut être
+      un chemin ou un symbole exporté ; un symbole ambigu est refusé et la sortie le nomme (tests sur un dépôt fixture)
+- [ ] `--profondeur <n>` étend le voisinage ; `--budget` coupe d'abord les voisins les plus lointains et la sortie
+      dit où elle a coupé (tests)
+- [ ] `--json` : sortie stable, documentée dans `README.md` (test)
+- [ ] `claude-md` : bloc généré entre balises ; texte manuel hors balises préservé ; deux passages successifs rendent
+      un fichier identique ; sans `--ecrire`, rien n'est écrit (tests dans un dossier temporaire)
+- [ ] Mesure sur ArchiMetrics même, pour 3 fichiers cibles : jetons du paquet comparés à la somme des fichiers lus
+      en entier (cibles et voisins), consignée dans `chantiers/evolution/state.md` (calculée, D-029)
+- [ ] `npm test` vert ; `archi verify AM-8` : 0 violation ajoutée
+
+## archi:archimetrics:lots/AM-8:54-55 — § Critères de terminaison
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Critères de terminaison
+Cases cochées, ou budget atteint : le lot s'arrête et le journal dit ce qui reste.
+
+## archi:archimetrics:lots/AM-8:57-60 — § Décisions à soumettre
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Décisions à soumettre
+[À VÉRIFIER] La forme du symbole cible (`fichier#nom` ou `nom` seul) : la fiche propose les deux, avec un refus si le
+symbole est ambigu. La génération réelle des `CLAUDE.md` dans les autres dépôts est un geste de l'auteur, mené dans
+chacun de ces dépôts (règle 1) : ce lot ne livre que l'outil.
+
+## archi:archimetrics:lots/AM-8:62-65 — § Journal
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Journal
+- 2026-11-26 : fiche écrite par une session d'archi, à la demande de l'auteur, volet ArchiMetrics de D-086 (a)
+  (validée). À lancer après AF-7 (réponse de l'auteur). En attente de l'accord de l'auteur.
+- 2026-11-27 : fiche acceptée par l'auteur (« Accord et lancement depuis le cockpit »).
+
+## git:archimetrics:chantiers/evolution/state.md:1-6 — § Chantier « évolution » d'ArchiMetrics — état
+(résultat de recherche n° 1 (score 15.29545))
+
+# Chantier « évolution » d'ArchiMetrics — état
+
+> Vérifié le **2026-11-23** : AM-0 à AM-3 fusionnés dans `main` (AM-3 validé, code `25e665d`) ; AM-4 validé et
+> fusionné dans `main` (code `86be015`) ; `v1` sur `68392ca`.
+> Cible du chantier : Phase 2 de `C:\jgr\archi\ARCHI_ROADMAP.md` (lots AM-0 à AM-6). Plan interne : [roadmap.md](roadmap.md).
+> Statuts : [CONSTAT] (fichier cité), [INTERPRÉTATION], [HYPOTHÈSE], [À VÉRIFIER].
+
+## git:archimetrics:chantiers/evolution/roadmap.md:1-9 — § Chantier « évolution » d'ArchiMetrics — roadmap interne
+(résultat de recherche n° 2 (score 14.16795))
+
+# Chantier « évolution » d'ArchiMetrics — roadmap interne
+
+> Cible, livrables et critères de fin de chaque lot : **Phase 2** de `C:\jgr\archi\ARCHI_ROADMAP.md` (seule référence,
+> non recopiée ici). Ce document n'ajoute que ce qui est propre au dépôt : fichiers touchés, ordre interne, risques,
+> et ce que l'audit de [state.md](state.md) retire ou ajoute à chaque lot.
+> Statut : **validée par l'auteur le 2026-11-23** (fin d'AM-0). AM-1 : fait sur `lot/AM-1` (voir [state.md](state.md)).
+
+Ordre : AM-1 → (AM-2 ‖ AM-3) → AM-4 → AM-5 → AM-6. Une branche `lot/AM-n` par lot, partie de la précédente tant que
+rien n'est fusionné.
+
+## git:archimetrics:chantiers/evolution/state.md:8-47 — § Chantier « évolution » d'ArchiMetrics — état › Où en est-on
+(résultat de recherche n° 3 (score 12.15175))
+
+## Où en est-on
+
+- **AM-0 fait** : audit ci-dessous, [roadmap.md](roadmap.md), baseline initiale ; roadmap, DS-1 et DS-2 **acceptées par
+  l'auteur le 2026-11-23** (reportées : D-018, D-019).
+- **AM-0 et AM-1 fusionnés dans `main`** (`68392ca`, étiquette `v1`) [CONSTAT `git log`, `git tag --points-at`].
+- **AM-1 fait** : `schemaVersion: "archimetrics.metrics/1"`, `schemas/metrics.schema.json`
+  et `schemas/metrics-diff.schema.json`, validateur `src/schema.mjs`, `archimetrics diff` (deux fichiers, ou
+  `--base <ref> [--head <ref>] [--config f]`), règle de compatibilité dans `README.md`. Détail et preuves :
+  « Comparaison vérifiée sur scribe » ci-dessous. `npm test` : **26 tests verts** (15 au départ).
+- **DS-3 tranchée par D-020** (validée, option (c)) : chaque côté de `diff --base` garde sa configuration, avec un
+  avertissement si elles diffèrent ; à livrer dans AM-2.
+- **D-020 livrée dans AM-2** : `diff --base` avertit quand les deux configurations déclarées diffèrent (voir AM-2).
+- **AM-2 fait, validé par l'auteur et fusionné dans `main`** le 2026-11-23 (avance rapide depuis `lot/AM-2`, non
+  poussé ; l'étiquette `v1` n'a pas bougé) : découverte zero config (`src/discover/`), champs
+  `origine` / `confiance` / `indices`, avertissement de D-020. Détail et preuves : « Découverte vérifiée (AM-2) »
+  ci-dessous. `npm test` : **35 tests verts** ; `check --root . --no-git` : 0 violation nouvelle, 37 tolérées.
+- **AM-3 fait, validé par l'auteur et fusionné dans `main`** le 2026-11-23 (avance rapide depuis `lot/AM-3`, non poussé) : `src/llm/` (interface fournisseur, Ollama, compatible OpenAI,
+  JSON validé + réessai, garde `--allow-remote`) et banc `bench/` (10 diffs, `node bench/run.mjs`). Détail et mesures :
+  « Banc de revue (AM-3) » ci-dessous. `npm test` : **56 tests verts** ; `check --root .` : 0 violation nouvelle, 37 tolérées.
+- **AM-4 fait, validé par l'auteur et fusionné dans `main`** le 2026-11-23 (avance rapide depuis `lot/AM-4`, non
+  poussé), critère du banc non tenu au sens de D-035 (validée, (a) + (c)) : `archimetrics review` (`src/review/`,
+  `schemas/review.schema.json`, mode `--mode revue` du banc). Détail et mesures : « Revue (AM-4) » ci-dessous.
+  `npm test` : **69 tests verts** ; `check --root .` : 0 violation nouvelle, 37 tolérées. Critère du banc : D-035 (validée)
+  dans `C:\jgr\archi\ARCHI_DECISIONS.md` ; la revue LLM n'est qu'un avis non bloquant jusqu'à AM-4b.
+- **AM-4b fait, validé par l'auteur et fusionné dans `main`** le 2026-11-24 (avance rapide depuis `lot/AM-4b`, non
+  poussé) : `archimetrics review
+  --contexte fichier`. Au cumul de 3 passages à chaud (`71fbe0e3`), **D-035 (a) tenu** : défauts 6/15, sains 15/15, faux
+  0/6, ≈ 30 min le banc. Détail : « Rappel de la revue (AM-4b) » ci-dessous. `npm test` : **73 tests verts** ; `check
+  --root .` : 0 violation nouvelle, 37 tolérées. Contexte par défaut de la revue : **D-036** (proposée) dans
+  `C:\jgr\archi\ARCHI_DECISIONS.md` ; la revue LLM reste un avis non bloquant.
+- **Prochain lot** : AM-5 (restitution, avec D-021) au choix de l'auteur.
+- **DS-4 acceptée** (option (b), 2026-11-23) : relevé de découverte en champ `discovery` de premier niveau et page
+  « Découverte » du rapport, avec AM-5 ; reportée : D-021.
+- `chantiers/ecosysteme/` (dossier vide) supprimé par `rmdir` [CONSTAT].
+- **Baseline** : `node bin/archimetrics.mjs check --root . --no-git` relève **37 violations**, comme attendu (aucun
+  écart avec 37) [CONSTAT] : `functionLines` 8, `cyclomatic` 12, `cognitive` 16, `nesting` 1. Elles sont toutes
+  tolérées par `archimetrics.baseline.json` (écrit par `archimetrics baseline --root .`). À partir de ce commit, toute
+  violation nouvelle fait échouer `check`, et la CI (`.github/workflows/ci.yml`, qui passe l'Action sur le dépôt) aussi
+  [INTERPRÉTATION] ; en mode strict, une violation corrigée doit aussi sortir de la baseline.
+- Point de départ [CONSTAT] : 23 fichiers, 2 387 lignes de code, 409 fonctions, duplication 1,1 %, 0 cycle,
+
+## git:archimetrics:chantiers/evolution/state.md:48-48 — § Chantier « évolution » d'ArchiMetrics — état › Où en est-on
+(résultat de recherche n° 4 (score 12.15175))
+
+  13 exports morts ; `npm test` : 15 tests verts.
+
+## git:archimetrics:chantiers/evolution/state.md:301-334 — § Chantier « évolution » d'ArchiMetrics — état › Journal
+(résultat de recherche n° 5 (score 11.80675))
+
+## Journal
+
+- **2026-11-23** — Ouverture du chantier (AM-0) : branche `lot/AM-0` depuis `main` (`bcb1e3f`) ; `chantiers/ecosysteme/`
+  supprimé ; audit ; roadmap ; `check --no-git` = 37 violations ; baseline écrite ; `npm test` 15/15. Commit `03177a2`.
+- **2026-11-23** — Roadmap, DS-1 et DS-2 acceptées par l'auteur. AM-1 sur `lot/AM-1` : tous les appels Git passent par
+  `src/git.mjs` (liste de lecture, observateur pour les tests) ; `cfg.useGit = false` pour une révision extraite ;
+  inventaire `files` (non garanti) ajouté à `metrics.json` pour les fichiers apparus / disparus ; extraction de
+  `git archive` par un lecteur tar minimal (`src/tar.mjs`, pas de dépendance au `tar` du système) ; `--config` ajouté à
+  `diff --base` (DS-3). `npm test` 26/26 ; `check --root . --no-git` : 0 violation nouvelle, 37 tolérées.
+- **2026-11-23** — AM-0 et AM-1 fusionnés dans `main` (`68392ca`, étiquette `v1`). DS-3 tranchée par D-020 (option (c),
+  avertissement à livrer dans AM-2). Prochain lot : AM-2.
+- **2026-11-23** — AM-2 sur `lot/AM-2` (depuis `chantier/etat-apres-AM-1`) : `src/discover/` (`scan`, `workspaces`,
+  `aliases`, `python`, `entries`, `generated`, `index`), branché dans `loadConfig` ; `groups.mjs` (origine, plus de groupe
+  de tests seuls) ; `coupling.mjs` (`*.worker.*`, `resolution`) ; D-020 dans `diff-cli.mjs` / `diff.mjs` ; schéma
+  (champs facultatifs) ; README. Essais sur scribe, CC, jgr-ui (copies hors dépôt). `npm test` 35/35 ; `check` : 0
+  violation nouvelle, 37 tolérées. DS-4 proposée.
+- **2026-11-23** — DS-4 acceptée par l'auteur, option (b) : `discovery` de premier niveau et page « Découverte », avec
+  AM-5 ; reportée dans `ARCHI_DECISIONS.md` : D-021.
+- **2026-11-23** — AM-2 validé par l'auteur ; `lot/AM-2` fusionné dans `main` par avance rapide (35 tests verts, 0
+  violation nouvelle sur la pointe du lot) ; rien de poussé ; `v1` inchangée.
+- **2026-11-23** — AM-3 sur `lot/AM-3` (depuis `main`, `b972799`) : `src/llm/` (`provider`, `ollama`, `openai-compatible`,
+  `http`, `json`, `index`) ; `bench/` (`cas.json`, 10 diffs, `lib.mjs`, `run.mjs`, `README.md`, `resultats.md`) ; tests
+  `llm.test.mjs` et `bench.test.mjs`. `npm test` 56/56 ; `check` : 0 violation nouvelle, 37 tolérées. Fins de ligne du
+  banc ramenées à LF (empreinte stable sous `core.autocrlf`). D-034 (b) appliquée avant tout push : diffs de scribe
+  extraits à la volée, et commits du lot refaits pour qu'aucun ne contienne d'extrait de scribe. Ni push ni fusion : à
+  valider par l'auteur.
+- **2026-11-23** — AM-3 validé par l'auteur ; `lot/AM-3` fusionné dans `main` par avance rapide (56 tests verts, 0 violation
+  nouvelle, `archi verify` ok sur la pointe du lot) ; rien de poussé ; `v1` inchangée.
+- **2026-11-24** — AM-4b sur `lot/AM-4b` (depuis `main`, `117d7b7`) : `--contexte fichier` et `--num-ctx` (revue et
+  banc), filtre de preuve sur les « \n » littéraux (consigne `revue-am4b-1`), fichiers après le changement dans le banc
+  (`780dd51`). Mesures : `71fbe0e3` tient D-035 (a) (6/15, 15/15, 0/6) ; `1880f419` (diff) non. `npm test` 73/73 ;
+  `check` : 0 violation nouvelle, 37 tolérées. D-036 proposée. Ni push ni fusion : à valider par l'auteur.
+- **2026-11-24** — AM-4b validé par l'auteur ; `lot/AM-4b` fusionné dans `main` par avance rapide (73 tests verts) ; rien de
+  poussé ; `v1` inchangée. D-036 reste proposée.
+
+## archi:archimetrics:lots/AM-3:1-13
+(résultat de recherche n° 6 (score 11.7905))
+
+---
+id: AM-3
+projet: archimetrics
+chantier: evolution
+statut: validé
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 6h }
+perimetre: [src/llm/**, bench/**, test/**, chantiers/evolution/**]
+interdit: [push, fusion, PR, étiquette v1, écriture dans scribe, fetch/pull/checkout/stash dans scribe, dépendance npm, appel distant sans --allow-remote, réseau dans npm test]
+depend_de: [AM-0, D-007]
+branche: lot/AM-3
+---
+
+## archi:archimetrics:lots/AM-4:1-13
+(résultat de recherche n° 7 (score 11.723))
+
+---
+id: AM-4
+projet: archimetrics
+chantier: evolution
+statut: validé
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 6h }
+perimetre: [src/review/**, schemas/review.schema.json, bin/archimetrics.mjs, bench/**, test/**, chantiers/evolution/**]
+interdit: [push, fusion, PR, étiquette v1, écriture dans scribe, fetch/pull/checkout/stash dans scribe, dépendance npm, appel distant sans --allow-remote, réseau dans npm test]
+depend_de: [AM-3, D-007, D-034]
+branche: lot/AM-4
+---
+
+## archi:archimetrics:lots/AM-2:1-13
+(résultat de recherche n° 8 (score 11.6579))
+
+---
+id: AM-2
+projet: archimetrics
+chantier: evolution
+statut: validé
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 1j }
+perimetre: [src/config.mjs, src/discover/**, src/metrics/groups.mjs, src/metrics/coupling.mjs, src/diff.mjs, src/diff-cli.mjs, schemas/metrics.schema.json, test/**, README.md, chantiers/evolution/**, archimetrics.baseline.json]
+interdit: [push, fusion, étiquette v1, écriture dans scribe, dépendance npm, réseau, exécution de vite.config]
+depend_de: [AM-1]
+branche: lot/AM-2
+---
