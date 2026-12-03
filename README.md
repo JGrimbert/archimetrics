@@ -259,6 +259,21 @@ modifié, supprimé ou illisible depuis le passage précédent passe `à vérifi
 sans base : seule écriture, le cache `.archimetrics/documents/inventaire.json`. Détails et limites :
 [`docs/document-context-engine/inventaire.md`](docs/document-context-engine/inventaire.md).
 
+## Recherche de passages : `archimetrics chercher`
+
+```
+node bin/archimetrics.mjs chercher "fraîcheur empreinte AM-14"            # liste lisible, 10 résultats
+node bin/archimetrics.mjs chercher D-127 --archi ../archi --lot AM-15 --json --max 5
+```
+
+Découpe les artefacts de l'inventaire en passages `archi.doc.passage/1` (sections Markdown par titres, lignes
+1-indexées, sections longues bornées ; relevés JSON par pointeur) et les classe pour la requête : BM25 en JavaScript
+pur sur le titre (poids 3), le chemin de titres (2), le chemin du fichier (1,5) et le texte (1), références explicites
+`D-xxx`, `AM-15`, `#n` (4), bonus du lot visé (2). Le score est la somme de ses raisons, affichées ; égalités départagées
+par l'identifiant, doublons fusionnés, fraîcheur de la source reportée. Sans LLM, sans réseau, sans base, sans écriture.
+Critères, existant repris (lolve-cartography, Claudicator, cockpit) et limites :
+[`docs/document-context-engine/recherche.md`](docs/document-context-engine/recherche.md).
+
 ## Limites connues
 
 - Complexité cognitive approchée : ni sauts étiquetés ni récursion ; une fonction imbriquée est mesurée à part.
