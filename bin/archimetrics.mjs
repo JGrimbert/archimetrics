@@ -19,6 +19,9 @@
 //                          (archi.doc.artifact/1) : .md suivis, relevés, fiches et décisions d'archi ; fraîcheur (src/documents/inventaire)
 //   archimetrics chercher  <requête> [--root .] [--archi <dossier>] [--lot <id>] [--max n] [--json]   passages de
 //                          l'inventaire classés par score lexical explicable (archi.doc.search-result/1) (src/documents/recherche)
+//   archimetrics paquet    --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--archi <dossier>] [--json | --texte]
+//                          paquet de contexte budgété (archi.doc.context-pack/1) : sélection explicite gardée, exclusions
+//                          motivées, dépassements ; résumé, manifeste ou texte assemblé (src/documents/paquet)
 // Options : --no-git (sans points chauds) ; --summary <fichier> (compte rendu Markdown du check, ex. $GITHUB_STEP_SUMMARY).
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -30,6 +33,7 @@ import { runClaudeMd, runContexte } from '../src/contexte/cli.mjs'
 import { runReview } from '../src/review/cli.mjs'
 import { runInventaire } from '../src/documents/inventaire/cli.mjs'
 import { runChercher } from '../src/documents/recherche/cli.mjs'
+import { runPaquet } from '../src/documents/paquet/cli.mjs'
 import { collect } from '../src/metrics/index.mjs'
 import { checkMarkdown } from '../src/report/markdown.mjs'
 import { writeReport } from '../src/report/index.mjs'
@@ -54,6 +58,7 @@ if (cmd === 'contexte') process.exit(runContexte(argv))
 if (cmd === 'claude-md') process.exit(runClaudeMd(argv))
 if (cmd === 'inventaire') process.exit(runInventaire(argv))
 if (cmd === 'chercher') process.exit(runChercher(argv))
+if (cmd === 'paquet') process.exit(runPaquet(argv))
 
 const root = resolve(opt('root', '.'))
 const cfg = loadConfig(root, opt('config'))
