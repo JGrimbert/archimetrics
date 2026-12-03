@@ -1,0 +1,107 @@
+{
+  "schema": "archi.idee-dossier/1",
+  "seuil": 0.3,
+  "projet": "archimetrics",
+  "pivot": {
+    "id": "20261203-0346-remplissage-du-budget-au",
+    "titre": "Remplissage du budget au-delà du premier passage qui ne tient pas",
+    "statut": "notée",
+    "date": "2026-12-03T03:46",
+    "nature": "idée",
+    "texte": "Le paquet remplit strictement par rang : un gros passage bien classé qui ne tient pas arrête le remplissage, et des passages plus courts moins bien classés restent exclus pour budget. Avec --budget 300 sur ArchiMetrics, aucun résultat n'entre. Une variante qui saute les passages trop gros et continue (le motif reste budget) serait plus utile ; à trancher par l'auteur.",
+    "ancrages": [],
+    "lots": [
+      {
+        "lot": "AM-16",
+        "statut": "validé"
+      }
+    ],
+    "revues": 0
+  },
+  "voisines": [
+    {
+      "id": "20261203-0348-remplissage-du-budget-au",
+      "titre": "Remplissage du budget au-delà du premier passage qui ne tient pas",
+      "statut": "notée",
+      "date": "2026-12-03T03:48",
+      "nature": "idée",
+      "texte": "Le paquet remplit strictement par rang : un gros passage bien classé qui ne tient pas arrête le remplissage. Une variante qui saute les passages trop gros et continue serait plus utile pour les petits budgets ; à trancher par l'auteur.",
+      "score": 1,
+      "mots": [
+        "budget",
+        "dela",
+        "passage",
+        "premier",
+        "remplissage",
+        "tient"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-16",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0906-cout-reel-du-json-de-con",
+      "titre": "Coût réel du JSON de contexte au-delà de sa part de budget",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "constat",
+      "texte": "contexte compte les textes (jetons.total 1 991) mais le JSON joint coûte 4 184 jetons estimés pour --budget 2000 (M4) ; compter l'enveloppe ou fournir une sortie compacte.",
+      "score": 0.33,
+      "mots": [
+        "budget",
+        "dela"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    }
+  ],
+  "groupe": {
+    "ancragesCommuns": [],
+    "lotsCommuns": [
+      {
+        "lot": "AM-16",
+        "ids": [
+          "20261203-0346-remplissage-du-budget-au",
+          "20261203-0348-remplissage-du-budget-au"
+        ]
+      }
+    ],
+    "plusAncienne": "2026-12-03T03:46",
+    "plusRecente": "2026-12-03T09:06",
+    "matrice": {
+      "ids": [
+        "20261203-0346-remplissage-du-budget-au",
+        "20261203-0348-remplissage-du-budget-au",
+        "20261203-0906-cout-reel-du-json-de-con"
+      ],
+      "scores": [
+        [
+          null,
+          1,
+          0.33
+        ],
+        [
+          1,
+          null,
+          0.33
+        ],
+        [
+          0.29,
+          0.29,
+          null
+        ]
+      ]
+    }
+  }
+}

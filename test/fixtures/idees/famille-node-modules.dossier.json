@@ -1,0 +1,218 @@
+{
+  "schema": "archi.idee-dossier/1",
+  "seuil": 0.3,
+  "projet": "archimetrics",
+  "pivot": {
+    "id": "20261203-0744-node-modules-absent-des",
+    "titre": "node_modules absent des bacs ArchiForge",
+    "statut": "notée",
+    "date": "2026-12-03T07:44",
+    "nature": "défaut",
+    "texte": "Comme pour AM-17, le bac n'a pas de node_modules : les tests qui chargent typescript échouent tant qu'on ne copie pas node_modules depuis C:/jgr/archimetrics. ArchiForge pourrait le préparer à la création du bac.",
+    "ancrages": [],
+    "lots": [
+      {
+        "lot": "AM-18",
+        "statut": "validé"
+      }
+    ],
+    "revues": 0
+  },
+  "voisines": [
+    {
+      "id": "20261203-0405-preparer-node-modules-da",
+      "titre": "Préparer node_modules dans les bacs d'ArchiForge",
+      "statut": "notée",
+      "date": "2026-12-03T04:05",
+      "nature": "défaut",
+      "texte": "Le worktree d'un lot est créé sans node_modules : node --test échoue sur 6 fichiers (typescript introuvable) alors que le code est celui de main, et archi verify classe l'échec en « tests ». ArchiForge pourrait copier node_modules du dépôt source (ou lancer npm ci) à la création du bac.",
+      "score": 0.8,
+      "mots": [
+        "archiforge",
+        "bacs",
+        "modules",
+        "node"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-17",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0348-preparer-node-modules-da",
+      "titre": "Préparer node_modules dans les bacs avant archi verify",
+      "statut": "notée",
+      "date": "2026-12-03T03:48",
+      "nature": "défaut",
+      "texte": "Les worktrees d'ArchiForge n'ont pas de node_modules. Les tests d'ArchiMetrics qui importent typescript (analyze, contexte, diff, discover, review, schema) échouent alors quel que soit le lot. Pour AM-16, la session a remis un lien vers C:\\jgr\\archimetrics\\node_modules dans le bac ; ArchiForge devrait le faire à la création du bac, par un lien ou par npm ci si le réseau est permis.",
+      "score": 0.8,
+      "mots": [
+        "archiforge",
+        "bacs",
+        "modules",
+        "node"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-16",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0016-installer-les-dependance",
+      "titre": "Installer les dépendances à la création des bacs d'ArchiForge",
+      "statut": "notée",
+      "date": "2026-12-03T00:16",
+      "nature": "défaut",
+      "texte": "git worktree add ne recopie pas node_modules (ignoré par Git) : les tests d'un projet Node sont rouges dans tout bac neuf. AM-11 a dû s'arrêter puis faire npm ci sur accord de l'auteur ; ArchiForge pourrait lancer npm ci (ou relier node_modules) à la création du bac.",
+      "score": 0.8,
+      "mots": [
+        "archiforge",
+        "bacs",
+        "modules",
+        "node"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-11",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0007-les-bacs-d-archiforge-n",
+      "titre": "Les bacs d'ArchiForge n'ont pas de node_modules",
+      "statut": "notée",
+      "date": "2026-12-03T00:07",
+      "nature": "défaut",
+      "texte": "git worktree add ne recopie pas le dossier node_modules, qui est ignoré par Git : tout lot d'un projet Node a des tests rouges dans son bac (constaté pour AM-11 au lancement puis par archi verify). À installer ou relier à la création du bac.",
+      "score": 0.8,
+      "mots": [
+        "archiforge",
+        "bacs",
+        "modules",
+        "node"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-11",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0404-le-bac-du-lot-n-a-pas-no",
+      "titre": "Le bac du lot n'a pas node_modules",
+      "statut": "notée",
+      "date": "2026-12-03T04:04",
+      "nature": "constat",
+      "texte": "Dans le worktree, node --test échoue sur 6 fichiers et archimetrics contexte échoue faute de typescript ; il a fallu lier node_modules le temps du test. ArchiForge pourrait préparer le bac (jonction ou npm ci).",
+      "score": 0.6,
+      "mots": [
+        "archiforge",
+        "modules",
+        "node"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-17",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    }
+  ],
+  "groupe": {
+    "ancragesCommuns": [],
+    "lotsCommuns": [
+      {
+        "lot": "AM-11",
+        "ids": [
+          "20261203-0016-installer-les-dependance",
+          "20261203-0007-les-bacs-d-archiforge-n"
+        ]
+      },
+      {
+        "lot": "AM-17",
+        "ids": [
+          "20261203-0405-preparer-node-modules-da",
+          "20261203-0404-le-bac-du-lot-n-a-pas-no"
+        ]
+      }
+    ],
+    "plusAncienne": "2026-12-03T00:07",
+    "plusRecente": "2026-12-03T07:44",
+    "matrice": {
+      "ids": [
+        "20261203-0744-node-modules-absent-des",
+        "20261203-0405-preparer-node-modules-da",
+        "20261203-0348-preparer-node-modules-da",
+        "20261203-0016-installer-les-dependance",
+        "20261203-0007-les-bacs-d-archiforge-n",
+        "20261203-0404-le-bac-du-lot-n-a-pas-no"
+      ],
+      "scores": [
+        [
+          null,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.6
+        ],
+        [
+          1,
+          null,
+          1,
+          0.8,
+          0.8,
+          0.8
+        ],
+        [
+          0.67,
+          1,
+          null,
+          0.5,
+          0.83,
+          0.5
+        ],
+        [
+          0.6,
+          0.6,
+          0.6,
+          null,
+          0.8,
+          0.2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          null,
+          0.75
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          null
+        ]
+      ]
+    }
+  }
+}

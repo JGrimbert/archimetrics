@@ -1,0 +1,132 @@
+{
+  "schema": "archi.idee-dossier/1",
+  "seuil": 0.3,
+  "projet": "archimetrics",
+  "pivot": {
+    "id": "20261203-0810-forme-du-json-de-paquet",
+    "titre": "Forme du --json de paquet avec --lot",
+    "statut": "notée",
+    "date": "2026-12-03T08:10",
+    "nature": "question",
+    "texte": "Avec --lot, `paquet --json` rend { requete, fiche, references_introuvables, pack } au lieu du manifeste seul : un consommateur (ArchiForge) devra lire `pack`. À confirmer ou à remplacer par une option dédiée.",
+    "ancrages": [],
+    "lots": [
+      {
+        "lot": "AM-19",
+        "statut": "validé"
+      }
+    ],
+    "revues": 0
+  },
+  "voisines": [
+    {
+      "id": "20261203-0906-script-npm-controle-abse",
+      "titre": "Script npm « controle » absent d'ArchiMetrics",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "remarque",
+      "texte": "Les consignes de session demandent npm run controle (AF-83) ; package.json d'ArchiMetrics n'a que test et self.",
+      "score": 0.33,
+      "mots": [
+        "json"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0906-reference-vue-a-b-introu",
+      "titre": "Référence .vue:a-b introuvable dans le paquet",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "défaut",
+      "texte": "AF-94 cite ui/src/composants/VueLot.vue:148-150 ; aucun passage ne recoupe ces lignes (passages .vue 30-51, 103-123…). Le découpage des .vue laisse des trous.",
+      "score": 0.33,
+      "mots": [
+        "paquet"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0906-project-id-d-un-depot-li",
+      "titre": "project_id d'un dépôt lié sans package.json dépend du nom du dossier",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "défaut",
+      "texte": "Rejeu M3 d'AM-21 : git:M3-archirouteur contre git:M3-archirouteur-bis ; le manifeste n'est rejouable qu'à chemin égal. Prendre le nom du dépôt d'origine (remote, ou nom passé à --depot).",
+      "score": 0.33,
+      "mots": [
+        "json"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    }
+  ],
+  "groupe": {
+    "ancragesCommuns": [],
+    "lotsCommuns": [
+      {
+        "lot": "AM-21",
+        "ids": [
+          "20261203-0906-script-npm-controle-abse",
+          "20261203-0906-reference-vue-a-b-introu",
+          "20261203-0906-project-id-d-un-depot-li"
+        ]
+      }
+    ],
+    "plusAncienne": "2026-12-03T08:10",
+    "plusRecente": "2026-12-03T09:06",
+    "matrice": {
+      "ids": [
+        "20261203-0810-forme-du-json-de-paquet",
+        "20261203-0906-script-npm-controle-abse",
+        "20261203-0906-reference-vue-a-b-introu",
+        "20261203-0906-project-id-d-un-depot-li"
+      ],
+      "scores": [
+        [
+          null,
+          0.33,
+          0.33,
+          0.33
+        ],
+        [
+          0,
+          null,
+          0,
+          0
+        ],
+        [
+          0.33,
+          0,
+          null,
+          0
+        ],
+        [
+          0.17,
+          0.33,
+          0,
+          null
+        ]
+      ]
+    }
+  }
+}

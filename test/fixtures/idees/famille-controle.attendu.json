@@ -1,0 +1,10 @@
+{
+ "groupe": [
+  "20261203-0906-script-npm-controle-abse",
+  "20261203-0810-script-npm-controle-abse",
+  "20261203-0348-script-npm-run-controle",
+  "20261203-0346-script-npm-run-controle",
+  "20261203-0113-script-npm-run-controle"
+ ],
+ "note": "Famille de doublons de D-130 : script npm « controle » absent d'ArchiMetrics."
+}

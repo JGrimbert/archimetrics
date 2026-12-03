@@ -1,0 +1,212 @@
+{
+  "schema": "archi.idee-dossier/1",
+  "seuil": 0.3,
+  "projet": "archimetrics",
+  "pivot": {
+    "id": "20261203-0744-script-npm-controle-abse",
+    "titre": "Script npm « controle » absent d'ArchiMetrics",
+    "statut": "notée",
+    "date": "2026-12-03T07:44",
+    "nature": "constat",
+    "texte": "Les consignes de session demandent `npm run controle` (AF-83), mais package.json d'ArchiMetrics n'a pas ce script ; contrôle fait par node --test et archimetrics diff.",
+    "ancrages": [],
+    "lots": [
+      {
+        "lot": "AM-18",
+        "statut": "validé"
+      }
+    ],
+    "revues": 0
+  },
+  "voisines": [
+    {
+      "id": "20261203-0906-script-npm-controle-abse",
+      "titre": "Script npm « controle » absent d'ArchiMetrics",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "remarque",
+      "texte": "Les consignes de session demandent npm run controle (AF-83) ; package.json d'ArchiMetrics n'a que test et self.",
+      "score": 1,
+      "mots": [
+        "absent",
+        "archimetrics",
+        "controle",
+        "script"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0810-script-npm-controle-abse",
+      "titre": "Script npm « controle » absent du dépôt",
+      "statut": "notée",
+      "date": "2026-12-03T08:10",
+      "nature": "constat",
+      "texte": "La consigne de session demande `npm run controle` (AF-83), mais le package.json d'ArchiMetrics sur main n'a pas ce script ; contrôle fait par node --test et archimetrics diff --base main.",
+      "score": 1,
+      "mots": [
+        "absent",
+        "archimetrics",
+        "controle",
+        "script"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-19",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0348-script-npm-run-controle",
+      "titre": "Script npm run controle absent d'ArchiMetrics",
+      "statut": "notée",
+      "date": "2026-12-03T03:48",
+      "nature": "constat",
+      "texte": "Les consignes de session demandent npm run controle (AF-83), mais package.json d'ArchiMetrics ne définit que test et self.",
+      "score": 1,
+      "mots": [
+        "absent",
+        "archimetrics",
+        "controle",
+        "script"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-16",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0346-script-npm-run-controle",
+      "titre": "Script npm run controle absent d'ArchiMetrics",
+      "statut": "notée",
+      "date": "2026-12-03T03:46",
+      "nature": "constat",
+      "texte": "Les consignes de session demandent npm run controle (AF-83), mais package.json d'ArchiMetrics ne définit que test et self. Le diff ArchiMetrics a servi de contrôle.",
+      "score": 1,
+      "mots": [
+        "absent",
+        "archimetrics",
+        "controle",
+        "script"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-16",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0113-script-npm-run-controle",
+      "titre": "Script npm run controle absent du dépôt archimetrics",
+      "statut": "notée",
+      "date": "2026-12-03T01:13",
+      "nature": "défaut",
+      "texte": "Les consignes de session demandent `npm run controle` (AF-83), mais package.json n'a que `test` et `self`. Ajouter le script, ou adapter la consigne pour ce projet.",
+      "score": 1,
+      "mots": [
+        "absent",
+        "archimetrics",
+        "controle",
+        "script"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-15",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    }
+  ],
+  "groupe": {
+    "ancragesCommuns": [],
+    "lotsCommuns": [
+      {
+        "lot": "AM-16",
+        "ids": [
+          "20261203-0348-script-npm-run-controle",
+          "20261203-0346-script-npm-run-controle"
+        ]
+      }
+    ],
+    "plusAncienne": "2026-12-03T01:13",
+    "plusRecente": "2026-12-03T09:06",
+    "matrice": {
+      "ids": [
+        "20261203-0744-script-npm-controle-abse",
+        "20261203-0906-script-npm-controle-abse",
+        "20261203-0810-script-npm-controle-abse",
+        "20261203-0348-script-npm-run-controle",
+        "20261203-0346-script-npm-run-controle",
+        "20261203-0113-script-npm-run-controle"
+      ],
+      "scores": [
+        [
+          null,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          null,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.75,
+          0.75,
+          null,
+          0.75,
+          0.75,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          null,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          null,
+          1
+        ],
+        [
+          0.8,
+          0.8,
+          1,
+          0.8,
+          0.8,
+          null
+        ]
+      ]
+    }
+  }
+}

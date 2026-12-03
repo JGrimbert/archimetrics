@@ -1,0 +1,132 @@
+{
+  "schema": "archi.idee-dossier/1",
+  "seuil": 0.3,
+  "projet": "archimetrics",
+  "pivot": {
+    "id": "20261203-0744-le-code-pese-68-a-85-des",
+    "titre": "Le code pèse 68 à 85 % des passages",
+    "statut": "notée",
+    "date": "2026-12-03T07:44",
+    "nature": "remarque",
+    "texte": "Avec git.code, le code fournit 993 passages sur 1 169 pour ArchiMetrics seul et 4 466 sur 6 529 avec archi et ArchiForge ; chercher passe d'environ 0,25 s à 1,9 s. À prendre en compte à l'étape 2 de D-129 (bonus de projet, remplissage) et à la remesure.",
+    "ancrages": [],
+    "lots": [
+      {
+        "lot": "AM-18",
+        "statut": "validé"
+      }
+    ],
+    "revues": 0
+  },
+  "voisines": [
+    {
+      "id": "20261203-0404-inventaire-documentaire",
+      "titre": "Inventaire documentaire : passages de code et dépôts liés",
+      "statut": "notée",
+      "date": "2026-12-03T04:04",
+      "nature": "idée",
+      "texte": "13 des 17 manques du paquet B viennent de l'inventaire (code, ArchiForge, issues). Proposition : passages de code (en-têtes, signatures, fichier:lignes cités par la fiche) et lecture des dépôts liés ; puis refaire la mesure AM-17.",
+      "score": 0.67,
+      "mots": [
+        "code",
+        "passages"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-17",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0906-reference-vue-a-b-introu",
+      "titre": "Référence .vue:a-b introuvable dans le paquet",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "défaut",
+      "texte": "AF-94 cite ui/src/composants/VueLot.vue:148-150 ; aucun passage ne recoupe ces lignes (passages .vue 30-51, 103-123…). Le découpage des .vue laisse des trous.",
+      "score": 0.33,
+      "mots": [
+        "passages"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0405-preparer-node-modules-da",
+      "titre": "Préparer node_modules dans les bacs d'ArchiForge",
+      "statut": "notée",
+      "date": "2026-12-03T04:05",
+      "nature": "défaut",
+      "texte": "Le worktree d'un lot est créé sans node_modules : node --test échoue sur 6 fichiers (typescript introuvable) alors que le code est celui de main, et archi verify classe l'échec en « tests ». ArchiForge pourrait copier node_modules du dépôt source (ou lancer npm ci) à la création du bac.",
+      "score": 0.33,
+      "mots": [
+        "code"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-17",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    }
+  ],
+  "groupe": {
+    "ancragesCommuns": [],
+    "lotsCommuns": [
+      {
+        "lot": "AM-17",
+        "ids": [
+          "20261203-0404-inventaire-documentaire",
+          "20261203-0405-preparer-node-modules-da"
+        ]
+      }
+    ],
+    "plusAncienne": "2026-12-03T04:04",
+    "plusRecente": "2026-12-03T09:06",
+    "matrice": {
+      "ids": [
+        "20261203-0744-le-code-pese-68-a-85-des",
+        "20261203-0404-inventaire-documentaire",
+        "20261203-0906-reference-vue-a-b-introu",
+        "20261203-0405-preparer-node-modules-da"
+      ],
+      "scores": [
+        [
+          null,
+          0.67,
+          0.33,
+          0.33
+        ],
+        [
+          0.33,
+          null,
+          0.17,
+          0.17
+        ],
+        [
+          0,
+          0.33,
+          null,
+          0.33
+        ],
+        [
+          0.2,
+          0.2,
+          0,
+          null
+        ]
+      ]
+    }
+  }
+}

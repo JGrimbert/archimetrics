@@ -1,0 +1,10 @@
+{
+ "groupe": [
+  "20261203-0405-preparer-node-modules-da",
+  "20261203-0348-preparer-node-modules-da",
+  "20261203-0016-installer-les-dependance",
+  "20261203-0007-les-bacs-d-archiforge-n",
+  "20261203-0404-le-bac-du-lot-n-a-pas-no"
+ ],
+ "note": "Famille de doublons de D-130 : node_modules absent des bacs."
+}

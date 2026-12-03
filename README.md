@@ -301,6 +301,20 @@ ne tient pas est exclu pour `budget` et le remplissage continue avec les suivant
 Sans LLM, sans réseau, sans base, sans écriture. Règles et limites :
 [`docs/document-context-engine/paquet.md`](docs/document-context-engine/paquet.md).
 
+## Synthèse d'idées voisines : `archimetrics idees-synthese`
+
+```
+archi idee rassembler <id> --json | node bin/archimetrics.mjs idees-synthese - --json   # avis sur un dossier
+node bin/archimetrics.mjs idees-synthese dossier.json --model qwen3:4b-instruct-2507-q4_K_M
+node bin/archimetrics.mjs idees-synthese --banc test/fixtures/idees/                   # banc sur les doublons connus
+```
+
+Lit un dossier `archi.idee-dossier/1` (`archi idee rassembler`, F-36) et demande au LLM local (Ollama, D-007) quelles
+voisines parlent du même sujet que le pivot, et un texte fusionné prêt à corriger : sortie
+[`archimetrics.idees-synthese/1`](schemas/idees-synthese.md). Un id ou un ancrage absent du dossier rejette la réponse
+(réessai, puis `invalide`) ; Ollama absent ou délai dépassé : `indisponible`. Code 3 dans ces deux cas, jamais de repli
+distant (`--allow-remote` refusé). Avis non bloquant. Détails et banc : [`docs/idees-synthese.md`](docs/idees-synthese.md).
+
 ## Limites connues
 
 - Complexité cognitive approchée : ni sauts étiquetés ni récursion ; une fonction imbriquée est mesurée à part.

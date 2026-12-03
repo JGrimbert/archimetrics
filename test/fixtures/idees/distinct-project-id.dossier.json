@@ -1,0 +1,136 @@
+{
+  "schema": "archi.idee-dossier/1",
+  "seuil": 0.3,
+  "projet": "archimetrics",
+  "pivot": {
+    "id": "20261203-0906-project-id-d-un-depot-li",
+    "titre": "project_id d'un dépôt lié sans package.json dépend du nom du dossier",
+    "statut": "notée",
+    "date": "2026-12-03T09:06",
+    "nature": "défaut",
+    "texte": "Rejeu M3 d'AM-21 : git:M3-archirouteur contre git:M3-archirouteur-bis ; le manifeste n'est rejouable qu'à chemin égal. Prendre le nom du dépôt d'origine (remote, ou nom passé à --depot).",
+    "ancrages": [],
+    "lots": [
+      {
+        "lot": "AM-21",
+        "statut": "validé"
+      }
+    ],
+    "revues": 0
+  },
+  "voisines": [
+    {
+      "id": "20261203-0810-script-npm-controle-abse",
+      "titre": "Script npm « controle » absent du dépôt",
+      "statut": "notée",
+      "date": "2026-12-03T08:10",
+      "nature": "constat",
+      "texte": "La consigne de session demande `npm run controle` (AF-83), mais le package.json d'ArchiMetrics sur main n'a pas ce script ; contrôle fait par node --test et archimetrics diff --base main.",
+      "score": 0.5,
+      "mots": [
+        "depot",
+        "json",
+        "package"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-19",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0113-script-npm-run-controle",
+      "titre": "Script npm run controle absent du dépôt archimetrics",
+      "statut": "notée",
+      "date": "2026-12-03T01:13",
+      "nature": "défaut",
+      "texte": "Les consignes de session demandent `npm run controle` (AF-83), mais package.json n'a que `test` et `self`. Ajouter le script, ou adapter la consigne pour ce projet.",
+      "score": 0.5,
+      "mots": [
+        "depot",
+        "json",
+        "package"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-15",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    },
+    {
+      "id": "20261203-0906-script-npm-controle-abse",
+      "titre": "Script npm « controle » absent d'ArchiMetrics",
+      "statut": "notée",
+      "date": "2026-12-03T09:06",
+      "nature": "remarque",
+      "texte": "Les consignes de session demandent npm run controle (AF-83) ; package.json d'ArchiMetrics n'a que test et self.",
+      "score": 0.33,
+      "mots": [
+        "json",
+        "package"
+      ],
+      "ancrages": [],
+      "lots": [
+        {
+          "lot": "AM-21",
+          "statut": "validé"
+        }
+      ],
+      "revues": 0
+    }
+  ],
+  "groupe": {
+    "ancragesCommuns": [],
+    "lotsCommuns": [
+      {
+        "lot": "AM-21",
+        "ids": [
+          "20261203-0906-project-id-d-un-depot-li",
+          "20261203-0906-script-npm-controle-abse"
+        ]
+      }
+    ],
+    "plusAncienne": "2026-12-03T01:13",
+    "plusRecente": "2026-12-03T09:06",
+    "matrice": {
+      "ids": [
+        "20261203-0906-project-id-d-un-depot-li",
+        "20261203-0810-script-npm-controle-abse",
+        "20261203-0113-script-npm-run-controle",
+        "20261203-0906-script-npm-controle-abse"
+      ],
+      "scores": [
+        [
+          null,
+          0.5,
+          0.5,
+          0.33
+        ],
+        [
+          0.25,
+          null,
+          1,
+          0.75
+        ],
+        [
+          0.2,
+          1,
+          null,
+          0.8
+        ],
+        [
+          0,
+          1,
+          1,
+          null
+        ]
+      ]
+    }
+  }
+}

@@ -24,6 +24,9 @@
 //                          paquet de contexte budgété (archi.doc.context-pack/1) : sélection explicite gardée, exclusions
 //                          motivées, dépassements ; --lot : requête et références de la fiche ; résumé, manifeste ou texte
 //                          assemblé (src/documents/paquet)
+//   archimetrics idees-synthese <dossier.json | -> [--json] [--model m] | --banc <dossier>   avis du LLM local (Ollama, jamais
+//                          distant) sur un dossier d'idées voisines (archi.idee-dossier/1) : verdicts par paire, groupe, texte
+//                          fusionné (archimetrics.idees-synthese/1) ; code 3 si indisponible ou invalide (src/idees/cli.mjs)
 // Options : --no-git (sans points chauds) ; --summary <fichier> (compte rendu Markdown du check, ex. $GITHUB_STEP_SUMMARY).
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -52,7 +55,8 @@ if (cmd === 'chercher') process.exit(runChercher(argv))
 if (cmd === 'paquet') process.exit(runPaquet(argv))
 if (cmd === 'diff') process.exit((await import('../src/diff-cli.mjs')).runDiff(argv, opt))
 if (cmd === 'review') process.exit(await (await import('../src/review/cli.mjs')).runReview(argv))
-if (cmd === 'contexte') process.exit((await import('../src/contexte/cli.mjs')).runContexte(argv))
+if (cmd === 'idees-synthese') process.exit(await (await import('../src/idees/cli.mjs')).runIdeesSynthese(argv))
+if (cmd === 'contexte')process.exit((await import('../src/contexte/cli.mjs')).runContexte(argv))
 if (cmd === 'claude-md') process.exit((await import('../src/contexte/cli.mjs')).runClaudeMd(argv))
 
 const { compare, readBaseline, writeBaseline } = await import('../src/baseline.mjs')
