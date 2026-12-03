@@ -5,4 +5,4 @@
 - [x] Rejouabilité : la commande `paquet` relancée sur les mêmes sources redonne le même manifeste, vérifié pour au moins une mission — les 4 missions × 2 budgets, sur des copies fraîches, `cmp` sans écart (`resultats.md` § 2)
 - [x] Chaque information critique manquante ou partielle en B rattachée à une cause (inventaire, classement, exclusion motivée, portée lexicale) — `mesure-comparee.md` § 4 (17 informations)
 - [x] Rapport avec conclusion sur la qualité à budget fixé et recommandations pour D-128 volet (a), #3 et les réglages, présentées comme propositions — `mesure-comparee.md` § 6 et § 7
-- [x] `node --test` vert (tests existants inchangés) — 154/154 (bac, avec `node_modules` lié le temps du test ; sans lui, 6 fichiers échouent faute de `typescript`)
+- [x] `node --test` vert (tests existants inchangés) — 154/154 dans le bac (correction 1 : `node_modules`, ignoré par Git, copié depuis `C:/jgr/archimetrics` au même `package.json` ; sans lui, 6 fichiers échouaient faute de `typescript`)
