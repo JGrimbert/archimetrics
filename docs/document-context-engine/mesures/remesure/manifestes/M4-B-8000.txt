@@ -1,0 +1,486 @@
+# Paquet de contexte — archiforge · AF-94
+Budget : 7908 / 8000 jetons (estimé, caractères/4)
+
+## archi:archiforge:lots/AF-94:1-13
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+---
+id: AF-94
+projet: archiforge
+chantier: « Autres gestes » complet — tous les gestes du lot, disponibles ou bloqués, chacun avec sa raison en clair ; aucun geste masqué sans explication
+statut: prévu
+autonomie: N2
+chaine: courte
+budget: { iterations: 2, duree: 45min }
+perimetre: [src/cockpit/etat.js, src/cockpit/disposition.js, ui/src/composants/VueLot.vue, ui/src/composants/element/GestesEntete.vue, ui/src/composants/DetailIssue.vue, ui/src/logique/lot.js, ui/src/logique/colonne.js, test/**, ui/**/*.test.js, docs/cockpit.md, docs/AF-94-criteres.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiForge, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm nouvelle (racine ou ui/), changement des conditions d'exécution d'un geste (gestes.js : un geste bloqué aujourd'hui le reste), exécution d'un geste bloqué, opération destructive hors du dossier temporaire]
+depend_de: []
+branche: lot/AF-94
+---
+
+## archi:archiforge:lots/AF-94:14-45 — § Objectif
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Objectif
+**L'auteur doit voir, pour chaque lot, la liste de tous les gestes possibles : ceux qui sont disponibles, ceux qui
+sont bloqués et la raison de chaque blocage. Il ne doit pas avoir à lire le code ni à demander à un agent.** Le
+2026-12-02, SC-1 (validé, non fusionné, série non jugée) affichait « Étape : aucune ». « Autres gestes » proposait
+10 gestes, mais ni « Livrer », ni « Fusionner », ni « Rejuger et livrer ». Rien n'expliquait leur absence, et il a
+fallu une session d'agent pour retrouver la cause (un `main` en dur, `src/moteur/etats-lots.js:37`).
+
+- [CONSTAT `src/cockpit/etat.js:169-196`] les gestes de lot du catalogue passent par une chaîne de `.filter(...)` :
+  un geste qui ne remplit pas sa condition est **retiré** de la liste, sans raison (fusionner, pousser, livrer,
+  rejuger-livrer, repondre, fiche-accorder, accorder-lancer, valider-livrer, corriger, avancer, issue-publier,
+  reparer).
+- [CONSTAT `src/cockpit/etat.js:197-212`] un geste gardé dont le plan échoue reste affiché avec `commande: null` et
+  `raison` (message de `ErreurGeste`) : le modèle d'un geste bloqué avec sa raison existe déjà, mais seulement pour
+  ceux qui ont passé les filtres.
+- [CONSTAT `src/cockpit/gestes.js`] le catalogue compte 33 entrées `nom:`.
+- [CONSTAT `ui/src/composants/VueLot.vue:148-150`] « Autres gestes » n'affiche que `v.autres`. Le texte « Aucun geste
+  ne lève ce blocage depuis le cockpit : voir « Autres gestes » » renvoie vers une liste incomplète.
+- [À VÉRIFIER] l'emplacement des tests de `ui/` et la construction de `v.autres` (`ui/src/logique/lot.js`).
+
+Le lot fait ceci, et rien de plus :
+1. **API** (`GET /api/etat`, lot) : chaque geste de lot du catalogue figure dans `gestes`. Un geste qu'un filtre
+   retire aujourd'hui y figure avec `commande: null` et une `raison` en clair, qui nomme la condition non remplie et
+   l'état observé. Exemple : « fusionner : série non applicable contre master (série non jugée) ; geste qui la juge :
+   Juger la péremption ». Les conditions ne changent pas : seul leur résultat devient visible.
+2. **Raison actionnable** : quand un autre geste du cockpit lève le blocage, la raison le nomme (champ `debloque_par`,
+   nom du geste, facultatif). Si aucun geste ne le lève, la raison le dit.
+3. **Page du lot et détail d'issue** : « Autres gestes » montre deux groupes, **Disponibles** (bouton et commande),
+   puis **Bloqués** (grisés, avec leur raison et le lien vers le geste qui les débloque). Le compteur donne les deux
+   nombres. Le groupe « Bloqués » est replié par défaut, mais jamais absent.
+4. **Étape « aucune »** : sous la ligne « Étape », la page du lot renvoie au groupe « Disponibles » quand il n'est pas
+   vide (« Étape : aucune · N gestes disponibles »).
+5. **Docs** : section des gestes de `docs/cockpit.md` (règle : aucun geste de lot n'est masqué sans raison).
+
+## archi:archiforge:lots/AF-94:47-50 — § Attendus de tests changés
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Attendus de tests changés
+- Les tests du cockpit qui vérifient l'**absence** d'un geste filtré (lot validé sans « fusionner », lot sans
+  `repondre`, etc.) vérifient désormais sa **présence** avec `commande: null` et sa raison. Tous sont listés dans
+  `docs/AF-94-criteres.md`, avec leur raison (cette fiche).
+
+## archi:archiforge:lots/AF-94:52-59 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Critères d'acceptation (vérifiables)
+- [ ] Pour un lot de chaque statut (prévu, en cours, à valider, validé fusionné, validé non fusionné), `gestes` contient tous les gestes de lot du catalogue : nombre attendu = nombre d'entrées du catalogue ayant un paramètre `lot` (test)
+- [ ] Chaque geste à `commande: null` a une `raison` non vide ; aucun geste n'a à la fois une commande et une raison (test)
+- [ ] Cas SC-1 (validé, non fusionné, série non jugée, branche principale `master`) : « fusionner », « pousser » et « livrer » sont bloqués, leur raison cite la série et `debloque_par` vaut le geste de péremption (test)
+- [ ] Aucun geste bloqué ne s'exécute : un POST sur un geste bloqué est refusé avec la même raison (test, attendu inchangé)
+- [ ] UI : « Autres gestes » affiche les groupes « Disponibles » et « Bloqués », avec le compteur des deux, et la raison visible sur chaque geste bloqué (test de la logique `ui/`)
+- [ ] Tests existants dont l'attendu change listés dans `docs/AF-94-criteres.md`
+- [ ] `npm test` vert ; `npm run typecheck` vert ; `docs/cockpit.md` à jour
+
+## archi:archiforge:lots/AF-94:61-63 — § Critères de terminaison
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Critères de terminaison
+Critères cochés dans `docs/AF-94-criteres.md` sur la branche du lot, ou budget épuisé : arrêt avec compte rendu
+(`archiforge.fin/1`), sans élargir le périmètre.
+
+## archi:archiforge:lots/AF-94:65-70 — § Journal
+(sélection explicite (archi:archiforge:lots/AF-94))
+
+## Journal
+- 2026-12-02 : fiche écrite dans une session d'archi à la demande de l'auteur (« il faut un ticket pour rendre
+  "autres gestes" utile… la liste de TOUTES les actions, ce qui les bloque, celles qui sont disponibles »), après le
+  blocage de SC-1 (« Étape : aucune »).
+- 2026-12-02 : fiche écrite par `archi lot ecrire` (depuis C:\Users\33688\AppData\Local\Temp\claude\54568c2ae80b70f4\5603e436-5d12-436e-b657-d984d834a208\scratchpad\AF-94.md). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche acceptée par l'auteur (« Accord et lancement depuis le cockpit »).
+
+## archi:scribe:lots/SC-1:1-13
+(référence de la fiche (SC-1))
+
+---
+id: SC-1
+projet: scribe
+chantier: `CLAUDE.md` de scribe en cartes bornées — ≤ 2 ko par dossier, ≤ 6 ko par chaîne, le détail dans `docs/` (D-121)
+statut: validé
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 75min }
+perimetre: [CLAUDE.md, frontend/**/CLAUDE.md, backend/**/CLAUDE.md, packages/**/CLAUDE.md, docs/**, archimetrics.config.json, docs/SC-1-criteres.md, archimetrics.baseline.json]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt que scribe, git fetch/pull/push/reset/rebase/clean/branch -D, changement de code (fichiers .ts, .js, .vue, .py, .prisma), règle ou invariant supprimé sans être déplacé, dépendance nouvelle, opération destructive hors du dossier temporaire]
+depend_de: [D-121, AM-9, AF-93]
+branche: lot/SC-1
+---
+
+## git:archiforge:src/moteur/etats-lots.js:31-43 — § fusionnee
+(référence de la fiche (src/moteur/etats-lots.js:37))
+
+/**
+ * `lot/<id>` est-elle déjà dans la branche principale du projet (D-125 (a)) ? `null` si Git ne répond pas (lecture
+ * seule : `log <principale>..lot/<id>`).
+ * @param {import('../sources/git.js').Git} git @param {string} depot @param {string} id @param {string} principale
+ */
+function fusionnee(git, depot, id, principale) {
+  try {
+    if (!existsSync(depot) || !git.commit(depot, `refs/heads/lot/${id}`)) return null
+    return git.lire(['-C', depot, 'log', '--format=%H', `${principale}..lot/${id}`]).trim() === ''
+  } catch {
+    return null
+  }
+}
+
+## git:archiforge:src/cockpit/etat.js:148-187 — § lotDeLEtat
+(référence de la fiche (src/cockpit/etat.js:169-196))
+
+/**
+ * Un lot de `GET /api/etat` : étape, fin de session, accord, gestes avec leur commande, verdict, session (AF-8b) ;
+ * résumé (première phrase de l'Objectif) et date (dernière ligne datée du journal de la fiche), AF-8f.
+ * @param {import('./gestes.js').ContexteGestes} c
+ * @param {ReturnType<typeof lignesSuivant>[number]} e
+ * @param {{ lus: import('../sources/production.js').Lancement[], sessions: ReturnType<typeof sessionsDesLots>,
+ *   maintenance: ReturnType<typeof maintenancesDues>, etats: Map<string, import('../moteur/etats-lots.js').LigneEtat>, issues?: string | null }} o
+ *   (`issues` : dossier des instantanés, pour les sous-issues sans fiche d'une fiche-cadre, AF-60)
+ */
+function lotDeLEtat(c, e, { lus, sessions, maintenance, etats, issues = null }) {
+  const lot = /** @type {import('../domaine/types.js').Lot} */ (c.m.lots.find((l) => l.id === e.lot))
+  if (lot.type === 'cadre') return cadreDeLEtat(c, e, lot, etats.get(lot.id) ?? null, issues)
+  // Série jugée contre la tête de lot/<id> (AF-28) : une branche qui a bougé rend « série périmée ».
+  const applicable = serieDuLot(c, lot.id)
+  // AF-39 : lot validé déjà fusionné dans main (lecture Git du recalcul, AF-34 : aucun appel ajouté lot par lot).
+  const { fusionne, avance } = livraisonDuLot(c, lot)
+  const fin = finDeSession(lus.filter((l) => l.lot === lot.id).at(-1))
+  const texte = texteDeFiche(c.m.archi, lot)
+  const accepte = accordDe(lot, texte)
+  const x = etats.get(lot.id)
+  // reparer (AF-76, D-104 (c)) : lot « à valider » dont la dernière vérification a ajouté des écarts lisibles.
+  const rep = reparationDuLot(c, lot)
+  const etat = x ? { etat: x.etat, raison: fusionne === true ? `${x.raison} ; livré` : x.raison, demande: x.demande } : null
+  const gestes = CATALOGUE.filter((g) => g.parametres.some((p) => p.nom === 'lot' && p.type === 'lot'))
+    .filter((g) => !['fusionner', 'pousser'].includes(g.nom) || (lot.statut === 'validé' && applicable.ok))
+    // Lot validé déjà fusionné (AF-39) : ni fusionner, ni livrer, ni rejuger-livrer ; pousser tant que main locale est
+    // en avance sur origin/main (avance inconnue : gardé).
+    .filter((g) => fusionne !== true || (g.nom === 'pousser' ? avance !== false : !['fusionner', 'livrer', 'rejuger-livrer'].includes(g.nom)))
+    // livrer (AF-28) : gardé pour un lot validé non fusionné, grisé avec sa raison quand la série n'est pas applicable
+    // (la page dit pourquoi « Livrer » n'est pas offert).
+    .filter((g) => g.nom !== 'livrer' || (lot.statut === 'validé' && (applicable.ok || etat?.demande === 'fusion')))
+    // rejuger-livrer (AF-28) : lot validé non fusionné dont la série est absente, périmée ou non jugée.
+    .filter((g) => g.nom !== 'rejuger-livrer' || (lot.statut === 'validé' && !applicable.ok && etat?.demande === 'fusion'))
+    // repondre : seulement après une session bloque ou decision ; la réponse est saisie par l'auteur (AF-8b).
+    .filter((g) => g.nom !== 'repondre' || fin?.repondre)
+    // fiche-accorder (AF-8b) : seulement pour une fiche `prévu` sans accord au journal (règle d'estAcceptee).
+    .filter((g) => g.nom !== 'fiche-accorder' || accepte === false)
+    // accorder-lancer (AF-8h) : même règle ; dépendances non satisfaites → bouton grisé, raison du plan.
+    .filter((g) => g.nom !== 'accorder-lancer' || accepte === false)
+    // valider-livrer (AF-8h) : lot « à valider » ; série absente, périmée ou non jugée : rejugée d'abord (AF-28).
+
+## git:archiforge:src/cockpit/etat.js:188-227 — § lotDeLEtat
+(référence de la fiche (src/cockpit/etat.js:169-196))
+
+    .filter((g) => g.nom !== 'valider-livrer' || lot.statut === 'à valider')
+    // reparer (AF-76) : lot « à valider » avec au moins un écart ajouté lisible ; bac absent → grisé, raison du plan.
+    // corriger (AF-7r) : seulement quand la vérification a échoué et que la décision est de relancer.
+    // Dernier lancement sans session (AF-8g) : relancer (`lancer`), jamais corriger.
+    .filter((g) => g.nom !== 'corriger' || (e.correction?.action === 'relancer' && e.etape !== 'lancer'))
+    // avancer (AF-7) : seulement quand l'état s'enchaîne (ni demande à l'auteur, ni arrêt).
+    .filter((g) => g.nom !== 'avancer' || (etat !== null && !ETATS_ARRET.includes(etat.etat)))
+    // issue-publier (AF-61) : seulement sur une fiche sans issues: dont le projet a un remote GitHub.
+    .filter((g) => g.nom !== 'issue-publier' || depotIssueDeFiche(c, lot) !== null)
+    // issue-fermer (AF-64) : un geste par issue, plus bas (paramètre issue) ; reparer (AF-76) : seulement offert (rep.masques).
+    .filter((g) => !rep.masques.includes(g.nom))
+    .map((g) => {
+      try {
+        // repondre : le fichier cité est celui qui sera écrit au clic (motif AAAAMMJJ-HHMMSS : horodatage du clic).
+        const plan = g.plan({ lot: lot.id, ...(g.nom === 'fiche-accorder' ? { citation: CITATION_A_ECRIRE } : {}) }, { ...c, maintenant: undefined })
+        return {
+          geste: g.nom, commande: commandeDuPlan(plan), raison: null,
+          ...(g.nom === 'avancer' ? { confirmation: confirmationAvancer(lot) } : {}),
+          ...(g.nom === 'accorder-lancer' ? { confirmation: confirmationAccorderLancer(lot) } : {}),
+          ...(g.nom === 'valider-livrer' ? { confirmation: confirmationValiderLivrer(lot.id, principaleDuLot(c, lot.id)) } : {}),
+          ...rep.confirmation(g.nom),
+          ...(g.nom === 'rejuger-livrer' ? { confirmation: confirmationRejugerLivrer(lot.id, principaleDuLot(c, lot.id)) } : {}),
+          ...(plan.type === 'issue-publier' ? { confirmation: confirmationIssuePublier(lot.id, plan.depot) } : {}),
+        }
+      } catch (err) {
+        return { geste: g.nom, commande: null, raison: /** @type {Error} */ (err).message }
+      }
+    })
+  // issue-fermer (AF-64, D-098 (a)) : lot validé et fusionné ; une par issue ouverte dans l'instantané (confirmation nommée).
+  if (lot.statut === 'validé' && fusionne === true && issues) {
+    const ouvertes = lot.issues.filter((i) => detailIssue({ issues, connues: new Set([i]), lots: c.m.lots }, i).corps?.etat === 'open')
+    gestes.push(...ouvertes.map((i) => gesteDePlan(c, 'issue-fermer', { lot: lot.id, issue: i }, confirmationIssueFermer(i, lot.id))))
+  }
+  // Verdict du dernier journal du lot (AF-8a : alerte « ko » ou « incomplet » de la vue « À toi »).
+  const run = c.m.runs.filter((r) => r.lot === lot.id).sort((a, b) => a.debut.localeCompare(b.debut)).at(-1)
+  // duree (AF-54) : durées du dernier journal clos (`fin` posée) du lot, telles qu'écrites par `run end` ; sans journal
+  // clos, le budget de la fiche comme estimation, rien d'autre (jamais estimé ni saisi, D-029).
+  const clos = c.m.runs.filter((r) => r.lot === lot.id && r.fin !== null).sort((a, b) => a.debut.localeCompare(b.debut)).at(-1)
+  const duree = clos
+    ? { reelle_min: clos.duree_reelle_min, estimee_min: clos.duree_estimee_min, ecart: clos.ecart_estimation }
+
+## git:archiforge:src/cockpit/gestes.js:1-20
+(référence de la fiche (src/cockpit/gestes.js))
+
+// Catalogue fermé des gestes du cockpit (fiche AF-4, D-050 (a) : « un bouton n'existe que pour une commande déjà
+// testée »). Chaque geste a une table d'arguments fixée ici ; les paramètres sont validés par motif AVANT toute
+// exécution, et aucun ne devient un drapeau ni ne passe par un shell. Aucune opération destructive n'a de geste
+// (D-014) : ni `push --force`, ni `reset`, ni suppression de branche ; `bac --retirer` reste sans `--force`.
+
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { isAbsolute, join } from 'node:path'
+import { DELAI_PLANIFIER_MIN } from '../plans/cli.js'
+import { MOTIF_ID } from '../plans/plan.js'
+import { decomposer, depotsDuRegistre, MOTIF_DEPOT } from '../sources/depots.js'
+import { argsFusion, argsPush } from '../sources/git.js'
+import { dependancesNonSatisfaites } from '../moteur/suivant.js'
+import { avancementDuCadre } from '../moteur/etats.js'
+import { estAcceptee } from './accord.js'
+import { MOTIF_ID_BROUILLON } from './fiche-ecrire.js'
+import { ErreurGeste } from './erreur-geste.js'
+import { brancheDuLot, depotDuLot, principaleDuLot, serieApplicable, serieDuLot } from './serie.js'
+import { gesteEtendrePerimetre } from './disposition.js'
+import { creerGestesIdees, gesteLanceSession } from './idees.js'
+import { consigneReparation, ecartsAjoutes, mesuresDuLot } from './lot.js'
+
+## git:archiforge:ui/src/logique/lot.js:1-14
+(référence de la fiche (ui/src/logique/lot.js))
+
+// La vue « Lot » (fiche AF-8b), sans Vue ni DOM (testée par node --test sur un `etat` figé) : fiche rendue (arbre de
+// nœuds du convertisseur maison), dernier verdict (`archi verify`, lu dans `runs/`), série et péremption,
+// lancements (contrat de fin, reprises, corrections), gestes avec leur commande, flux de la session en cours.
+
+import { fusionnerCartes } from './cartes.js'
+import { convertirMarkdown } from './markdown.js'
+import { texteRaison } from './format.js'
+
+/**
+ * @typedef {{ lot: string, texte: string, accepte: boolean, verdict: Record<string, any> | null,
+ *   lancements: Record<string, any>[], session: { fichier: string, debut: string, en_cours: boolean, lignes: string[],
+ *   cartes?: import('./cartes.js').Carte[], reserve?: import('./cartes.js').Reserve | null } | null }} DetailLot
+ * @typedef {{ fichier: string, lignes: string[], cartes?: import('./cartes.js').Carte[], reserve?: import('./cartes.js').Reserve | null }} FluxSession
+ */
+
+## git:archiforge:docs/cockpit.md:1-10 — § Cockpit d'ArchiForge (AF-4, AF-8a, AF-8b, AF-8e, AF-8f, AF-8i, AF-10, AF-16, AF-19, AF-24)
+(référence de la fiche (docs/cockpit.md))
+
+# Cockpit d'ArchiForge (AF-4, AF-8a, AF-8b, AF-8e, AF-8f, AF-8i, AF-10, AF-16, AF-19, AF-24)
+
+`archiforge cockpit [--port <n>] [--archi <dossier>] [--a-blanc] [--nouveau-jeton]` sert une page locale et son API sur
+`http://127.0.0.1:<port>/` (défaut 4747 ; `--port 0` : port libre). C'est la première interface de l'auteur
+(D-051 (a)) : elle **montre** l'état (lots, décisions proposées, étapes, séries, derniers clics) et **exécute**, sur un
+clic nommé, une commande d'un **catalogue fermé** (D-050 (a)). Tout le métier existe déjà en CLI (`archi`,
+`archiforge`) ; le cockpit ajoute un écran et un journal. Depuis AF-8a (D-073 (a)), la page est un sous-projet
+**Vue 3 + Vite** dans `ui/`, **réactif** (flux SSE `GET /api/evenements`) et organisé autour de ce qui attend
+l'auteur ; la page d'AF-4 (`src/cockpit/page/`) est retirée. AF-8b (vue « Lot », `GET /api/lot/<id>`, événement
+`session`, notifications, `repondre` par zone de texte, `fiche-accorder`) : [cockpit-lot.md](cockpit-lot.md).
+
+## archi:archiforge:lots/AF-28:14-45 — § Objectif
+(résultat de recherche n° 1 (score 101.86575))
+
+## Objectif
+**Un lot validé se livre en un clic, puis quitte la vue.** Ce lot regroupe deux idées, à la demande de l'auteur
+(2026-11-30) : [Rejuger et livrer en un geste](../idees/20261130-1004-rejuger-et-livrer-en-un.md) et
+[Lot livré : quitter la sélection](../idees/20261130-1009-lot-livre-quitter-la-sel.md). Sur AF-26 puis AF-27, un
+commit sur `lot/<id>` postérieur à la série jugée a fait disparaître « Livrer » sans raison affichée. Il a fallu
+trois gestes à la main. Une fois livré, le lot est resté épinglé et l'auteur l'a cru bloqué.
+
+- [CONSTAT `src/moteur/avancer.js:47,67`] depuis `en_revue`, `actionRevue` lance `archi run clore` sans regarder la
+  série. Depuis `a_verifier`, il la reproduit quand elle est `absente` ou `bougee` (`avancer.js:62-63`).
+- [CONSTAT `src/cockpit/gestes.js:121-131`] `serieApplicable` ne compare pas la tête de la série à celle de
+  `lot/<id>`. L'état `valide` (`src/moteur/etats-lots.js:56-58`) affiche donc « série applicable », alors que le pas
+  `livrer` refuse : « la branche lot/<id> a bougé depuis la série jugée ».
+- [CONSTAT `src/cockpit/etat.js:138`] sans série applicable, « Livrer » est retiré de la page sans raison affichée.
+- [CONSTAT `src/cockpit/composes.js:48-49`] gestes composés existants : `accorder-lancer`, `valider-livrer` (pas à
+  pas, arrêt au premier échec, confirmation nommée).
+- [CONSTAT `ui/src/logique/colonne.js:38`] l'élément choisi reste épinglé dans la colonne tant qu'il est choisi,
+  même validé et sans demande.
+
+Le lot fait ceci, et rien de plus :
+1. **Série périmée** : `serieApplicable` (ou son appelant) rend « série périmée » quand sa tête n'est pas celle de
+   `lot/<id>`. L'état `valide` et la page le disent.
+2. **Geste composé `rejuger-livrer`** (« Rejuger et livrer ») dans `composes.js` : `patch`, puis `peremption`, puis
+   `livrer`, avec sa confirmation nommée. C'est le geste principal (`disposition.js`) d'un lot `validé` non fusionné
+   dont la série est absente, périmée ou non jugée. Quand « Livrer » n'est pas offert, la page dit pourquoi.
+3. **`valider-livrer`** reproduit et rejuge la série avant son pas `livrer` quand elle est absente, périmée ou non
+   jugée.
+4. **`avancer`** : en `en_revue`, une série absente ou bougée est reproduite (`patch`, puis `peremption`) avant
+   `run clore`.
+5. **Sélection après livraison** : quand un geste qui livre (`livrer`, `valider-livrer`, `rejuger-livrer`) finit sans
+   erreur, la sélection passe au premier élément de « À toi », ou à l'accueil s'il n'y en a pas. Un message court
+   dit « <lot> livré » avec le commit de `main`. La page du lot reste ouverte par « Validés » ou par son adresse.
+6. **Docs** : `docs/cockpit.md` (geste, raison du retrait, sélection), `docs/etats.md` (série périmée, `avancer`).
+
+## archi:archiforge:lots/AF-39:14-32 — § Objectif
+(résultat de recherche n° 2 (score 91.73255))
+
+## Objectif
+**Un lot validé et déjà fusionné dans `main` n'offre plus « fusionner » ni « livrer ».** Idée
+[lot validé déjà fusionné](../idees/20261127-2054-lot-valide-deja-fusionne.md), constatée le 2026-11-27.
+
+- [CONSTAT `src/cockpit/etat.js:141` sur `main`] `fusionner` et `pousser` sont offerts quand `lot.statut === 'validé'
+  && applicable.ok`. Rien ne regarde si `lot/<id>` est déjà dans `main`.
+- [CONSTAT `src/cockpit/disposition.js` (`gesteDuValide`)] le geste principal d'un lot validé est `livrer` dès qu'il
+  est offert sans raison.
+- [INTERPRÉTATION] après une livraison, la série reste jugée sur la tête de la branche : `applicable.ok` reste vrai,
+  et les gestes restent.
+- [CONSTAT AF-34, fiche] la lecture Git du recalcul donne les branches `lot/*` fusionnées dans `main`
+  (`for-each-ref --merged=main`).
+
+Le lot fait ceci, et rien de plus :
+1. L'état d'un lot validé porte `fusionne: true | false | null`, lu dans la lecture Git du recalcul (AF-34).
+2. `fusionne === true` : ni `fusionner` ni `livrer` ni `rejuger-livrer` ne sont offerts. `pousser` reste offert tant
+   que `main` locale est en avance sur `origin/main` (lu dans la même lecture), sinon il est retiré aussi.
+3. La disposition d'un lot validé fusionné n'a pas de geste principal ; la page dit « livré » (raison).
+4. **`docs/cockpit.md`** : la règle.
+
+## git:archiforge:test/cockpit-disposition.test.js:140-162 — § tp
+(résultat de recherche n° 3 (score 88.45125))
+
+  assert.deepEqual(tp({ statut: 'validé', gestes: avec(null) }), ['verdict', 'livrer'])
+  const perimee = 'livrer : la série de X n\'est pas applicable contre main (série périmée : lot/X a bougé depuis la série jugée) : rien n\'est exécuté'
+  assert.deepEqual(tp({ statut: 'validé', gestes: avec(perimee) }), ['verdict', 'rejuger-livrer'])
+  // « Livrer » reste dans les autres gestes, grisé avec sa raison : la page dit pourquoi.
+  const d = dispositionDuLot(lot({ statut: 'validé', gestes: avec(perimee) }))
+  assert.ok(d.autres.includes('livrer'))
+  assert.deepEqual(tp({ statut: 'validé', gestes: gestes('patch') }), ['verdict', null])
+})
+
+test('AF-39 : lot validé fusionné dans main : aucun geste principal, raison « livré » ; non fusionné inchangé', () => {
+  const d = dispositionDuLot(lot({ statut: 'validé', verdict: 'ok', fusionne: true, gestes: gestes('relais', 'pousser') }))
+  assert.equal(d.primaire, null)
+  assert.equal(d.tete, 'verdict')
+  assert.equal(d.raison, 'livré')
+  assert.deepEqual(d.autres, ['relais', 'pousser'])
+  for (const fusionne of [false, null, undefined]) {
+    const n = dispositionDuLot(lot({ statut: 'validé', verdict: 'ok', fusionne }))
+    assert.equal(n.primaire, 'livrer')
+    assert.equal(n.raison, undefined)
+  }
+  // Session en cours : la console reste en tête.
+  assert.equal(dispositionDuLot(lot({ statut: 'validé', fusionne: true, session: { en_cours: true } })).tete, 'console')
+})
+
+## git:archiforge:src/moteur/etats-lots.js:149-160 — § etatAvecSerie
+(résultat de recherche n° 4 (score 88.26445))
+
+/**
+ * L'état d'un lot (`etatDuLot`), précisé pour un lot validé non fusionné dont la série n'est pas applicable (AF-28) :
+ * la raison nomme la série (« série périmée », absente, non jugée) et la demande reste la fusion (« Rejuger et livrer »).
+ * @param {import('./etats.js').EntreeEtat & { fusion: { raison?: string | null } | null }} x
+ * @returns {import('./etats.js').Etat}
+ */
+export function etatAvecSerie(x) {
+  const e = etatDuLot(x)
+  const f = x.fusion
+  if (e.etat !== 'valide' || !f || f.applicable || f.fusionnee !== false) return e
+  return { ...e, raison: `fiche validée ; ${f.raison ?? 'série non applicable'}, lot/${x.lot.id} non fusionnée`, demande: 'fusion' }
+}
+
+## git:archiforge:test/cockpit-gestes-entete-af74.test.js:12-51 — § g
+(résultat de recherche n° 5 (score 87.2736))
+
+const g = (/** @type {string[]} */ ...noms) => noms.map((geste) => ({ geste }))
+
+test('gestePrincipalDeLIssue : fiche-ecrire présent → lui ; absent → le premier ; liste vide → null', () => {
+  assert.equal(gestePrincipalDeLIssue(g('importer', 'fiche', 'fiche-ecrire')), 'fiche-ecrire')
+  assert.equal(gestePrincipalDeLIssue(g('fiche-ecrire')), 'fiche-ecrire')
+  assert.equal(gestePrincipalDeLIssue(g('importer', 'fiche')), 'importer')
+  assert.equal(gestePrincipalDeLIssue(g('fiche')), 'fiche')
+  assert.equal(gestePrincipalDeLIssue([]), null)
+})
+
+test('modulesDeLElement : issue et issue-cadre, ouvertes ou fermées → entete, texte, liens', () => {
+  for (const t of /** @type {const} */ (['issue', 'issue-cadre'])) {
+    for (const s of ['open', 'closed', 'fermée', null]) assert.deepEqual(modulesDeLElement(t, s), ['entete', 'texte', 'liens'])
+  }
+})
+
+test('GestesEntete : principal en BoutonGeste primaire + commande ; « Autres gestes » replié, compte des autres ; rien sans geste', () => {
+  const v = lire('composants/element/GestesEntete.vue')
+  assert.match(v, /defineProps\(\{ gestes: \{ type: Array, required: true \}, primaire: \{ type: String, default: null \}, catalogue: \{ type: Array, required: true \} \}\)/)
+  assert.match(v, /defineEmits\(\['demander'\]\)/)
+  // Aucun rendu sans geste.
+  assert.match(v, /<template>\n  <template v-if="gestes\.length">/)
+  // Le principal : BoutonGeste primaire, puis sa commande, sinon sa raison en af-doux.
+  assert.match(v, /<p v-if="principal" class="af-ligne">\s*<BoutonGeste primaire :g="principal" :catalogue="catalogue" @demander="emit\('demander', \$event\)" \/>\s*<code v-if="principal\.commande">\{\{ principal\.commande \}\}<\/code><span v-else class="af-doux">\{\{ principal\.raison \}\}<\/span>/)
+  // Les autres : tous sauf le principal, ordre gardé ; repliés à l'arrivée ; compte = autres.
+  assert.match(v, /props\.gestes\.filter\(\(g\) => g !== principal\.value\)/)
+  assert.match(v, /const autresOuverts = ref\(false\)/)
+  assert.match(v, /<DisclosureToggle v-if="autres\.length" v-model:open="autresOuverts" :count="autres\.length">Autres gestes<\/DisclosureToggle>/)
+  assert.match(v, /<template v-if="autresOuverts">\s*<p v-for="x in autres" :key="x\.geste" class="af-ligne">\s*<BoutonGeste :g="x" :catalogue="catalogue" @demander="emit\('demander', \$event\)" \/>\s*<code v-if="x\.commande">\{\{ x\.commande \}\}<\/code><span v-else class="af-doux">\{\{ x\.raison \}\}<\/span>/)
+  assert.doesNotMatch(v, /<style|v-html|innerHTML/)
+})
+
+test('DetailIssue : plus de module gestes ; note et GestesEntete à la fin de l\'en-tête, remonté à chaque issue', () => {
+  const v = lire('composants/DetailIssue.vue')
+  assert.doesNotMatch(v, /nom === 'gestes'|nom="gestes"/)
+  const entete = v.slice(v.indexOf('nom="entete" :titre="id" entete>'), v.indexOf("nom === 'texte'"))
+  const pos = ['{{ titre }}', '{{ d?.url || issue?.url }}', 'Texte non lu', '« Écrire la fiche » écrit et commite', '<GestesEntete '].map((x) => entete.indexOf(x))
+  assert.ok(pos.every((x, i) => x >= 0 && (i === 0 || x > pos[i - 1])), String(pos))
+  assert.match(entete, /<GestesEntete :key="id" :gestes="gestes" :primaire="primaire" :catalogue="catalogue" @demander="emit\('demander', \$event\)" \/>/)
+  assert.match(v, /const primaire = computed\(\(\) => gestePrincipalDeLIssue\(gestes\.value\)\)/)
+
+## git:archiforge:docs/cockpit.md:224-256 — § Cockpit d'ArchiForge (AF-4, AF-8a, AF-8b, AF-8e, AF-8f, AF-8i, AF-10, AF-16, AF-19, AF-24) › Disposition : maître-détail (AF-8f) › Page du lot ordonnée selon son état (AF-14, D-088 (a))
+(résultat de recherche n° 6 (score 85.39505))
+
+
+Geste composé **`perimetre-etendre`** (« Étendre le périmètre », confirmation, citation de l'auteur obligatoire) :
+fichiers hors périmètre de la série (`hors_perimetre` des patches de `serie.json`, uniques, dans l'ordre), puis, pas à
+pas, arrêt au premier échec : `archi lot perimetre <lot> --ajouter <a,b> --citation "<texte saisi>" --commit` (F-24,
+archi écrit sa fiche, D-017), `archiforge patch <lot>`, `archi verify <lot> --commit`. Refus nommés : aucun fichier
+hors périmètre, lot `validé` ou `abandonné`, chemin à virgule ou à « - » initial. Aucun LLM : la relance
+(`corriger`, `avancer`) reste un autre geste de l'auteur. Le plan est du type des gestes composés à pas
+(`accorder-lancer`, exécuté par `src/cockpit/composes.js`).
+
+Champ facultatif `desactive` (AF-38) : le geste principal désactivé jusqu'à l'heure de reprise du quota, et sa
+raison ; présent seulement pour un lot à la demande `quota` (docs/etats.md, « Fin `quota` »). Après la reprise, l'état
+reprend son cours et la table s'applique comme avant.
+
+Lot validé déjà fusionné (AF-39) : chaque lot de `GET /api/etat` porte `fusionne` (`true` : `lot/<id>` est dans
+`main` ; `false` : elle n'y est pas ; `null` : lot non validé, ou dépôt ou branche introuvable). Pour `fusionne === true`,
+ni `fusionner`, ni `livrer`, ni `rejuger-livrer` ne sont offerts ; `pousser` reste offert tant que `main` locale est
+en avance sur `origin/main` (`log --format=%H origin/main..main` non vide), il est retiré sinon (avance inconnue,
+`origin/main` introuvable par exemple : gardé, ses conditions relues au clic). La disposition n'a pas de geste
+principal, son champ facultatif `raison` vaut « livré », et la raison de l'état (`etat.raison`, affichée par la page)
+se termine par « ; livré ». Les conditions de `fusionner`, `pousser` et `livrer` à l'exécution ne changent pas. Un lot
+validé non fusionné est inchangé.
+
+Quand le geste désigné n'est pas dans `lot.gestes`, `primaire` vaut `null`. Quand il y est sans commande (`raison`),
+il reste primaire, rendu grisé avec sa raison en infobulle.
+
+Rendu : la section `tete` d'abord ; pour `question`, la question de l'agent (`fin.texte`) suivie du bouton primaire
+`repondre` ; sinon le bouton primaire vient juste après la section de tête (variante `accent` de `BoutonGeste`, qui
+passe par `demander`, donc par le panneau de confirmation). **« Autres gestes ▾ »** (`DisclosureToggle`, replié par
+défaut, replié à nouveau à chaque changement de lot) contient les `autres`, chacun avec sa commande. Les sections qui
+ne sont pas en tête suivent dans un ordre fixe (AF-19 : grille de modules, ci-dessous). Quand l'auteur choisit la
+session d'un lot dans la colonne (`#session/<id>`), le résumé de session passe en tête. Le verdict montre aussi `duree_reelle_min` et
+`ecart_estimation` du dernier journal (`verdictDuLot` de `GET /api/lot/<id>`, `null` s'ils manquent : jamais
+estimés, D-029). Écran large seulement (D-088, réponse 1).
+
+## archi:archiforge:lots/AF-28:47-58 — § Critères d'acceptation (vérifiables)
+(résultat de recherche n° 7 (score 84.92015))
+
+## Critères d'acceptation (vérifiables)
+- [x] Série dont la tête diffère de `lot/<id>` → « série périmée », dans l'état `valide` et dans la raison affichée
+  sur la page (tests)
+- [x] `rejuger-livrer` : enchaîne `patch`, `peremption`, `livrer`, s'arrête au premier échec, et il est le geste
+  principal d'un lot validé non fusionné à série absente, périmée ou non jugée (tests de `composes` et de
+  `disposition`)
+- [x] `valider-livrer` rejuge une série périmée avant `livrer` (tests)
+- [x] `avancer` en `en_revue` avec une série bougée : `patch` et `peremption` avant `run clore` (tests)
+- [x] Livraison réussie → sélection sur le premier élément de « À toi », sinon l'accueil, et message « livré » ;
+  livraison en échec → sélection inchangée (tests de la logique, sans Vue ni DOM)
+- [x] `npm test` vert ; `npm run typecheck` sans erreur ; `archi verify AF-28` : 0 violation ajoutée
+- [x] `docs/AF-28-criteres.md` : critères cochés avec preuve (commande ou chemin)
+
+## git:archiforge:ui/src/composants/element/GestesEntete.vue:17-29 — § <template>
+(résultat de recherche n° 8 (score 81.4774))
+
+<template>
+  <template v-if="gestes.length">
+    <p v-if="principal" class="af-ligne">
+      <BoutonGeste primaire :g="principal" :catalogue="catalogue" @demander="emit('demander', $event)" />
+      <code v-if="principal.commande">{{ principal.commande }}</code><span v-else class="af-doux">{{ principal.raison }}</span>
+    </p>
+    <DisclosureToggle v-if="autres.length" v-model:open="autresOuverts" :count="autres.length">Autres gestes</DisclosureToggle>
+    <template v-if="autresOuverts">
+      <p v-for="x in autres" :key="x.geste" class="af-ligne">
+        <BoutonGeste :g="x" :catalogue="catalogue" @demander="emit('demander', $event)" />
+        <code v-if="x.commande">{{ x.commande }}</code><span v-else class="af-doux">{{ x.raison }}</span>
+      </p>
+    </template>

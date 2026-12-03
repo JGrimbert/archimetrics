@@ -1,0 +1,144 @@
+{
+ "schemaVersion": "archimetrics.contexte/1",
+ "tool": "archimetrics",
+ "profondeur": 1,
+ "budget": 4000,
+ "cibles": [
+  {
+   "chemin": "src/analyze/script.mjs",
+   "symbole": null,
+   "lignes": [
+    1,
+    373
+   ],
+   "texte": "function scriptKindOf(ext, lang)\n\n// Cyclomatique (McCabe) et cognitive (SonarSource, approchée : sans les sauts étiquetés ni la récursion ; une fonction\n// imbriquée est mesurée à part, pas dans sa mère).\nfunction measureFunction(fn)\n\nfunction analyzeScript(text, { ext = '.js', lang = null, lineOffset = 0, fileName = 'x' + ext } = {})\n\n// Le nombre de props / emits déclarés (defineProps({…}), defineProps<{…}>(), defineProps([…]), ou l'option `props` / `emits`).\nfunction countDeclared(sf, macro, option)",
+   "jetons": 148
+  },
+  {
+   "chemin": "src/graph.mjs",
+   "symbole": null,
+   "lignes": [
+    1,
+    153
+   ],
+   "texte": "const externalName = (spec) => …\n\nfunction makeResolver(cfg, allFiles)\n\n// { edges: [{ from, to, names, typeOnly, dynamic }], external: Map(fichier → Set(paquets)), unresolved: [{ from, spec }] }\nfunction buildGraph(cfg, analyzed, allFiles)\n\n// Les composantes fortement connexes de plus d'un fichier (Tarjan, itératif) : les cycles d'imports. Les imports de type\n// seul et les imports dynamiques sont exclus (ils ne lient rien au chargement).\nfunction cycles(nodes, edges)",
+   "jetons": 137
+  },
+  {
+   "chemin": "bin/archimetrics.mjs",
+   "symbole": null,
+   "lignes": [
+    1,
+    85
+   ],
+   "texte": "(aucun export)",
+   "jetons": 24
+  }
+ ],
+ "voisins": [],
+ "tests": [
+  {
+   "chemin": "test/analyze.test.mjs"
+  },
+  {
+   "chemin": "test/metrics.test.mjs"
+  }
+ ],
+ "coupe": {
+  "budget": 4000,
+  "retires": [
+   {
+    "chemin": "src/diff-cli.mjs",
+    "distance": 1,
+    "jetons": 180
+   },
+   {
+    "chemin": "src/review/cli.mjs",
+    "distance": 1,
+    "jetons": 141
+   },
+   {
+    "chemin": "src/files.mjs",
+    "distance": 1,
+    "jetons": 126
+   },
+   {
+    "chemin": "src/config.mjs",
+    "distance": 1,
+    "jetons": 86
+   },
+   {
+    "chemin": "src/report/index.mjs",
+    "distance": 1,
+    "jetons": 83
+   },
+   {
+    "chemin": "src/metrics/index.mjs",
+    "distance": 1,
+    "jetons": 70
+   },
+   {
+    "chemin": "src/baseline.mjs",
+    "distance": 1,
+    "jetons": 64
+   },
+   {
+    "chemin": "src/readme.mjs",
+    "distance": 1,
+    "jetons": 57
+   },
+   {
+    "chemin": "src/report/markdown.mjs",
+    "distance": 1,
+    "jetons": 52
+   },
+   {
+    "chemin": "src/metrics/coupling.mjs",
+    "distance": 1,
+    "jetons": 30
+   },
+   {
+    "chemin": "src/analyze/index.mjs",
+    "distance": 1,
+    "jetons": 24
+   },
+   {
+    "chemin": "src/analyze/vue.mjs",
+    "distance": 1,
+    "jetons": 23
+   }
+  ],
+  "profondeurGardee": 0,
+  "tenu": true,
+  "cibles": {
+   "reduites": [
+    {
+     "chemin": "src/analyze/script.mjs",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 4031
+    },
+    {
+     "chemin": "src/graph.mjs",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 1340
+    },
+    {
+     "chemin": "bin/archimetrics.mjs",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 1061
+    }
+   ],
+   "jetonsRetires": 6432
+  }
+ },
+ "jetons": {
+  "cibles": 309,
+  "voisins": 0,
+  "tests": 12,
+  "total": 321
+ },
+ "avertissements": []
+}

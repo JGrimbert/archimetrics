@@ -1,0 +1,1535 @@
+[
+  {
+    "m": "M1",
+    "config": "B",
+    "T": 4000,
+    "liens": [],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : test/",
+    "requete": "evolution **Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la consommation distante. src/contexte src/analyze/script.mjs src/graph.mjs bin/archimetrics.mjs test README.md chantiers/evolution docs/AM-8-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "test/"
+    ],
+    "estime": 3920,
+    "limite": 4000,
+    "inclus": 17,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 8,
+      "résultat de recherche": 3
+    },
+    "exclus": {
+      "budget": 17,
+      "doublon": 38,
+      "score": 1065
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M1",
+    "config": "B+A′",
+    "T": 4000,
+    "contexte": {
+      "depuis": "C:/jgr/archimetrics",
+      "code": 0,
+      "car": 3317,
+      "cout": 830,
+      "total": 321,
+      "coupe": {
+        "budget": 2000,
+        "retires": [
+          {
+            "chemin": "src/diff-cli.mjs",
+            "distance": 1,
+            "jetons": 180
+          },
+          {
+            "chemin": "src/review/cli.mjs",
+            "distance": 1,
+            "jetons": 141
+          },
+          {
+            "chemin": "src/files.mjs",
+            "distance": 1,
+            "jetons": 126
+          },
+          {
+            "chemin": "src/config.mjs",
+            "distance": 1,
+            "jetons": 86
+          },
+          {
+            "chemin": "src/report/index.mjs",
+            "distance": 1,
+            "jetons": 83
+          },
+          {
+            "chemin": "src/metrics/index.mjs",
+            "distance": 1,
+            "jetons": 70
+          },
+          {
+            "chemin": "src/baseline.mjs",
+            "distance": 1,
+            "jetons": 64
+          },
+          {
+            "chemin": "src/readme.mjs",
+            "distance": 1,
+            "jetons": 57
+          },
+          {
+            "chemin": "src/report/markdown.mjs",
+            "distance": 1,
+            "jetons": 52
+          },
+          {
+            "chemin": "src/metrics/coupling.mjs",
+            "distance": 1,
+            "jetons": 30
+          },
+          {
+            "chemin": "src/analyze/index.mjs",
+            "distance": 1,
+            "jetons": 24
+          },
+          {
+            "chemin": "src/analyze/vue.mjs",
+            "distance": 1,
+            "jetons": 23
+          }
+        ],
+        "profondeurGardee": 0,
+        "tenu": true,
+        "cibles": {
+          "reduites": [
+            {
+              "chemin": "src/analyze/script.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 4031
+            },
+            {
+              "chemin": "src/graph.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1340
+            },
+            {
+              "chemin": "bin/archimetrics.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1061
+            }
+          ],
+          "jetonsRetires": 6432
+        }
+      }
+    },
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : test/",
+    "requete": "evolution **Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la consommation distante. src/contexte src/analyze/script.mjs src/graph.mjs bin/archimetrics.mjs test README.md chantiers/evolution docs/AM-8-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "test/"
+    ],
+    "estime": 3163,
+    "limite": 3170,
+    "inclus": 13,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 6,
+      "résultat de recherche": 1
+    },
+    "exclus": {
+      "budget": 21,
+      "doublon": 38,
+      "score": 1065
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M1",
+    "config": "B",
+    "T": 8000,
+    "liens": [],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : test/",
+    "requete": "evolution **Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la consommation distante. src/contexte src/analyze/script.mjs src/graph.mjs bin/archimetrics.mjs test README.md chantiers/evolution docs/AM-8-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "test/"
+    ],
+    "estime": 7992,
+    "limite": 8000,
+    "inclus": 25,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 8,
+      "résultat de recherche": 11
+    },
+    "exclus": {
+      "doublon": 38,
+      "budget": 9,
+      "score": 1065
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M1",
+    "config": "B+A′",
+    "T": 8000,
+    "contexte": {
+      "depuis": "C:/jgr/archimetrics",
+      "code": 0,
+      "car": 3317,
+      "cout": 830,
+      "total": 321,
+      "coupe": {
+        "budget": 4000,
+        "retires": [
+          {
+            "chemin": "src/diff-cli.mjs",
+            "distance": 1,
+            "jetons": 180
+          },
+          {
+            "chemin": "src/review/cli.mjs",
+            "distance": 1,
+            "jetons": 141
+          },
+          {
+            "chemin": "src/files.mjs",
+            "distance": 1,
+            "jetons": 126
+          },
+          {
+            "chemin": "src/config.mjs",
+            "distance": 1,
+            "jetons": 86
+          },
+          {
+            "chemin": "src/report/index.mjs",
+            "distance": 1,
+            "jetons": 83
+          },
+          {
+            "chemin": "src/metrics/index.mjs",
+            "distance": 1,
+            "jetons": 70
+          },
+          {
+            "chemin": "src/baseline.mjs",
+            "distance": 1,
+            "jetons": 64
+          },
+          {
+            "chemin": "src/readme.mjs",
+            "distance": 1,
+            "jetons": 57
+          },
+          {
+            "chemin": "src/report/markdown.mjs",
+            "distance": 1,
+            "jetons": 52
+          },
+          {
+            "chemin": "src/metrics/coupling.mjs",
+            "distance": 1,
+            "jetons": 30
+          },
+          {
+            "chemin": "src/analyze/index.mjs",
+            "distance": 1,
+            "jetons": 24
+          },
+          {
+            "chemin": "src/analyze/vue.mjs",
+            "distance": 1,
+            "jetons": 23
+          }
+        ],
+        "profondeurGardee": 0,
+        "tenu": true,
+        "cibles": {
+          "reduites": [
+            {
+              "chemin": "src/analyze/script.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 4031
+            },
+            {
+              "chemin": "src/graph.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1340
+            },
+            {
+              "chemin": "bin/archimetrics.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1061
+            }
+          ],
+          "jetonsRetires": 6432
+        }
+      }
+    },
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : test/",
+    "requete": "evolution **Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la consommation distante. src/contexte src/analyze/script.mjs src/graph.mjs bin/archimetrics.mjs test README.md chantiers/evolution docs/AM-8-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "test/"
+    ],
+    "estime": 7105,
+    "limite": 7170,
+    "inclus": 24,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 8,
+      "résultat de recherche": 10
+    },
+    "exclus": {
+      "doublon": 38,
+      "budget": 10,
+      "score": 1065
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M2",
+    "config": "B",
+    "T": 4000,
+    "liens": [],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : archimetrics.config.json\n⚠ référence de la fiche introuvable : docs/AM-9-criteres.md",
+    "requete": "Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121) **Un `CLAUDE.md` de dossier reste une carte courte, et la pile que Claude Code charge en descendant l'arborescence aussi.** Dans scribe, 132 `CLAUDE.md` (médiane 4,5 ko, maximum 25 ko) ajoutent environ 45 k jetons par session, parce que Claude Code charge aussi ceux des dossiers parents (rétro n° 2, D-121). src/config.mjs src/metrics/organisation.mjs src/metrics/index.mjs test README.md docs docs/AM-9-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "archimetrics.config.json",
+      "docs/AM-9-criteres.md"
+    ],
+    "estime": 3959,
+    "limite": 4000,
+    "inclus": 14,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 5,
+      "résultat de recherche": 3
+    },
+    "exclus": {
+      "budget": 17,
+      "score": 1665,
+      "doublon": 107
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M2",
+    "config": "B+A′",
+    "T": 4000,
+    "contexte": {
+      "depuis": "C:/jgr/archimetrics",
+      "code": 0,
+      "car": 9276,
+      "cout": 2319,
+      "total": 1665,
+      "coupe": {
+        "budget": 2000,
+        "retires": [
+          {
+            "chemin": "src/git-base.mjs",
+            "distance": 1,
+            "jetons": 277
+          },
+          {
+            "chemin": "src/discover/scan.mjs",
+            "distance": 1,
+            "jetons": 234
+          },
+          {
+            "chemin": "src/git.mjs",
+            "distance": 1,
+            "jetons": 219
+          },
+          {
+            "chemin": "src/schema.mjs",
+            "distance": 1,
+            "jetons": 202
+          },
+          {
+            "chemin": "src/review/context.mjs",
+            "distance": 1,
+            "jetons": 165
+          },
+          {
+            "chemin": "src/contexte/model.mjs",
+            "distance": 1,
+            "jetons": 147
+          },
+          {
+            "chemin": "src/discover/workspaces.mjs",
+            "distance": 1,
+            "jetons": 137
+          },
+          {
+            "chemin": "src/graph.mjs",
+            "distance": 1,
+            "jetons": 132
+          },
+          {
+            "chemin": "src/files.mjs",
+            "distance": 1,
+            "jetons": 126
+          },
+          {
+            "chemin": "src/metrics/groups.mjs",
+            "distance": 1,
+            "jetons": 120
+          },
+          {
+            "chemin": "src/discover/index.mjs",
+            "distance": 1,
+            "jetons": 85
+          },
+          {
+            "chemin": "src/report/markdown.mjs",
+            "distance": 1,
+            "jetons": 53
+          },
+          {
+            "chemin": "src/metrics/sizes.mjs",
+            "distance": 1,
+            "jetons": 35
+          },
+          {
+            "chemin": "src/metrics/hotspots.mjs",
+            "distance": 1,
+            "jetons": 32
+          },
+          {
+            "chemin": "src/metrics/coupling.mjs",
+            "distance": 1,
+            "jetons": 29
+          },
+          {
+            "chemin": "src/metrics/duplication.mjs",
+            "distance": 1,
+            "jetons": 27
+          },
+          {
+            "chemin": "src/analyze/index.mjs",
+            "distance": 1,
+            "jetons": 24
+          },
+          {
+            "chemin": "bin/archimetrics.mjs",
+            "distance": 1,
+            "jetons": 19
+          }
+        ],
+        "profondeurGardee": 0,
+        "tenu": true,
+        "cibles": {
+          "reduites": [
+            {
+              "chemin": "src/metrics/organisation.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1026
+            },
+            {
+              "chemin": "src/metrics/index.mjs",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 983
+            }
+          ],
+          "jetonsRetires": 2009
+        }
+      }
+    },
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : archimetrics.config.json\n⚠ référence de la fiche introuvable : docs/AM-9-criteres.md",
+    "requete": "Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121) **Un `CLAUDE.md` de dossier reste une carte courte, et la pile que Claude Code charge en descendant l'arborescence aussi.** Dans scribe, 132 `CLAUDE.md` (médiane 4,5 ko, maximum 25 ko) ajoutent environ 45 k jetons par session, parce que Claude Code charge aussi ceux des dossiers parents (rétro n° 2, D-121). src/config.mjs src/metrics/organisation.mjs src/metrics/index.mjs test README.md docs docs/AM-9-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "archimetrics.config.json",
+      "docs/AM-9-criteres.md"
+    ],
+    "estime": 1679,
+    "limite": 1681,
+    "inclus": 8,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 2
+    },
+    "exclus": {
+      "budget": 23,
+      "score": 1665,
+      "doublon": 107
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M2",
+    "config": "B",
+    "T": 8000,
+    "liens": [],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : archimetrics.config.json\n⚠ référence de la fiche introuvable : docs/AM-9-criteres.md",
+    "requete": "Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121) **Un `CLAUDE.md` de dossier reste une carte courte, et la pile que Claude Code charge en descendant l'arborescence aussi.** Dans scribe, 132 `CLAUDE.md` (médiane 4,5 ko, maximum 25 ko) ajoutent environ 45 k jetons par session, parce que Claude Code charge aussi ceux des dossiers parents (rétro n° 2, D-121). src/config.mjs src/metrics/organisation.mjs src/metrics/index.mjs test README.md docs docs/AM-9-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "archimetrics.config.json",
+      "docs/AM-9-criteres.md"
+    ],
+    "estime": 7899,
+    "limite": 8000,
+    "inclus": 25,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 5,
+      "résultat de recherche": 14
+    },
+    "exclus": {
+      "budget": 6,
+      "score": 1665,
+      "doublon": 107
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M2",
+    "config": "B+A′",
+    "T": 8000,
+    "contexte": {
+      "depuis": "C:/jgr/archimetrics",
+      "code": 0,
+      "car": 19598,
+      "cout": 4900,
+      "total": 3978,
+      "coupe": {
+        "budget": 4000,
+        "retires": [
+          {
+            "chemin": "src/git-base.mjs",
+            "distance": 1,
+            "jetons": 277
+          },
+          {
+            "chemin": "src/discover/scan.mjs",
+            "distance": 1,
+            "jetons": 234
+          },
+          {
+            "chemin": "src/git.mjs",
+            "distance": 1,
+            "jetons": 219
+          },
+          {
+            "chemin": "src/schema.mjs",
+            "distance": 1,
+            "jetons": 202
+          },
+          {
+            "chemin": "src/review/context.mjs",
+            "distance": 1,
+            "jetons": 165
+          },
+          {
+            "chemin": "src/contexte/model.mjs",
+            "distance": 1,
+            "jetons": 147
+          },
+          {
+            "chemin": "src/discover/workspaces.mjs",
+            "distance": 1,
+            "jetons": 137
+          },
+          {
+            "chemin": "src/graph.mjs",
+            "distance": 1,
+            "jetons": 132
+          },
+          {
+            "chemin": "src/files.mjs",
+            "distance": 1,
+            "jetons": 126
+          },
+          {
+            "chemin": "src/metrics/groups.mjs",
+            "distance": 1,
+            "jetons": 120
+          }
+        ],
+        "profondeurGardee": 1,
+        "tenu": true,
+        "cibles": null
+      }
+    },
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : CLAUDE.md\n⚠ référence de la fiche introuvable : archimetrics.config.json\n⚠ référence de la fiche introuvable : docs/AM-9-criteres.md",
+    "requete": "Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121) **Un `CLAUDE.md` de dossier reste une carte courte, et la pile que Claude Code charge en descendant l'arborescence aussi.** Dans scribe, 132 `CLAUDE.md` (médiane 4,5 ko, maximum 25 ko) ajoutent environ 45 k jetons par session, parce que Claude Code charge aussi ceux des dossiers parents (rétro n° 2, D-121). src/config.mjs src/metrics/organisation.mjs src/metrics/index.mjs test README.md docs docs/AM-9-criteres.md",
+    "refsIntrouvables": [
+      "CLAUDE.md",
+      "archimetrics.config.json",
+      "docs/AM-9-criteres.md"
+    ],
+    "estime": 3096,
+    "limite": 3100,
+    "inclus": 11,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 4,
+      "résultat de recherche": 1
+    },
+    "exclus": {
+      "budget": 20,
+      "score": 1665,
+      "doublon": 107
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M3",
+    "config": "B",
+    "T": 4000,
+    "liens": [
+      "archiforge@665c06c",
+      "archirouteur@6abb018"
+    ],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : docs/document-context-engine/cadrage.md\n⚠ référence de la fiche introuvable : AM-5\n⚠ référence de la fiche introuvable : docs/AM-11-criteres.md",
+    "requete": "Audit de l'existant et cadrage du Document Context Engine — rapport seul, aucune implémentation (JGrimbert/archimetrics#5) **Un rapport de cadrage du Document Context Engine, sans aucune modification de code.** Première étape du cadre AM-10 (issue JGrimbert/archimetrics#2, phase 0 : « Aucune implémentation ne doit commencer avant cette phase »). Texte complet : issue JGrimbert/archimetrics#5. docs/document-context-engine/cadrage.md docs/AM-11-criteres.md",
+    "refsIntrouvables": [
+      "docs/document-context-engine/cadrage.md",
+      "AM-5",
+      "docs/AM-11-criteres.md"
+    ],
+    "estime": 3976,
+    "limite": 4000,
+    "inclus": 17,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 3,
+      "résultat de recherche": 8
+    },
+    "exclus": {
+      "budget": 12,
+      "score": 3615,
+      "doublon": 169
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M3",
+    "config": "B",
+    "T": 8000,
+    "liens": [
+      "archiforge@665c06c",
+      "archirouteur@6abb018"
+    ],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : docs/document-context-engine/cadrage.md\n⚠ référence de la fiche introuvable : AM-5\n⚠ référence de la fiche introuvable : docs/AM-11-criteres.md",
+    "requete": "Audit de l'existant et cadrage du Document Context Engine — rapport seul, aucune implémentation (JGrimbert/archimetrics#5) **Un rapport de cadrage du Document Context Engine, sans aucune modification de code.** Première étape du cadre AM-10 (issue JGrimbert/archimetrics#2, phase 0 : « Aucune implémentation ne doit commencer avant cette phase »). Texte complet : issue JGrimbert/archimetrics#5. docs/document-context-engine/cadrage.md docs/AM-11-criteres.md",
+    "refsIntrouvables": [
+      "docs/document-context-engine/cadrage.md",
+      "AM-5",
+      "docs/AM-11-criteres.md"
+    ],
+    "estime": 7996,
+    "limite": 8000,
+    "inclus": 25,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 3,
+      "résultat de recherche": 16
+    },
+    "exclus": {
+      "budget": 4,
+      "score": 3615,
+      "doublon": 169
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M4",
+    "config": "B",
+    "T": 4000,
+    "liens": [],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : ui/src/composants/VueLot.vue:148-150\n⚠ référence de la fiche introuvable : v.autres\n⚠ référence de la fiche introuvable : ui/\n⚠ référence de la fiche introuvable : docs/AF-94-criteres.md\n⚠ référence de la fiche introuvable : archiforge.fin/1",
+    "requete": "« Autres gestes » complet — tous les gestes du lot, disponibles ou bloqués, chacun avec sa raison en clair ; aucun geste masqué sans explication **L'auteur doit voir, pour chaque lot, la liste de tous les gestes possibles : ceux qui sont disponibles, ceux qui sont bloqués et la raison de chaque blocage. Il ne doit pas avoir à lire le code ni à demander à un agent.** Le 2026-12-02, SC-1 (validé, non fusionné, série non jugée) affichait « Étape : aucune ». « Autres gestes » proposait 10 gestes, mais ni « Livrer », ni « Fusionner », ni « Rejuger et livrer ». Rien n'expliquait leur absence, et il a fallu une session d'agent pour retrouver la cause (un `main` en dur, `src/moteur/etats-lots.js:37`). src/cockpit/etat.js src/cockpit/disposition.js ui/src/composants/VueLot.vue ui/src/composants/element/GestesEntete.vue ui/src/composants/DetailIssue.vue ui/src/logique/lot.js ui/src/logique/colonne.js test ui docs/cockpit.md docs/AF-94-criteres.md",
+    "refsIntrouvables": [
+      "ui/src/composants/VueLot.vue:148-150",
+      "v.autres",
+      "ui/",
+      "docs/AF-94-criteres.md",
+      "archiforge.fin/1"
+    ],
+    "estime": 3861,
+    "limite": 4000,
+    "inclus": 11,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 5
+    },
+    "exclus": {
+      "budget": 22,
+      "doublon": 255,
+      "score": 4974
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M4",
+    "config": "B+A′",
+    "T": 4000,
+    "contexte": {
+      "depuis": "C:/jgr/archimetrics",
+      "code": 0,
+      "car": 16733,
+      "cout": 4184,
+      "total": 1991,
+      "coupe": {
+        "budget": 2000,
+        "retires": [
+          {
+            "chemin": "ui/src/logique/idees.js",
+            "distance": 1,
+            "jetons": 3929
+          },
+          {
+            "chemin": "src/cockpit/gestes.js",
+            "distance": 1,
+            "jetons": 2157
+          },
+          {
+            "chemin": "ui/src/logique/grille-lot.js",
+            "distance": 1,
+            "jetons": 2100
+          },
+          {
+            "chemin": "ui/src/logique/magasin.js",
+            "distance": 1,
+            "jetons": 1958
+          },
+          {
+            "chemin": "src/cockpit/lot.js",
+            "distance": 1,
+            "jetons": 1740
+          },
+          {
+            "chemin": "ui/src/logique/cartes.js",
+            "distance": 1,
+            "jetons": 1535
+          },
+          {
+            "chemin": "src/plans/cadrer.js",
+            "distance": 1,
+            "jetons": 1526
+          },
+          {
+            "chemin": "src/cockpit/idees.js",
+            "distance": 1,
+            "jetons": 1304
+          },
+          {
+            "chemin": "ui/src/logique/atoi.js",
+            "distance": 1,
+            "jetons": 1125
+          },
+          {
+            "chemin": "src/cockpit/composes.js",
+            "distance": 1,
+            "jetons": 1091
+          },
+          {
+            "chemin": "ui/src/logique/format.js",
+            "distance": 1,
+            "jetons": 1081
+          },
+          {
+            "chemin": "ui/src/logique/element.js",
+            "distance": 1,
+            "jetons": 1009
+          },
+          {
+            "chemin": "src/cockpit/perime.js",
+            "distance": 1,
+            "jetons": 885
+          },
+          {
+            "chemin": "src/moteur/avancer.js",
+            "distance": 1,
+            "jetons": 883
+          },
+          {
+            "chemin": "src/sources/liens.js",
+            "distance": 1,
+            "jetons": 867
+          },
+          {
+            "chemin": "src/cockpit/accueil.js",
+            "distance": 1,
+            "jetons": 793
+          },
+          {
+            "chemin": "src/sources/production.js",
+            "distance": 1,
+            "jetons": 775
+          },
+          {
+            "chemin": "src/moteur/etats.js",
+            "distance": 1,
+            "jetons": 757
+          },
+          {
+            "chemin": "src/analyse/patches.js",
+            "distance": 1,
+            "jetons": 729
+          },
+          {
+            "chemin": "src/sources/priorite.js",
+            "distance": 1,
+            "jetons": 681
+          },
+          {
+            "chemin": "src/plans/issue-fiche.js",
+            "distance": 1,
+            "jetons": 655
+          },
+          {
+            "chemin": "src/sources/archi.js",
+            "distance": 1,
+            "jetons": 632
+          },
+          {
+            "chemin": "ui/src/logique/selection.js",
+            "distance": 1,
+            "jetons": 614
+          },
+          {
+            "chemin": "src/cockpit/sessions.js",
+            "distance": 1,
+            "jetons": 550
+          },
+          {
+            "chemin": "ui/src/logique/parcours.js",
+            "distance": 1,
+            "jetons": 536
+          },
+          {
+            "chemin": "src/moteur/etapes.js",
+            "distance": 1,
+            "jetons": 533
+          },
+          {
+            "chemin": "src/analyse/perimetre.js",
+            "distance": 1,
+            "jetons": 529
+          },
+          {
+            "chemin": "src/moteur/suivant.js",
+            "distance": 1,
+            "jetons": 510
+          },
+          {
+            "chemin": "src/moteur/maintenance.js",
+            "distance": 1,
+            "jetons": 488
+          },
+          {
+            "chemin": "ui/src/logique/plans.js",
+            "distance": 1,
+            "jetons": 475
+          },
+          {
+            "chemin": "src/cockpit/prochaines.js",
+            "distance": 1,
+            "jetons": 467
+          },
+          {
+            "chemin": "ui/src/logique/console.js",
+            "distance": 1,
+            "jetons": 459
+          },
+          {
+            "chemin": "src/moteur/etats-lots.js",
+            "distance": 1,
+            "jetons": 451
+          },
+          {
+            "chemin": "src/cockpit/apercu.js",
+            "distance": 1,
+            "jetons": 335
+          },
+          {
+            "chemin": "ui/src/logique/liens.js",
+            "distance": 1,
+            "jetons": 330
+          },
+          {
+            "chemin": "src/cockpit/accueil-cli.js",
+            "distance": 1,
+            "jetons": 318
+          },
+          {
+            "chemin": "ui/src/logique/perimetre.js",
+            "distance": 1,
+            "jetons": 312
+          },
+          {
+            "chemin": "src/moteur/environnement.js",
+            "distance": 1,
+            "jetons": 308
+          },
+          {
+            "chemin": "src/cockpit/issue.js",
+            "distance": 1,
+            "jetons": 300
+          },
+          {
+            "chemin": "src/cockpit/plans.js",
+            "distance": 1,
+            "jetons": 297
+          },
+          {
+            "chemin": "src/sources/depots.js",
+            "distance": 1,
+            "jetons": 289
+          },
+          {
+            "chemin": "src/cockpit/serveur.js",
+            "distance": 1,
+            "jetons": 240
+          },
+          {
+            "chemin": "src/sources/fichiers.js",
+            "distance": 1,
+            "jetons": 223
+          },
+          {
+            "chemin": "ui/src/logique/markdown.js",
+            "distance": 1,
+            "jetons": 184
+          },
+          {
+            "chemin": "src/sources/registre.js",
+            "distance": 1,
+            "jetons": 180
+          },
+          {
+            "chemin": "src/cockpit/lectures-git.js",
+            "distance": 1,
+            "jetons": 121
+          },
+          {
+            "chemin": "src/cockpit/accord.js",
+            "distance": 1,
+            "jetons": 114
+          },
+          {
+            "chemin": "ui/src/composants/lot/OngletsLot.vue",
+            "distance": 1,
+            "jetons": 24
+          },
+          {
+            "chemin": "ui/src/composants/element/LigneDeVie.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/element/PageCadre.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/lot/IconeInterdits.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/lot/MesuresLot.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/lot/ParcoursLot.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/OngletConsole.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/ui/molecules/DisclosureToggle.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/BoutonGeste.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/composants/lot/ModuleLot.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/composants/VueAccueil.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/ui/molecules/PageState.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/composants/CitePar.vue",
+            "distance": 1,
+            "jetons": 20
+          },
+          {
+            "chemin": "ui/src/composants/RenduMd.vue",
+            "distance": 1,
+            "jetons": 20
+          },
+          {
+            "chemin": "ui/src/composants/LienId.vue",
+            "distance": 1,
+            "jetons": 19
+          },
+          {
+            "chemin": "ui/src/ui/atoms/BaseChip.vue",
+            "distance": 1,
+            "jetons": 19
+          },
+          {
+            "chemin": "ui/src/App.vue",
+            "distance": 1,
+            "jetons": 16
+          }
+        ],
+        "profondeurGardee": 0,
+        "tenu": true,
+        "cibles": {
+          "reduites": [
+            {
+              "chemin": "src/cockpit/etat.js",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 6684
+            },
+            {
+              "chemin": "src/cockpit/disposition.js",
+              "symbole": null,
+              "reduction": "tronquée",
+              "jetonsRetires": 2324
+            },
+            {
+              "chemin": "ui/src/composants/VueLot.vue",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 4925
+            },
+            {
+              "chemin": "ui/src/composants/element/GestesEntete.vue",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 494
+            },
+            {
+              "chemin": "ui/src/composants/DetailIssue.vue",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1986
+            },
+            {
+              "chemin": "ui/src/logique/lot.js",
+              "symbole": null,
+              "reduction": "tronquée",
+              "jetonsRetires": 2171
+            },
+            {
+              "chemin": "ui/src/logique/colonne.js",
+              "symbole": null,
+              "reduction": "tronquée",
+              "jetonsRetires": 4530
+            }
+          ],
+          "jetonsRetires": 23114
+        }
+      }
+    },
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : ui/src/composants/VueLot.vue:148-150\n⚠ référence de la fiche introuvable : v.autres\n⚠ référence de la fiche introuvable : ui/\n⚠ référence de la fiche introuvable : docs/AF-94-criteres.md\n⚠ référence de la fiche introuvable : archiforge.fin/1",
+    "requete": "« Autres gestes » complet — tous les gestes du lot, disponibles ou bloqués, chacun avec sa raison en clair ; aucun geste masqué sans explication **L'auteur doit voir, pour chaque lot, la liste de tous les gestes possibles : ceux qui sont disponibles, ceux qui sont bloqués et la raison de chaque blocage. Il ne doit pas avoir à lire le code ni à demander à un agent.** Le 2026-12-02, SC-1 (validé, non fusionné, série non jugée) affichait « Étape : aucune ». « Autres gestes » proposait 10 gestes, mais ni « Livrer », ni « Fusionner », ni « Rejuger et livrer ». Rien n'expliquait leur absence, et il a fallu une session d'agent pour retrouver la cause (un `main` en dur, `src/moteur/etats-lots.js:37`). src/cockpit/etat.js src/cockpit/disposition.js ui/src/composants/VueLot.vue ui/src/composants/element/GestesEntete.vue ui/src/composants/DetailIssue.vue ui/src/logique/lot.js ui/src/logique/colonne.js test ui docs/cockpit.md docs/AF-94-criteres.md",
+    "refsIntrouvables": [
+      "ui/src/composants/VueLot.vue:148-150",
+      "v.autres",
+      "ui/",
+      "docs/AF-94-criteres.md",
+      "archiforge.fin/1"
+    ],
+    "estime": 1494,
+    "limite": 0,
+    "inclus": 6,
+    "raisons": {
+      "explicite": 6
+    },
+    "exclus": {
+      "budget": 27,
+      "doublon": 255,
+      "score": 4974
+    },
+    "overruns": 6
+  },
+  {
+    "m": "M4",
+    "config": "B",
+    "T": 8000,
+    "liens": [],
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : ui/src/composants/VueLot.vue:148-150\n⚠ référence de la fiche introuvable : v.autres\n⚠ référence de la fiche introuvable : ui/\n⚠ référence de la fiche introuvable : docs/AF-94-criteres.md\n⚠ référence de la fiche introuvable : archiforge.fin/1",
+    "requete": "« Autres gestes » complet — tous les gestes du lot, disponibles ou bloqués, chacun avec sa raison en clair ; aucun geste masqué sans explication **L'auteur doit voir, pour chaque lot, la liste de tous les gestes possibles : ceux qui sont disponibles, ceux qui sont bloqués et la raison de chaque blocage. Il ne doit pas avoir à lire le code ni à demander à un agent.** Le 2026-12-02, SC-1 (validé, non fusionné, série non jugée) affichait « Étape : aucune ». « Autres gestes » proposait 10 gestes, mais ni « Livrer », ni « Fusionner », ni « Rejuger et livrer ». Rien n'expliquait leur absence, et il a fallu une session d'agent pour retrouver la cause (un `main` en dur, `src/moteur/etats-lots.js:37`). src/cockpit/etat.js src/cockpit/disposition.js ui/src/composants/VueLot.vue ui/src/composants/element/GestesEntete.vue ui/src/composants/DetailIssue.vue ui/src/logique/lot.js ui/src/logique/colonne.js test ui docs/cockpit.md docs/AF-94-criteres.md",
+    "refsIntrouvables": [
+      "ui/src/composants/VueLot.vue:148-150",
+      "v.autres",
+      "ui/",
+      "docs/AF-94-criteres.md",
+      "archiforge.fin/1"
+    ],
+    "estime": 7908,
+    "limite": 8000,
+    "inclus": 21,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 7,
+      "résultat de recherche": 8
+    },
+    "exclus": {
+      "doublon": 255,
+      "budget": 12,
+      "score": 4974
+    },
+    "overruns": 0
+  },
+  {
+    "m": "M4",
+    "config": "B+A′",
+    "T": 8000,
+    "contexte": {
+      "depuis": "C:/jgr/archimetrics",
+      "code": 0,
+      "car": 24854,
+      "cout": 6214,
+      "total": 3983,
+      "coupe": {
+        "budget": 4000,
+        "retires": [
+          {
+            "chemin": "ui/src/logique/idees.js",
+            "distance": 1,
+            "jetons": 3929
+          },
+          {
+            "chemin": "src/cockpit/gestes.js",
+            "distance": 1,
+            "jetons": 2157
+          },
+          {
+            "chemin": "ui/src/logique/grille-lot.js",
+            "distance": 1,
+            "jetons": 2100
+          },
+          {
+            "chemin": "ui/src/logique/magasin.js",
+            "distance": 1,
+            "jetons": 1958
+          },
+          {
+            "chemin": "src/cockpit/lot.js",
+            "distance": 1,
+            "jetons": 1740
+          },
+          {
+            "chemin": "ui/src/logique/cartes.js",
+            "distance": 1,
+            "jetons": 1535
+          },
+          {
+            "chemin": "src/plans/cadrer.js",
+            "distance": 1,
+            "jetons": 1526
+          },
+          {
+            "chemin": "src/cockpit/idees.js",
+            "distance": 1,
+            "jetons": 1304
+          },
+          {
+            "chemin": "ui/src/logique/atoi.js",
+            "distance": 1,
+            "jetons": 1125
+          },
+          {
+            "chemin": "src/cockpit/composes.js",
+            "distance": 1,
+            "jetons": 1091
+          },
+          {
+            "chemin": "ui/src/logique/format.js",
+            "distance": 1,
+            "jetons": 1081
+          },
+          {
+            "chemin": "ui/src/logique/element.js",
+            "distance": 1,
+            "jetons": 1009
+          },
+          {
+            "chemin": "src/cockpit/perime.js",
+            "distance": 1,
+            "jetons": 885
+          },
+          {
+            "chemin": "src/moteur/avancer.js",
+            "distance": 1,
+            "jetons": 883
+          },
+          {
+            "chemin": "src/sources/liens.js",
+            "distance": 1,
+            "jetons": 867
+          },
+          {
+            "chemin": "src/cockpit/accueil.js",
+            "distance": 1,
+            "jetons": 793
+          },
+          {
+            "chemin": "src/sources/production.js",
+            "distance": 1,
+            "jetons": 775
+          },
+          {
+            "chemin": "src/moteur/etats.js",
+            "distance": 1,
+            "jetons": 757
+          },
+          {
+            "chemin": "src/analyse/patches.js",
+            "distance": 1,
+            "jetons": 729
+          },
+          {
+            "chemin": "src/sources/priorite.js",
+            "distance": 1,
+            "jetons": 681
+          },
+          {
+            "chemin": "src/plans/issue-fiche.js",
+            "distance": 1,
+            "jetons": 655
+          },
+          {
+            "chemin": "src/sources/archi.js",
+            "distance": 1,
+            "jetons": 632
+          },
+          {
+            "chemin": "ui/src/logique/selection.js",
+            "distance": 1,
+            "jetons": 614
+          },
+          {
+            "chemin": "src/cockpit/sessions.js",
+            "distance": 1,
+            "jetons": 550
+          },
+          {
+            "chemin": "ui/src/logique/parcours.js",
+            "distance": 1,
+            "jetons": 536
+          },
+          {
+            "chemin": "src/moteur/etapes.js",
+            "distance": 1,
+            "jetons": 533
+          },
+          {
+            "chemin": "src/analyse/perimetre.js",
+            "distance": 1,
+            "jetons": 529
+          },
+          {
+            "chemin": "src/moteur/suivant.js",
+            "distance": 1,
+            "jetons": 510
+          },
+          {
+            "chemin": "src/moteur/maintenance.js",
+            "distance": 1,
+            "jetons": 488
+          },
+          {
+            "chemin": "ui/src/logique/plans.js",
+            "distance": 1,
+            "jetons": 475
+          },
+          {
+            "chemin": "src/cockpit/prochaines.js",
+            "distance": 1,
+            "jetons": 467
+          },
+          {
+            "chemin": "ui/src/logique/console.js",
+            "distance": 1,
+            "jetons": 459
+          },
+          {
+            "chemin": "src/moteur/etats-lots.js",
+            "distance": 1,
+            "jetons": 451
+          },
+          {
+            "chemin": "src/cockpit/apercu.js",
+            "distance": 1,
+            "jetons": 335
+          },
+          {
+            "chemin": "ui/src/logique/liens.js",
+            "distance": 1,
+            "jetons": 330
+          },
+          {
+            "chemin": "src/cockpit/accueil-cli.js",
+            "distance": 1,
+            "jetons": 318
+          },
+          {
+            "chemin": "ui/src/logique/perimetre.js",
+            "distance": 1,
+            "jetons": 312
+          },
+          {
+            "chemin": "src/moteur/environnement.js",
+            "distance": 1,
+            "jetons": 308
+          },
+          {
+            "chemin": "src/cockpit/issue.js",
+            "distance": 1,
+            "jetons": 300
+          },
+          {
+            "chemin": "src/cockpit/plans.js",
+            "distance": 1,
+            "jetons": 297
+          },
+          {
+            "chemin": "src/sources/depots.js",
+            "distance": 1,
+            "jetons": 289
+          },
+          {
+            "chemin": "src/cockpit/serveur.js",
+            "distance": 1,
+            "jetons": 240
+          },
+          {
+            "chemin": "src/sources/fichiers.js",
+            "distance": 1,
+            "jetons": 223
+          },
+          {
+            "chemin": "ui/src/logique/markdown.js",
+            "distance": 1,
+            "jetons": 184
+          },
+          {
+            "chemin": "src/sources/registre.js",
+            "distance": 1,
+            "jetons": 180
+          },
+          {
+            "chemin": "src/cockpit/lectures-git.js",
+            "distance": 1,
+            "jetons": 121
+          },
+          {
+            "chemin": "src/cockpit/accord.js",
+            "distance": 1,
+            "jetons": 114
+          },
+          {
+            "chemin": "ui/src/composants/lot/OngletsLot.vue",
+            "distance": 1,
+            "jetons": 24
+          },
+          {
+            "chemin": "ui/src/composants/element/LigneDeVie.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/element/PageCadre.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/lot/IconeInterdits.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/lot/MesuresLot.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/lot/ParcoursLot.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/OngletConsole.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/ui/molecules/DisclosureToggle.vue",
+            "distance": 1,
+            "jetons": 22
+          },
+          {
+            "chemin": "ui/src/composants/BoutonGeste.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/composants/lot/ModuleLot.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/composants/VueAccueil.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/ui/molecules/PageState.vue",
+            "distance": 1,
+            "jetons": 21
+          },
+          {
+            "chemin": "ui/src/composants/CitePar.vue",
+            "distance": 1,
+            "jetons": 20
+          },
+          {
+            "chemin": "ui/src/composants/RenduMd.vue",
+            "distance": 1,
+            "jetons": 20
+          },
+          {
+            "chemin": "ui/src/composants/LienId.vue",
+            "distance": 1,
+            "jetons": 19
+          },
+          {
+            "chemin": "ui/src/ui/atoms/BaseChip.vue",
+            "distance": 1,
+            "jetons": 19
+          },
+          {
+            "chemin": "ui/src/App.vue",
+            "distance": 1,
+            "jetons": 16
+          }
+        ],
+        "profondeurGardee": 0,
+        "tenu": true,
+        "cibles": {
+          "reduites": [
+            {
+              "chemin": "src/cockpit/etat.js",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 6684
+            },
+            {
+              "chemin": "src/cockpit/disposition.js",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1943
+            },
+            {
+              "chemin": "ui/src/composants/VueLot.vue",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 4925
+            },
+            {
+              "chemin": "ui/src/composants/element/GestesEntete.vue",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 494
+            },
+            {
+              "chemin": "ui/src/composants/DetailIssue.vue",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1986
+            },
+            {
+              "chemin": "ui/src/logique/lot.js",
+              "symbole": null,
+              "reduction": "signatures",
+              "jetonsRetires": 1389
+            },
+            {
+              "chemin": "ui/src/logique/colonne.js",
+              "symbole": null,
+              "reduction": "tronquée",
+              "jetonsRetires": 3701
+            }
+          ],
+          "jetonsRetires": 21122
+        }
+      }
+    },
+    "code": 0,
+    "err": "⚠ référence de la fiche introuvable : ui/src/composants/VueLot.vue:148-150\n⚠ référence de la fiche introuvable : v.autres\n⚠ référence de la fiche introuvable : ui/\n⚠ référence de la fiche introuvable : docs/AF-94-criteres.md\n⚠ référence de la fiche introuvable : archiforge.fin/1",
+    "requete": "« Autres gestes » complet — tous les gestes du lot, disponibles ou bloqués, chacun avec sa raison en clair ; aucun geste masqué sans explication **L'auteur doit voir, pour chaque lot, la liste de tous les gestes possibles : ceux qui sont disponibles, ceux qui sont bloqués et la raison de chaque blocage. Il ne doit pas avoir à lire le code ni à demander à un agent.** Le 2026-12-02, SC-1 (validé, non fusionné, série non jugée) affichait « Étape : aucune ». « Autres gestes » proposait 10 gestes, mais ni « Livrer », ni « Fusionner », ni « Rejuger et livrer ». Rien n'expliquait leur absence, et il a fallu une session d'agent pour retrouver la cause (un `main` en dur, `src/moteur/etats-lots.js:37`). src/cockpit/etat.js src/cockpit/disposition.js ui/src/composants/VueLot.vue ui/src/composants/element/GestesEntete.vue ui/src/composants/DetailIssue.vue ui/src/logique/lot.js ui/src/logique/colonne.js test ui docs/cockpit.md docs/AF-94-criteres.md",
+    "refsIntrouvables": [
+      "ui/src/composants/VueLot.vue:148-150",
+      "v.autres",
+      "ui/",
+      "docs/AF-94-criteres.md",
+      "archiforge.fin/1"
+    ],
+    "estime": 1690,
+    "limite": 1786,
+    "inclus": 7,
+    "raisons": {
+      "explicite": 6,
+      "référence de la fiche": 1
+    },
+    "exclus": {
+      "budget": 26,
+      "doublon": 255,
+      "score": 4974
+    },
+    "overruns": 0
+  }
+]

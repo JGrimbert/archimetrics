@@ -1,0 +1,210 @@
+# Paquet de contexte — archimetrics · AM-8
+Budget : 3163 / 3170 jetons (estimé, caractères/4)
+
+## archi:archimetrics:lots/AM-8:1-13
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+---
+id: AM-8
+projet: archimetrics
+chantier: evolution
+statut: prévu
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 2h }
+perimetre: [src/contexte/**, src/analyze/script.mjs, src/graph.mjs, bin/archimetrics.mjs, test/**, README.md, chantiers/evolution/**, docs/AM-8-criteres.md]
+interdit: [push, remote, fusion par l'agent du lot, PR, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, écriture d'un CLAUDE.md dans un dépôt autre que celui des tests, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm, appel à un LLM (local ou distant), réseau dans npm test, modification ou suppression d'un test existant (ajout seulement), changement des seuils ou d'une baseline, opération destructive hors du dossier temporaire]
+depend_de: [D-086, AF-7]
+branche: lot/AM-8
+---
+
+## archi:archimetrics:lots/AM-8:14-37 — § Objectif
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Objectif
+**Paquet de contexte de code et `CLAUDE.md` générés, sans LLM** (D-086 (a) ; réponses de l'auteur 1 et 2). Le
+but est qu'une session parte du paquet minimal d'une tâche au lieu d'explorer le dépôt, pour réduire la
+consommation distante.
+
+1. **Signatures exportées** : pour chaque fichier JS/TS, les exports avec leur signature (paramètres, et type de
+   retour quand il est écrit) et leur JSDoc, en extension d'`analyzeScript`.
+2. **`archimetrics contexte <fichier|symbole>... [--profondeur <n>] [--budget <jetons>] [--json]`**, en lecture seule.
+   La commande rend :
+   - les cibles **en entier** ;
+   - leurs voisins dans le graphe (importés et importeurs), **réduits à leurs signatures et à leur JSDoc**. La
+     profondeur vaut 1 par défaut et peut être étendue (réponse 2). Si `--budget` est dépassé, on coupe d'abord les
+     voisins les plus lointains, et la sortie dit où elle a coupé ;
+   - les tests associés : fichiers de `test/` qui importent une cible ;
+   - une estimation en jetons, par section et au total.
+3. **`archimetrics claude-md [<dossier>] [--ecrire]`** : il génère la partie calculée du `CLAUDE.md` d'un dossier
+   (fichiers, rôle tiré du commentaire d'en-tête, exports, dépendances entrantes et sortantes), entre deux balises
+   `<!-- archimetrics:debut -->` et `<!-- archimetrics:fin -->`. Le texte écrit à la main hors des balises est
+   préservé. Sans `--ecrire`, la commande imprime seulement (réponse 1).
+
+- [CONSTAT `src/graph.mjs:1-2`] le graphe résout déjà les imports vers les fichiers du projet.
+- [CONSTAT `src/analyze/script.mjs:4`, `:238`] les imports et les noms exportés sont relevés ; [À VÉRIFIER] les
+  signatures et la JSDoc ne le sont pas.
+- [CONSTAT `bin/archimetrics.mjs:40-41`] les sous-commandes sont réparties par `cmd` ; on en ajoute deux.
+
+## archi:archimetrics:lots/AM-8:39-52 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Critères d'acceptation (vérifiables)
+<!-- copie de travail : docs/AM-8-criteres.md, mêmes cases -->
+- [ ] `analyzeScript` rend, pour chaque export, son nom, sa signature et sa JSDoc (fonctions, classes, constantes,
+      ré-exports) (tests sur des sources en mémoire)
+- [ ] `contexte` : cibles en entier, voisins en signatures, tests associés, jetons par section ; une cible peut être
+      un chemin ou un symbole exporté ; un symbole ambigu est refusé et la sortie le nomme (tests sur un dépôt fixture)
+- [ ] `--profondeur <n>` étend le voisinage ; `--budget` coupe d'abord les voisins les plus lointains et la sortie
+      dit où elle a coupé (tests)
+- [ ] `--json` : sortie stable, documentée dans `README.md` (test)
+- [ ] `claude-md` : bloc généré entre balises ; texte manuel hors balises préservé ; deux passages successifs rendent
+      un fichier identique ; sans `--ecrire`, rien n'est écrit (tests dans un dossier temporaire)
+- [ ] Mesure sur ArchiMetrics même, pour 3 fichiers cibles : jetons du paquet comparés à la somme des fichiers lus
+      en entier (cibles et voisins), consignée dans `chantiers/evolution/state.md` (calculée, D-029)
+- [ ] `npm test` vert ; `archi verify AM-8` : 0 violation ajoutée
+
+## archi:archimetrics:lots/AM-8:54-55 — § Critères de terminaison
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Critères de terminaison
+Cases cochées, ou budget atteint : le lot s'arrête et le journal dit ce qui reste.
+
+## archi:archimetrics:lots/AM-8:57-60 — § Décisions à soumettre
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Décisions à soumettre
+[À VÉRIFIER] La forme du symbole cible (`fichier#nom` ou `nom` seul) : la fiche propose les deux, avec un refus si le
+symbole est ambigu. La génération réelle des `CLAUDE.md` dans les autres dépôts est un geste de l'auteur, mené dans
+chacun de ces dépôts (règle 1) : ce lot ne livre que l'outil.
+
+## archi:archimetrics:lots/AM-8:62-65 — § Journal
+(sélection explicite (archi:archimetrics:lots/AM-8))
+
+## Journal
+- 2026-11-26 : fiche écrite par une session d'archi, à la demande de l'auteur, volet ArchiMetrics de D-086 (a)
+  (validée). À lancer après AF-7 (réponse de l'auteur). En attente de l'accord de l'auteur.
+- 2026-11-27 : fiche acceptée par l'auteur (« Accord et lancement depuis le cockpit »).
+
+## archi:archi:decisions/D-086:1-40 — § D-086 — Sobriété du LLM distant : inventaire calculé et paquet de contexte de code avant toute délégation à Qwen
+(référence de la fiche (D-086))
+
+### D-086 — Sobriété du LLM distant : inventaire calculé et paquet de contexte de code avant toute délégation à Qwen
+- **Date** : 2026-11-26 · **Statut** : **validée** (2026-11-26, par l'auteur), option **(a)** recommandée · s'appuie sur D-007, D-029, D-053 (a),
+  D-057 (a) (validées) ; F-8 ; plan directeur C10 (ArchiMetrics propriétaire de l'analyse statique) ; liée à D-084
+- **Contexte** : l'auteur (2026-11-26) veut solliciter le LLM distant le moins possible, en décomposant le travail en
+  amont : inventorier les modules concernés par une tâche et ceux à retoucher, puis faire traiter chaque étape par un
+  petit modèle. Son code est très modulaire (400 lignes au plus par fichier, 40 fichiers au plus par dossier, un
+  `CLAUDE.md` à chaque racine, pas encore effectif partout).
+  - [INTERPRÉTATION] Trois postes consomment le distant : l'**exploration** (trouver quoi lire), les **allers-retours**
+    de correction, la **conception** (quoi changer, avec quels contrats). Les deux premiers se réduisent par des
+    outils déterministes ; seul le troisième exige le grand modèle.
+  - [CONSTAT `C:/jgr/archimetrics/src/graph.mjs`] ArchiMetrics calcule déjà le graphe des dépendances (imports résolus
+    vers les fichiers du projet) ; [CONSTAT `C:/jgr/archimetrics/src/analyze/script.mjs:4`, `:238`] il relève les
+    imports et les **exports** de chaque fichier, et compte les jetons. [À VÉRIFIER] l'extraction des signatures et de
+    la JSDoc des exports n'est pas encore faite.
+  - [CONSTAT `scripts/context.mjs:1-10`] `archi context` assemble un paquet de **pilotage** (fiche, décisions, état
+    Git), borné à environ 300 lignes, et **jamais de code source**. Il n'existe pas de paquet de contexte de *code*.
+  - [CONSTAT `C:/jgr/archirouteur/ARCHIROUTEUR_ROUTING_POLICY.md` R4, R6] la politique de routage ne confie à Qwen
+    que `resumer`, `classer`, `extraire`, `preparer_contexte` sous environ 6 000 jetons, et exclut tout « découpage
+    automatique » ; le code reste à Claude. [CONSTAT D-053] Qwen3 4B q4, 4 Go de VRAM, `num_ctx` 8 192.
+  - [HYPOTHÈSE] un fichier JS de 400 lignes fait environ 4 000 à 5 000 jetons. Il tient dans le contexte de Qwen, mais
+    avec peu de marge pour ses voisins et les consignes.
+  - [INTERPRÉTATION] Des étapes « indépendantes » ne le sont presque jamais : les modules se tiennent par des contrats.
+    Une délégation sûre exige que le grand modèle fixe d'abord les contrats (signatures, JSDoc, tests d'acceptation),
+    et qu'un oracle déterministe (`node --check`, `node --test`) tranche chaque étape confiée au petit modèle.
+- **Options** :
+  - (a) **Inventaire et paquet de contexte calculés d'abord ; délégation différée.**
+    - ArchiMetrics (lot AM-x) : une sous-commande, par exemple `archimetrics contexte <fichier|symbole>...`. Elle
+      rend les fichiers cibles en entier, leurs voisins directs dans le graphe (importés et importeurs) réduits à
+      leurs **signatures exportées et à leur JSDoc**, les tests associés, et une estimation en jetons. Lecture seule,
+      sans LLM.
+    - ArchiForge (lot AF-x, court) : le prompt d'un lot part de ce paquet au lieu de laisser l'agent explorer ; le
+      compte rendu de lot relève les **jetons distants consommés** (mesure calculée, D-029).
+    - La délégation de code à Qwen (plan contractuel, oracle, escalade bornée) reste une question pour **après R-1**,
+      tranchée sur les mesures du paquet et du banc. Elle demandera une nature nouvelle dans la politique
+      d'ArchiRouteur.
+  - (b) **(a) plus un pilote de délégation de code à Qwen tout de suite.** Le grand modèle rend un plan JSON (étape,
+    fichier, contrat, test d'acceptation, dépendances) ; Qwen écrit les corps, fichier par fichier ; deux essais au
+    plus, puis remontée à Claude avec le diff et l'erreur. Le gain est peut-être plus grand, mais il faut amender R4
+    et R6 d'ArchiRouteur avant R-1, et ouvrir un chantier pendant la boucle AF-4 à AF-7.
+  - (c) **Rien de neuf avant R-1** : les mesures du pilote ArchiRouteur diront où part le distant ; on décidera
+
+## archi:archiforge:lots/AF-7:1-12
+(référence de la fiche (AF-7))
+
+---
+id: AF-7
+projet: archiforge
+statut: validé
+autonomie: N2
+chaine: lourde
+budget: { iterations: 2, duree: 2h }
+perimetre: [src/moteur/**, src/base/**, src/cockpit/**, src/cli.js, src/domaine/**, ui/**, test/**, docs/**, README.md, CLAUDE.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiForge par l'agent du lot (les tests de l'enchaînement travaillent sur une copie d'archi et un dépôt temporaires), git fetch/pull/push/reset/rebase/clean/branch -D, lancement réel de l'agent distant (lancer, repondre, corriger, planifier, avancer --envoi-distant : exécuteurs simulés seulement), clic réel d'un geste qui écrit (essais à blanc seulement), dépendance npm hors de ui/package.json, nouvelle dépendance dans ui/package.json, fusion ou push dans l'enchaînement (gestes de l'auteur, D-050 (a)), réécriture ou suppression d'une ligne du journal des transitions, DROP ou DELETE dans la base, opération destructive hors du dossier temporaire et des dossiers des tests]
+depend_de: [D-072, D-076, AF-7r, AF-8b]
+branche: lot/AF-7
+---
+
+## git:archimetrics:src/graph.mjs:1-4
+(référence de la fiche (src/graph.mjs:1-2))
+
+// LE GRAPHE DES DÉPENDANCES : chaque import résolu vers un fichier du projet (relatif, alias, paquet d'un workspace, paquet
+// Python sous une `pythonRoots`), sinon compté comme dépendance externe (le nom du paquet).
+
+import { dirOf } from './files.mjs'
+
+## git:archimetrics:src/analyze/script.mjs:1-10
+(référence de la fiche (src/analyze/script.mjs:4))
+
+// L'ANALYSE D'UN SCRIPT JS / TS par l'arbre syntaxique de TypeScript (aucune exécution, aucun typage) :
+// - lignes de code : toute ligne qui porte le début ou la fin d'un nœud, ou l'intérieur d'un littéral (chaîne, gabarit) ;
+//   les commentaires et les lignes vides ne comptent pas ;
+// - imports (statiques, dynamiques, `require`, ré-exports) et exports ;
+// - fonctions : lignes, paramètres, complexité cyclomatique, complexité cognitive, imbrication ;
+// - classes : décorateurs, membres, injections du constructeur, LCOM4 ; modules Nest (`@Module`) ;
+// - jetons normalisés (identifiants et littéraux fondus) pour la recherche de clones, imports exclus.
+// `lineOffset` décale les numéros de ligne (le script d'un .vue commence plus bas dans le fichier).
+
+import ts from 'typescript'
+
+## git:archimetrics:bin/archimetrics.mjs:33-41 — § flag
+(référence de la fiche (bin/archimetrics.mjs:40-41))
+
+const flag = (name) => argv.includes('--' + name)
+
+if (cmd === 'help' || flag('help')) {
+  console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'))
+  process.exit(0)
+}
+
+if (cmd === 'diff') process.exit(runDiff(argv, opt))
+if (cmd === 'review') process.exit(await runReview(argv))
+
+## git:archimetrics:README.md:1-19 — § archimetrics
+(référence de la fiche (README.md))
+
+# archimetrics
+
+Métriques et garde-fous d'architecture pour les dépôts JS / TS / Vue / Python, et un rapport publié sur une **branche
+orpheline** du projet analysé : sa page d'accueil GitHub affiche les chiffres sans qu'aucun commit de robot ne touche
+l'historique du code.
+
+- **Tailles** : lignes de code (sans commentaires ni lignes vides) par fichier et par bloc `.vue`, par fonction ; paramètres.
+- **Complexité** : cyclomatique (McCabe), cognitive (SonarSource, approchée), imbrication.
+- **Couplage et cohésion** : Ca / Ce / instabilité par dossier (R. C. Martin), cohésion des dossiers, fan-in / fan-out,
+  matrice entre groupes, cycles d'imports (Tarjan), LCOM4 des classes, injections, exports jamais importés, fichiers sans importeur.
+- **Redondances** : clones « au renommage près » (jetons normalisés, empreinte roulante).
+- **Organisation** : fichiers par dossier, doc de dossier (par défaut `CLAUDE.md`) — longueur, présence, chemins cités morts.
+- **Historique Git** : points chauds (commits × complexité) et couplage temporel (A. Tornhill).
+- **Diagrammes Mermaid** : vue d'ensemble, chaque groupe découpé par dossiers, classes (par module Nest s'il y en a),
+  composants Vue (qui emploie qui), modèle de données Prisma.
+- **Images SVG** pour le README : résumé, évolution, carte du code (treemap), points chauds.
+
+Analyse statique seulement (arbre syntaxique de TypeScript, `@vue/compiler-sfc`, `ast` de Python) : rien n'est exécuté ni
+compilé. Python 3.9+ est employé s'il est là (`$ARCHIMETRICS_PYTHON`, `python3`, `python`, `py -3`).
+
+## git:archimetrics:src/analyze/script.mjs:351-351 — § analyzeScript
+(résultat de recherche n° 7 (score 42.1501))
+
+}

@@ -1,0 +1,364 @@
+[
+  {
+    "id": "20261130-1207-attentes-du-cockpit-visi",
+    "lot": "AF-46",
+    "date": "2026-11-30T12:07:00+01:00",
+    "commits": {
+      "archiforge": "fcb9fd5",
+      "archimetrics": "edb6b7d",
+      "archirouteur": "6abb018",
+      "archi": "1288d64"
+    },
+    "requeteCar": 1050,
+    "verite": [
+      "test/cockpit-idees-attente.test.js",
+      "test/cockpit-idees-lisibles.test.js",
+      "ui/src/composants/VueIdee.vue",
+      "ui/src/logique/colonne.js",
+      "ui/src/logique/idees.js",
+      "docs/cockpit.md"
+    ],
+    "af29": {
+      "entrees": [
+        "test/**"
+      ],
+      "notes": [
+        "« git » écarté : trouvé dans 104 fichiers (plus de 15), trop général"
+      ],
+      "n": 0,
+      "vrais": [],
+      "faux": 0,
+      "testsCouverts": 2
+    },
+    "chercher": {
+      "code": 0,
+      "liste": [
+        "archiforge:test/fixtures/archi/lots/C-1.md",
+        "archiforge:src/cockpit/etat.js",
+        "archiforge:test/fixtures/fiches/AF-8b.md",
+        "archiforge:test/fixtures/archi/lots/F-5.md",
+        "archiforge:docs/cockpit.md",
+        "archiforge:src/cockpit/gestes.js",
+        "archiforge:test/cockpit-lot.test.js",
+        "archiforge:test/fixtures/archi/lots/V-1.md",
+        "archiforge:test/fiche-ecrire.test.js",
+        "archiforge:docs/AF-30-criteres.md",
+        "archiforge:test/fixtures/archi/lots/AF-1.md",
+        "archimetrics:chantiers/evolution/state.md",
+        "archiforge:docs/AF-8g-criteres.md",
+        "archiforge:test/fixtures/archi/lots/AM-3.md",
+        "archiforge:ui/src/logique/colonne.js"
+      ],
+      "premierDepot": "archiforge",
+      "n": 14,
+      "vrais": [
+        "docs/cockpit.md",
+        "ui/src/logique/colonne.js"
+      ],
+      "faux": 12,
+      "horsDepot": 1
+    }
+  },
+  {
+    "id": "20261130-1448-parcours-du-lot-en-plan",
+    "lot": "AF-49",
+    "date": "2026-11-30T14:48:00+01:00",
+    "commits": {
+      "archiforge": "f49e828",
+      "archimetrics": "edb6b7d",
+      "archirouteur": "6abb018",
+      "archi": "080e53d"
+    },
+    "requeteCar": 726,
+    "verite": [
+      "docs/cockpit-lot.md",
+      "test/cockpit-onglet-grille.test.js",
+      "test/cockpit-parcours.test.js",
+      "test/cockpit-session-colonnes.test.js",
+      "ui/src/composants/VueLot.vue",
+      "ui/src/composants/lot/ParcoursLot.vue",
+      "ui/src/logique/grille-lot.js",
+      "ui/src/logique/parcours.js",
+      "ui/src/style.css"
+    ],
+    "af29": {
+      "entrees": [
+        "docs/cockpit-lot.md",
+        "ui/src/composants/lot/ResumeSession.vue",
+        "ui/src/composants/VueLot.vue",
+        "ui/src/logique/cartes.js",
+        "ui/src/logique/grille-lot.js",
+        "ui/src/style.css",
+        "test/**",
+        "docs/cockpit.md"
+      ],
+      "notes": [
+        "« depend_de » écarté : trouvé dans 67 fichiers (plus de 15), trop général"
+      ],
+      "n": 7,
+      "vrais": [
+        "docs/cockpit-lot.md",
+        "ui/src/composants/VueLot.vue",
+        "ui/src/logique/grille-lot.js",
+        "ui/src/style.css"
+      ],
+      "faux": 3,
+      "testsCouverts": 3
+    },
+    "chercher": {
+      "code": 0,
+      "liste": [
+        "archiforge:test/fixtures/archi/lots/C-1.md",
+        "archiforge:docs/cockpit.md",
+        "archiforge:test/fixtures/archi/lots/AF-1.md",
+        "archiforge:docs/AF-4-criteres.md",
+        "archiforge:test/fixtures/archi/lots/F-5.md",
+        "archiforge:test/fixtures/archi/lots/V-1.md",
+        "archiforge:src/cockpit/composes.js",
+        "archiforge:test/fixtures/archi/lots/AM-3.md",
+        "archiforge:test/fixtures/archi/ARCHI_DECISIONS.md",
+        "archiforge:docs/plans.md",
+        "archiforge:docs/AF-2-criteres.md",
+        "archiforge:README.md",
+        "archiforge:docs/etats.md",
+        "archiforge:CLAUDE.md",
+        "archiforge:docs/cockpit-lot.md"
+      ],
+      "premierDepot": "archiforge",
+      "n": 15,
+      "vrais": [
+        "docs/cockpit-lot.md"
+      ],
+      "faux": 14,
+      "horsDepot": 0
+    }
+  },
+  {
+    "id": "20261130-1840-diff-des-commits-du-lot",
+    "lot": "AF-80",
+    "date": "2026-11-30T18:40:00+01:00",
+    "commits": {
+      "archiforge": "8dc85c5",
+      "archimetrics": "edb6b7d",
+      "archirouteur": "6abb018",
+      "archi": "3e49759"
+    },
+    "requeteCar": 430,
+    "verite": [
+      "src/cockpit/lot.js"
+    ],
+    "af29": {
+      "entrees": [
+        "test/**"
+      ],
+      "notes": [],
+      "n": 0,
+      "vrais": [],
+      "faux": 0,
+      "testsCouverts": 0
+    },
+    "chercher": {
+      "code": 0,
+      "liste": [
+        "archiforge:test/idees.test.js",
+        "archiforge:test/fixtures/archi/lots/C-1.md",
+        "archiforge:src/cockpit/idees.js",
+        "archiforge:test/fixtures/archi/lots/AF-1.md",
+        "archiforge:test/cockpit-idees-module.test.js",
+        "archiforge:test/fixtures/archi/lots/V-1.md",
+        "archiforge:test/fixtures/archi/lots/AM-3.md",
+        "archiforge:ui/src/logique/idees.js",
+        "archiforge:docs/AF-30-criteres.md",
+        "archiforge:test/fixtures/archi/lots/F-5.md",
+        "archiforge:test/cockpit-idees-ui.test.js",
+        "archiforge:test/cockpit-idees-lisibles.test.js",
+        "archiforge:test/cockpit-idees-attente.test.js",
+        "archiforge:docs/cockpit.md",
+        "archiforge:test/perimetre.test.js"
+      ],
+      "premierDepot": "archiforge",
+      "n": 15,
+      "vrais": [],
+      "faux": 15,
+      "horsDepot": 0
+    }
+  },
+  {
+    "id": "20261201-1248-amelioration-de-la-vue-s",
+    "lot": "AF-72",
+    "date": "2026-12-01T12:48:00+01:00",
+    "commits": {
+      "archiforge": "09ef17b",
+      "archimetrics": "edb6b7d",
+      "archirouteur": "6abb018",
+      "archi": "c617d08"
+    },
+    "requeteCar": 429,
+    "verite": [
+      "test/cockpit-lot-resserre.test.js",
+      "test/cockpit-session-colonnes.test.js",
+      "ui/src/composants/lot/ResumeSession.vue",
+      "ui/src/logique/cartes.js",
+      "ui/src/style.css"
+    ],
+    "af29": {
+      "entrees": [
+        "test/**"
+      ],
+      "notes": [
+        "aucun terme relevé dans le texte de l'idée (accents graves, « », classe CSS, fichier, identifiant)"
+      ],
+      "n": 0,
+      "vrais": [],
+      "faux": 0,
+      "testsCouverts": 2
+    },
+    "chercher": {
+      "code": 0,
+      "liste": [
+        "archiforge:ui/src/ui/molecules/ListRow.vue",
+        "archiforge:docs/AF-51-criteres.md",
+        "archiforge:test/fixtures/archi/lots/AF-1.md",
+        "archiforge:test/fixtures/archi/lots/C-1.md",
+        "archiforge:docs/AF-12-criteres.md",
+        "archiforge:docs/etats.md",
+        "archiforge:test/idees.test.js",
+        "archiforge:docs/cockpit.md",
+        "archiforge:docs/AF-33-criteres.md",
+        "archiforge:test/fixtures/archi/lots/V-1.md",
+        "archiforge:test/fixtures/archi/lots/F-5.md",
+        "archiforge:docs/cockpit-lot.md",
+        "archiforge:src/sources/archi.js",
+        "archiforge:ui/src/logique/colonne.js",
+        "archiforge:ui/src/logique/cartes.js"
+      ],
+      "premierDepot": "archiforge",
+      "n": 15,
+      "vrais": [
+        "ui/src/logique/cartes.js"
+      ],
+      "faux": 14,
+      "horsDepot": 0
+    }
+  },
+  {
+    "id": "20261201-1359-amelioration-mesures",
+    "lot": "AF-75",
+    "date": "2026-12-01T13:59:00+01:00",
+    "commits": {
+      "archiforge": "7e2ef67",
+      "archimetrics": "edb6b7d",
+      "archirouteur": "6abb018",
+      "archi": "1cac865"
+    },
+    "requeteCar": 354,
+    "verite": [
+      "docs/cockpit-lot.md",
+      "src/cockpit/lot.js",
+      "test/cockpit-ecarts.test.js",
+      "test/cockpit-mesures.test.js",
+      "test/fixtures/mesures-af67/apres.json",
+      "test/fixtures/mesures-af67/avant.json",
+      "test/fixtures/mesures-af67/metrics-diff.json",
+      "ui/src/composants/lot/MesuresLot.vue",
+      "ui/src/logique/mesures.js",
+      "ui/src/style.css"
+    ],
+    "af29": {
+      "entrees": [
+        "test/**"
+      ],
+      "notes": [
+        "aucun terme relevé dans le texte de l'idée (accents graves, « », classe CSS, fichier, identifiant)"
+      ],
+      "n": 0,
+      "vrais": [],
+      "faux": 0,
+      "testsCouverts": 5
+    },
+    "chercher": {
+      "code": 0,
+      "liste": [
+        "archiforge:src/cockpit/idees.js",
+        "archiforge:test/idees.test.js",
+        "archiforge:ui/src/logique/idees.js",
+        "archiforge:test/fixtures/archi/lots/C-1.md",
+        "archiforge:test/cockpit-mesures.test.js",
+        "archiforge:test/cockpit-idees-ui.test.js",
+        "archiforge:test/fixtures/archi/lots/V-1.md",
+        "archiforge:docs/cockpit.md",
+        "archiforge:test/cockpit-maitre-detail.test.js",
+        "archiforge:test/fixtures/archi/lots/AF-1.md",
+        "archiforge:test/cockpit-idees-module.test.js",
+        "archiforge:test/fixtures/archi/lots/F-5.md",
+        "archiforge:test/cockpit-idees-lisibles.test.js",
+        "archiforge:test/cockpit-idees-attente.test.js",
+        "archiforge:docs/AF-12-criteres.md"
+      ],
+      "premierDepot": "archiforge",
+      "n": 15,
+      "vrais": [
+        "test/cockpit-mesures.test.js"
+      ],
+      "faux": 14,
+      "horsDepot": 0
+    }
+  },
+  {
+    "id": "20261201-1521-gestes-de-la-page-issue",
+    "lot": "AF-74",
+    "date": "2026-12-01T15:21:00+01:00",
+    "commits": {
+      "archiforge": "58177e5",
+      "archimetrics": "edb6b7d",
+      "archirouteur": "6abb018",
+      "archi": "4c63852"
+    },
+    "requeteCar": 336,
+    "verite": [
+      "docs/cockpit-lot.md",
+      "test/cockpit-element-af59.test.js",
+      "test/cockpit-gestes-entete-af74.test.js",
+      "ui/src/composants/DetailIssue.vue",
+      "ui/src/composants/element/GestesEntete.vue",
+      "ui/src/logique/element.js"
+    ],
+    "af29": {
+      "entrees": [
+        "test/**"
+      ],
+      "notes": [
+        "aucun terme relevé dans le texte de l'idée (accents graves, « », classe CSS, fichier, identifiant)"
+      ],
+      "n": 0,
+      "vrais": [],
+      "faux": 0,
+      "testsCouverts": 2
+    },
+    "chercher": {
+      "code": 0,
+      "liste": [
+        "archiforge:src/cockpit/idees.js",
+        "archiforge:test/idees.test.js",
+        "archiforge:ui/src/logique/idees.js",
+        "archiforge:test/issue-fiche-af61.test.js",
+        "archiforge:test/cockpit-idees-ui.test.js",
+        "archiforge:test/fixtures/archi/lots/C-1.md",
+        "archiforge:docs/cockpit.md",
+        "archiforge:ui/src/logique/colonne.js",
+        "archiforge:test/cockpit-idees-module.test.js",
+        "archiforge:src/plans/issue-fiche.js",
+        "archiforge:test/cockpit-idees-attente.test.js",
+        "archiforge:test/cockpit-idees-lisibles.test.js",
+        "archiforge:test/fixtures/archi/lots/AF-1.md",
+        "archiforge:src/sources/archi.js",
+        "archiforge:src/cockpit/gestes.js"
+      ],
+      "premierDepot": "archiforge",
+      "n": 15,
+      "vrais": [],
+      "faux": 15,
+      "horsDepot": 0
+    }
+  }
+]

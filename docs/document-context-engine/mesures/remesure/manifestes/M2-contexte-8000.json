@@ -1,0 +1,258 @@
+{
+ "schemaVersion": "archimetrics.contexte/1",
+ "tool": "archimetrics",
+ "profondeur": 1,
+ "budget": 4000,
+ "cibles": [
+  {
+   "chemin": "src/config.mjs",
+   "symbole": null,
+   "lignes": [
+    1,
+    95
+   ],
+   "texte": "// LA CONFIGURATION : `archimetrics.config.json` à la racine du projet analysé, fondue sur les valeurs par défaut (un niveau\n// de profondeur : `limits`, `duplication`, `diagrams`, `hotspots` se complètent clé par clé, le reste se remplace).\n\nimport { existsSync, readFileSync } from 'node:fs'\nimport { join, resolve } from 'node:path'\nimport { applyDiscovery } from './discover/index.mjs'\nimport { scanHints } from './discover/scan.mjs'\nimport { discoverWorkspaces } from './discover/workspaces.mjs'\n\nexport const DEFAULTS = {\n  // Nom affiché dans les rapports (par défaut : le `name` du package.json racine, sinon le dossier).\n  name: null,\n  // Racines lues, relatives au projet ; seuls les fichiers suivis par Git (ou non ignorés) sont lus quand le projet est un dépôt.\n  include: ['.'],\n  // Segments de chemin ignorés (un nom de dossier, ou un motif d'expression régulière préfixé par `re:`).\n  exclude: ['node_modules', 'dist', 'build', 'coverage', '.git', '.venv', 'venv', '__pycache__', '.archimetrics', 'storybook-static', 'playwright-report', 'test-results'],\n  // Ce qui est un fichier de test (expressions régulières, sur le chemin relatif en barres obliques).\n  tests: ['\\\\.(test|spec|stories)\\\\.[a-z]+$', '(^|/)(tests?|e2e|__tests__|__mocks__)/', '(^|/)conftest\\\\.py$', '(^|/)test_[^/]*\\\\.py$'],\n  extensions: ['.js', '.mjs', '.cjs', '.jsx', '.ts', '.mts', '.cts', '.tsx', '.vue', '.py'],\n  // Découverte zero config (`src/discover/`) : alias, racines Python, points d'entrée, code généré, workspaces à motif.\n  // La déclaration l'emporte toujours ; `false` coupe la découverte (seuls les workspaces restent détectés).\n  discover: true,\n  // Alias d'imports : { \"@\": \"frontend/src\" } (`@/x` → `frontend/src/x`). Découverts seuls depuis `tsconfig`/`jsconfig` et\n  // `vite.config` ; les paquets des workspaces npm aussi.\n  aliases: {},\n  packages: {},\n  // Dossiers d'où partent les imports absolus de Python (`from app.services import x` → `<racine>/app/services/x.py`).\n  // Découverts seuls (`pyproject.toml`, paquets à `__init__.py`) ; une liste déclarée remplace la liste découverte.\n  pythonRoots: [],\n  // Les seuils. `null` désactive une règle.\n  limits: {\n    fileCodeLines: 400,   // lignes de code d'un fichier (sans commentaires ni lignes vides ; un .vue : tous ses blocs)\n    functionLines: 60,    // lignes de code d'une fonction\n    params: 5,            // paramètres d'une fonction\n    cyclomatic: 15,       // complexité cyclomatique d'une fonction (McCabe)\n    cognitive: 20,        // complexité cognitive d'une fonction (au sens de SonarSource, approchée)\n    nesting: 5,           // imbrication des structures de contrôle dans une fonction\n    filesPerDir: 40,      // fichiers de code directs d'un dossier (tests à part)\n    docMaxLines: 200,     // lignes d'un fichier de doc de dossier (`docName`)\n    docRequiredFrom: null, // à partir de combien de fichiers de code un dossier doit avoir son `docName` (null : jamais exigé)\n    lcom: null,           // LCOM4 d'une classe (composantes de méthodes sans champ commun) ; null : rapporté, jamais bloquant\n    cycles: true,         // un cycle d'imports entre fichiers est une violation\n    docLinks: true,       // un chemin cité dans un `docName` qui n'existe plus est une violation\n  },\n  docName: 'CLAUDE.md',\n  // Chemins cités volontairement hors du dépôt (expressions régulières) : jamais signalés comme morts.\n  docLinksIgnore: [],\n  // Points d'entrée (expressions régulières) : un fichier sans importeur qui y répond n'est pas orphelin. S'ajoutent à ceux\n  // découverts (`bin`, `main`, `exports`, `scripts` des package.json, `<script src>` des index.html, routes de frameworks).\n  entries: [],\n  duplication: { minTokens: 70, includeTests: false, maxPercent: null },\n  // Découpage pour le couplage et les diagrammes : [{ name, path }]. Vide : les workspaces npm, puis les dossiers de premier niveau.\n  groups: [],\n  diagrams: { depth: 2, maxNodes: 45, maxEdges: 200, maxClassMembers: 10 },\n  prisma: null, // chemin d'un schema.prisma (diagramme du modèle de données) ; détecté seul s'il n'y en a qu'un\n  hotspots: { months: 12, maxFilesPerCommit: 30, minShared: 5, minDegree: 0.5 },\n  baseline: 'archimetrics.baseline.json',\n  // Garde-fou strict : une violation tolérée qui a disparu doit sortir de la baseline (la liste ne fait que rétrécir).\n  strictBaseline: true,\n  // Publication : adresse brute de la branche des rapports, pour le bloc du README (déduite du remote `origin` si absente).\n  publish: { branch: 'metriques', repo: null },\n}\n\nconst MERGED = ['limits', 'duplication', 'diagrams', 'hotspots', 'publish']\n\nexport function loadConfig(root, file = null) {\n  const path = resolve(root, file ?? 'archimetrics.config.json')\n  let user = {}\n  if (existsSync(path)) user = JSON.parse(readFileSync(path, 'utf8'))\n  else if (file) throw new Error(`Configuration introuvable : ${path}`)\n  const cfg = { ...DEFAULTS, ...user }\n  for (const k of MERGED) cfg[k] = { ...DEFAULTS[k], ...(user[k] ?? {}) }\n  cfg.root = resolve(root)\n  cfg.configPath = existsSync(path) ? path : null\n  if (!cfg.name) cfg.name = readName(cfg.root)\n  cfg.testRes = cfg.tests.map((s) => new RegExp(s))\n  cfg.excludeNames = new Set(cfg.exclude.filter((s) => !s.startsWith('re:')))\n  cfg.excludeRes = cfg.exclude.filter((s) => s.startsWith('re:')).map((s) => new RegExp(s.slice(3)))\n  return applyDiscovery(cfg, user)\n}\n\nfunction readJson(p) {\n  try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return null }\n}\n\nfunction readName(root) {\n  return readJson(join(root, 'package.json'))?.name ?? root.split(/[\\\\/]/).pop()\n}\n\n// Les workspaces npm ou pnpm (`\"workspaces\": [\"frontend\", \"packages/*\"]`, motifs compris) : nom du paquet → dossier.\nexport function detectWorkspaces(root) {\n  const scan = scanHints(resolve(root), (name) => DEFAULTS.exclude.includes(name))\n  return Object.fromEntries(discoverWorkspaces(resolve(root), scan.files).map((w) => [w.name, w.path]))\n}\n",
+   "jetons": 1500
+  },
+  {
+   "chemin": "src/metrics/organisation.mjs",
+   "symbole": null,
+   "lignes": [
+    1,
+    93
+   ],
+   "texte": "// L'ORGANISATION : fichiers de code par dossier, fichiers de doc de dossier (`docName`, par défaut CLAUDE.md) — longueur,\n// présence exigée à partir d'un nombre de fichiers, chemins cités qui n'existent plus.\n\nimport { existsSync, readFileSync } from 'node:fs'\nimport { join } from 'node:path'\nimport { dirOf } from '../files.mjs'\n\nconst CITED_EXT = /\\.(md|js|mjs|cjs|ts|tsx|vue|py|json|ya?ml|prisma|css|scss|html|sh|ps1|toml|txt|sql)$/i\n\n// Les chemins cités : entre accents graves, ou cible d'un lien Markdown. Filtrés pour ne garder que ce qui a l'air d'un chemin.\nexport function citedPaths(text) {\n  const out = new Set()\n  const add = (raw) => {\n    let s = raw.trim().replace(/^\\.\\//, '')\n    s = s.replace(/#.*$/, '').replace(/:\\d+(-\\d+)?$/, '').replace(/[),.;]+$/, '')\n    if (!s || s.length > 200 || /^\\.[a-z0-9]+$/i.test(s) || s.includes('…')) return\n    if (/[\\s*<>{}$|?'\"`=,()]/.test(s) || /^[a-z]+:/i.test(s) || s.startsWith('/') || s.startsWith('@') || s.startsWith('~')) return\n    if (!(s.includes('/') || CITED_EXT.test(s))) return\n    if (s.includes('/') && !CITED_EXT.test(s) && !s.endsWith('/')) return\n    out.add(s)\n  }\n  for (const m of text.matchAll(/`([^`\\n]+)`/g)) add(m[1])\n  for (const m of text.matchAll(/\\]\\(([^)\\s]+)\\)/g)) add(m[1])\n  return [...out]\n}\n\nconst normPath = (p) => {\n  const out = []\n  for (const s of p.split('/')) {\n    if (!s || s === '.') continue\n    if (s === '..') { if (!out.length) return null; out.pop() } else out.push(s)\n  }\n  return out.join('/')\n}\n\nexport function organisationMetrics(cfg, codeFiles, allFiles) {\n  const L = cfg.limits\n  const perDir = new Map()\n  for (const f of codeFiles) {\n    if (f.test) continue\n    const d = dirOf(f.rel)\n    perDir.set(d, (perDir.get(d) ?? 0) + 1)\n  }\n  const known = new Set(allFiles)\n  const dirs = new Set()\n  for (const f of allFiles) for (let d = dirOf(f); d !== '.'; d = dirOf(d)) { if (dirs.has(d)) break; dirs.add(d) }\n  const suffixIndex = (s) => {\n    const t = s.replace(/^(\\.\\.\\/)+/, '').replace(/\\/$/, '')\n    if (known.has(t) || dirs.has(t)) return true\n    for (const f of known) if (f.endsWith('/' + t)) return true\n    for (const d of dirs) if (d.endsWith('/' + t)) return true\n    return false\n  }\n\n  const violations = { filesPerDir: [], docMaxLines: [], docRequired: [], docLinks: [] }\n  if (L.filesPerDir) for (const [d, n] of perDir) if (n > L.filesPerDir) violations.filesPerDir.push({ key: d, value: n, limit: L.filesPerDir })\n\n  const docs = cfg.docName ? allFiles.filter((f) => f.split('/').pop() === cfg.docName) : []\n  const docDirs = new Set(docs.map(dirOf))\n  const docStats = []\n  for (const doc of docs) {\n    const text = readFileSync(join(cfg.root, doc), 'utf8')\n    const lines = text.split(/\\r?\\n/).length - (text.endsWith('\\n') ? 1 : 0)\n    docStats.push({ file: doc, lines })\n    if (L.docMaxLines && lines > L.docMaxLines) violations.docMaxLines.push({ key: doc, value: lines, limit: L.docMaxLines })\n    if (L.docLinks) {\n      const base = dirOf(doc)\n      const ignore = (cfg.docLinksIgnore ?? []).map((s) => new RegExp(s))\n      for (const c of citedPaths(text)) {\n        if (ignore.some((re) => re.test(c))) continue\n        const ancestors = []\n        for (let d = base; ; d = dirOf(d)) { ancestors.push(d === '.' ? '' : d); if (d === '.') break }\n        const ok = ancestors.some((a) => {\n          const p = normPath((a ? a + '/' : '') + c)\n          return p != null && (known.has(p) || dirs.has(p.replace(/\\/$/, '')) || existsSync(join(cfg.root, p)))\n        }) || suffixIndex(c)\n        if (!ok) violations.docLinks.push({ key: `${doc} → ${c}` })\n      }\n    }\n  }\n  if (L.docRequiredFrom) for (const [d, n] of perDir) if (n >= L.docRequiredFrom && !docDirs.has(d)) violations.docRequired.push({ key: d, value: n, limit: L.docRequiredFrom })\n  for (const k of Object.keys(violations)) violations[k].sort((a, b) => (b.value ?? 0) - (a.value ?? 0) || a.key.localeCompare(b.key))\n\n  const counts = [...perDir.values()]\n  return {\n    dirs: perDir.size,\n    maxFilesPerDir: counts.length ? Math.max(...counts) : 0,\n    crowded: [...perDir].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([dir, n]) => ({ dir, files: n })),\n    docs: { count: docs.length, totalLines: docStats.reduce((s, d) => s + d.lines, 0), longest: docStats.sort((a, b) => b.lines - a.lines).slice(0, 10) },\n    violations,\n  }\n}\n",
+   "jetons": 1101
+  },
+  {
+   "chemin": "src/metrics/index.mjs",
+   "symbole": null,
+   "lignes": [
+    1,
+    107
+   ],
+   "texte": "// LE RELEVÉ COMPLET : fichiers → analyse → graphe → métriques. Rend un objet sérialisable (aucun texte de code), plus le\n// modèle interne (`model`) dont les diagrammes ont besoin.\n\nimport { analyzeFiles } from '../analyze/index.mjs'\nimport { listAll, listCode } from '../files.mjs'\nimport { tryGit } from '../git.mjs'\nimport { METRICS_SCHEMA } from '../schema.mjs'\nimport { buildGraph } from '../graph.mjs'\nimport { couplingMetrics } from './coupling.mjs'\nimport { duplicationMetrics } from './duplication.mjs'\nimport { resolveGroups } from './groups.mjs'\nimport { hotspotMetrics } from './hotspots.mjs'\nimport { organisationMetrics } from './organisation.mjs'\nimport { functionMetrics, sizeMetrics } from './sizes.mjs'\n\n// Les règles qui ont une liste de violations, et leur libellé.\nexport const RULES = {\n  fileCodeLines: 'Fichiers trop longs (lignes de code)',\n  functionLines: 'Fonctions trop longues',\n  params: 'Fonctions à trop de paramètres',\n  cyclomatic: 'Complexité cyclomatique',\n  cognitive: 'Complexité cognitive',\n  nesting: 'Imbrication trop profonde',\n  filesPerDir: 'Dossiers trop peuplés',\n  docMaxLines: 'Docs de dossier trop longues',\n  docRequired: 'Dossiers sans doc',\n  docLinks: 'Chemins morts dans les docs',\n  cycles: \"Cycles d'imports\",\n  lcom: 'Classes peu cohésives (LCOM4)',\n  duplication: 'Taux de duplication',\n}\n\nexport function collect(cfg, { hotspots = true } = {}) {\n  const t0 = Date.now()\n  const all = listAll(cfg)\n  const code = listCode(cfg, all)\n  const { files, warnings } = analyzeFiles(cfg, code)\n  const graph = buildGraph(cfg, files, all)\n  const { groups, groupOf } = resolveGroups(cfg, files)\n  const sizes = sizeMetrics(files, cfg.limits)\n  const functions = functionMetrics(files, cfg.limits)\n  const organisation = organisationMetrics(cfg, files, all)\n  const coupling = couplingMetrics(cfg, files, graph, groupOf)\n  const duplication = duplicationMetrics(files, cfg.duplication)\n  const history = hotspots ? hotspotMetrics(cfg, files, graph, functions.perFile) : { available: false, hotspots: [], temporal: [] }\n\n  const violations = {\n    ...sizes.violations,\n    ...functions.violations,\n    ...organisation.violations,\n    ...coupling.violations,\n    ...duplication.violations,\n  }\n  delete sizes.violations\n  delete functions.violations\n  delete organisation.violations\n  delete coupling.violations\n  delete duplication.violations\n  const perFile = functions.perFile\n  delete functions.perFile\n\n  const groupStats = groups.map((g) => {\n    const fs = files.filter((f) => !f.test && groupOf(f.rel) === g.name)\n    return { ...g, files: fs.length, codeLines: fs.reduce((s, f) => s + f.codeLines, 0), functions: fs.reduce((s, f) => s + f.functions.length, 0), complexity: fs.reduce((s, f) => s + (perFile[f.rel] ?? 0), 0) }\n  })\n\n  const result = {\n    schemaVersion: METRICS_SCHEMA,\n    tool: 'archimetrics',\n    name: cfg.name,\n    date: new Date().toISOString(),\n    commit: cfg.useGit === false ? null : gitHead(cfg.root),\n    limits: cfg.limits,\n    summary: {\n      files: sizes.files,\n      testFiles: sizes.testFiles,\n      codeLines: sizes.codeLines,\n      testCodeLines: sizes.testCodeLines,\n      functions: functions.count,\n      cyclomaticAvg: functions.average.cyclomatic,\n      cognitiveAvg: functions.average.cognitive,\n      duplicationPercent: duplication.percent,\n      cycles: coupling.cycles.length,\n      deadExports: coupling.deadExports.length,\n      docs: organisation.docs.count,\n      violations: Object.values(violations).reduce((s, v) => s + v.length, 0),\n    },\n    groups: groupStats,\n    // L'inventaire des fichiers de code (non garanti en v1) : sert aux fichiers apparus / disparus d'`archimetrics diff`.\n    files: files.map((f) => ({ path: f.rel, lang: f.lang, test: f.test, codeLines: f.codeLines })).sort((a, b) => (a.path < b.path ? -1 : 1)),\n    sizes,\n    functions,\n    organisation,\n    coupling,\n    duplication,\n    history,\n    violations,\n    warnings,\n    durationMs: Date.now() - t0,\n  }\n  return { result, model: { files, graph, groups, groupOf, all } }\n}\n\nfunction gitHead(root) {\n  return tryGit(['rev-parse', '--short', 'HEAD'], { cwd: root })?.trim() ?? null\n}\n",
+   "jetons": 1055
+  }
+ ],
+ "voisins": [
+  {
+   "chemin": "bin/archimetrics.mjs",
+   "distance": 1,
+   "relation": [
+    "importeur"
+   ],
+   "exports": [],
+   "jetons": 19
+  },
+  {
+   "chemin": "src/analyze/index.mjs",
+   "distance": 1,
+   "relation": [
+    "importé"
+   ],
+   "exports": [
+    {
+     "nom": "analyzeFiles",
+     "genre": "function",
+     "signature": "function analyzeFiles(cfg, files)",
+     "jsdoc": null,
+     "commentaire": null
+    }
+   ],
+   "jetons": 24
+  },
+  {
+   "chemin": "src/discover/index.mjs",
+   "distance": 1,
+   "relation": [
+    "importé"
+   ],
+   "exports": [
+    {
+     "nom": "applyDiscovery",
+     "genre": "function",
+     "signature": "function applyDiscovery(cfg, user)",
+     "jsdoc": "/**\n * Découvre et fond dans `cfg` (modifié) ; `user` est la configuration déclarée telle que lue.\n * @param {any} cfg configuration fondue sur les valeurs par défaut, `root`, `excludeNames`, `excludeRes` déjà posés\n * @param {any} user\n */",
+     "commentaire": null
+    }
+   ],
+   "jetons": 85
+  },
+  {
+   "chemin": "src/metrics/coupling.mjs",
+   "distance": 1,
+   "relation": [
+    "importé"
+   ],
+   "exports": [
+    {
+     "nom": "couplingMetrics",
+     "genre": "function",
+     "signature": "function couplingMetrics(cfg, files, graph, groupOf)",
+     "jsdoc": null,
+     "commentaire": null
+    }
+   ],
+   "jetons": 29
+  },
+  {
+   "chemin": "src/metrics/duplication.mjs",
+   "distance": 1,
+   "relation": [
+    "importé"
+   ],
+   "exports": [
+    {
+     "nom": "duplicationMetrics",
+     "genre": "function",
+     "signature": "function duplicationMetrics(files, opts)",
+     "jsdoc": null,
+     "commentaire": null
+    }
+   ],
+   "jetons": 27
+  },
+  {
+   "chemin": "src/metrics/hotspots.mjs",
+   "distance": 1,
+   "relation": [
+    "importé"
+   ],
+   "exports": [
+    {
+     "nom": "hotspotMetrics",
+     "genre": "function",
+     "signature": "function hotspotMetrics(cfg, files, graph, cyclomaticPerFile)",
+     "jsdoc": null,
+     "commentaire": null
+    }
+   ],
+   "jetons": 32
+  },
+  {
+   "chemin": "src/metrics/sizes.mjs",
+   "distance": 1,
+   "relation": [
+    "importé"
+   ],
+   "exports": [
+    {
+     "nom": "sizeMetrics",
+     "genre": "function",
+     "signature": "function sizeMetrics(files, limits)",
+     "jsdoc": null,
+     "commentaire": null
+    },
+    {
+     "nom": "functionMetrics",
+     "genre": "function",
+     "signature": "function functionMetrics(files, limits)",
+     "jsdoc": null,
+     "commentaire": null
+    }
+   ],
+   "jetons": 35
+  },
+  {
+   "chemin": "src/report/markdown.mjs",
+   "distance": 1,
+   "relation": [
+    "importeur"
+   ],
+   "exports": [
+    {
+     "nom": "pages",
+     "genre": "function",
+     "signature": "function pages(result, check, previous)",
+     "jsdoc": null,
+     "commentaire": null
+    },
+    {
+     "nom": "checkMarkdown",
+     "genre": "function",
+     "signature": "function checkMarkdown(result, check)",
+     "jsdoc": null,
+     "commentaire": "// Le compte rendu du garde-fou (console et résumé du job GitHub)."
+    }
+   ],
+   "jetons": 53
+  }
+ ],
+ "tests": [
+  {
+   "chemin": "test/discover.test.mjs"
+  },
+  {
+   "chemin": "test/metrics.test.mjs"
+  },
+  {
+   "chemin": "test/schema.test.mjs"
+  }
+ ],
+ "coupe": {
+  "budget": 4000,
+  "retires": [
+   {
+    "chemin": "src/git-base.mjs",
+    "distance": 1,
+    "jetons": 277
+   },
+   {
+    "chemin": "src/discover/scan.mjs",
+    "distance": 1,
+    "jetons": 234
+   },
+   {
+    "chemin": "src/git.mjs",
+    "distance": 1,
+    "jetons": 219
+   },
+   {
+    "chemin": "src/schema.mjs",
+    "distance": 1,
+    "jetons": 202
+   },
+   {
+    "chemin": "src/review/context.mjs",
+    "distance": 1,
+    "jetons": 165
+   },
+   {
+    "chemin": "src/contexte/model.mjs",
+    "distance": 1,
+    "jetons": 147
+   },
+   {
+    "chemin": "src/discover/workspaces.mjs",
+    "distance": 1,
+    "jetons": 137
+   },
+   {
+    "chemin": "src/graph.mjs",
+    "distance": 1,
+    "jetons": 132
+   },
+   {
+    "chemin": "src/files.mjs",
+    "distance": 1,
+    "jetons": 126
+   },
+   {
+    "chemin": "src/metrics/groups.mjs",
+    "distance": 1,
+    "jetons": 120
+   }
+  ],
+  "profondeurGardee": 1,
+  "tenu": true,
+  "cibles": null
+ },
+ "jetons": {
+  "cibles": 3656,
+  "voisins": 304,
+  "tests": 18,
+  "total": 3978
+ },
+ "avertissements": []
+}

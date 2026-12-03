@@ -1,0 +1,504 @@
+# Paquet de contexte — archimetrics · AM-11
+Budget : 7996 / 8000 jetons (estimé, caractères/4)
+
+## archi:archimetrics:lots/AM-11:1-14
+(sélection explicite (archi:archimetrics:lots/AM-11))
+
+---
+id: AM-11
+projet: archimetrics
+chantier: Audit de l'existant et cadrage du Document Context Engine — rapport seul, aucune implémentation (JGrimbert/archimetrics#5)
+statut: prévu
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 90min }
+perimetre: [docs/document-context-engine/cadrage.md, docs/AM-11-criteres.md]
+interdit: [modification de code, de schéma ou de configuration, création d'index, de base, d'onglet ou de fichier hors du périmètre, appel à un LLM, push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm nouvelle, opération destructive hors du dossier temporaire]
+cadre: AM-10
+issues: [JGrimbert/archimetrics#5]
+branche: lot/AM-11
+---
+
+## archi:archimetrics:lots/AM-11:15-32 — § Objectif
+(sélection explicite (archi:archimetrics:lots/AM-11))
+
+## Objectif
+**Un rapport de cadrage du Document Context Engine, sans aucune modification de code.** Première étape du cadre AM-10
+(issue JGrimbert/archimetrics#2, phase 0 : « Aucune implémentation ne doit commencer avant cette phase »). Texte
+complet : issue JGrimbert/archimetrics#5.
+
+Le lot fait ceci, et rien de plus, dans `docs/document-context-engine/cadrage.md` :
+1. **Existant** : architectures et conventions d'ArchiForge et d'ArchiMetrics (lots, persistance, modèles locaux et
+   LLM, interface), lues en lecture seule ; statuts d'AM-5, AM-8 et AM-9 rapprochés.
+2. **Cartographie** : producteurs, consommateurs, artefacts ArchiMetrics (formats, chemins, provenance), mécanismes
+   réutilisables (lots, stockage, recherche, LLM, interface).
+3. **Contraintes** : sécurité, confidentialité, permissions, isolation par projet ; limites d'accès constatées.
+4. **Cible** : architecture avec une V1 minimale et les capacités explicitement différées ; contrats et modèle de
+   données candidats.
+5. **Suite** : risques, dépendances, décisions à arbitrer par l'auteur, découpage réaliste en lots (#6, #7, #8, #4,
+   #9, #3), dépôt cible de l'onglet Documents (#9).
+
+Chaque affirmation porte son statut : [CONSTAT] (chemin cité), [INTERPRÉTATION], [HYPOTHÈSE], [À VÉRIFIER] ; le rapport
+sépare existant, réutilisable, à adapter, à construire, à expérimenter.
+
+## archi:archimetrics:lots/AM-11:34-35 — § Attendus de tests changés
+(sélection explicite (archi:archimetrics:lots/AM-11))
+
+## Attendus de tests changés
+- Aucun : aucun code modifié.
+
+## archi:archimetrics:lots/AM-11:37-43 — § Critères d'acceptation (vérifiables)
+(sélection explicite (archi:archimetrics:lots/AM-11))
+
+## Critères d'acceptation (vérifiables)
+- [ ] `docs/document-context-engine/cadrage.md` couvre les cinq points de l'objectif
+- [ ] Faits vérifiés, hypothèses et recommandations séparés ; chaque constat cite son chemin
+- [ ] Graphe de provenance, synthèses persistantes, contradictions et modèle local ne sont pas imposés en V1 sans justification
+- [ ] Décisions bloquantes et ordre de construction explicites
+- [ ] Aucun fichier hors du périmètre modifié (`git diff --stat`)
+- [ ] `node --test` vert (tests existants inchangés)
+
+## archi:archimetrics:lots/AM-11:45-47 — § Critères de terminaison
+(sélection explicite (archi:archimetrics:lots/AM-11))
+
+## Critères de terminaison
+Critères cochés dans `docs/AM-11-criteres.md` sur la branche du lot, ou budget épuisé : arrêt avec compte rendu,
+sans élargir le périmètre.
+
+## archi:archimetrics:lots/AM-11:49-53 — § Journal
+(sélection explicite (archi:archimetrics:lots/AM-11))
+
+## Journal
+- 2026-12-02 : fiche rédigée dans une session d'archi à la demande de l'auteur (« JE VEUX LANCER CA »), depuis le texte
+  de l'issue #5, sans import (App d'ArchiForge non configurée). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche écrite par `archi lot ecrire` (depuis C:\Users\33688\AppData\Local\Temp\claude\da35ea37291a2a04\b94018eb-4d0e-4457-9da4-02daa8ae57bf\scratchpad\AM-11.md). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche acceptée par l'auteur (« Accord et lancement depuis le cockpit »).
+
+## archi:archimetrics:lots/AM-10:1-8
+(référence de la fiche (AM-10))
+
+---
+id: AM-10
+projet: archimetrics
+chantier: Document Context Engine — contexte documentaire ciblé pour les lots, LLM local évalué (cadre de JGrimbert/archimetrics#2)
+statut: prévu
+type: cadre
+issues: [JGrimbert/archimetrics#2]
+---
+
+## archi:archimetrics:lots/AM-8:1-13
+(référence de la fiche (AM-8))
+
+---
+id: AM-8
+projet: archimetrics
+chantier: evolution
+statut: validé
+autonomie: N2
+chaine: standard
+budget: { iterations: 3, duree: 2h }
+perimetre: [src/contexte/**, src/analyze/script.mjs, src/graph.mjs, bin/archimetrics.mjs, test/**, README.md, chantiers/evolution/**, docs/AM-8-criteres.md]
+interdit: [push, remote, fusion par l'agent du lot, PR, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, écriture d'un CLAUDE.md dans un dépôt autre que celui des tests, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm, appel à un LLM (local ou distant), réseau dans npm test, modification ou suppression d'un test existant (ajout seulement), changement des seuils ou d'une baseline, opération destructive hors du dossier temporaire]
+depend_de: [D-086, AF-7]
+branche: lot/AM-8
+---
+
+## archi:archimetrics:lots/AM-9:1-13
+(référence de la fiche (AM-9))
+
+---
+id: AM-9
+projet: archimetrics
+chantier: Plafond de taille des `CLAUDE.md` — par fichier (`docMaxBytes`) et sur la chaîne racine → dossier (`docChainBytes`) (D-121)
+statut: validé
+autonomie: N2
+chaine: courte
+budget: { iterations: 2, duree: 30min }
+perimetre: [src/config.mjs, src/metrics/organisation.mjs, src/metrics/index.mjs, test/**, README.md, docs/**, docs/AM-9-criteres.md]
+interdit: [push, remote, fusion, écriture dans archi ou dans un autre dépôt qu'ArchiMetrics, git fetch/pull/push/reset/rebase/clean/branch -D, dépendance npm nouvelle, changement d'une limite existante ou de sa valeur par défaut, opération destructive hors du dossier temporaire]
+depend_de: [D-121]
+branche: lot/AM-9
+---
+
+## archi:archimetrics:lots/AM-10:9-22 — § Objectif
+(résultat de recherche n° 1 (score 107.969))
+
+## Objectif
+**Réduire les jetons que les agents dépensent à relire les documents de référence, en préparant pour chaque mission un
+paquet de contexte budgété, traçable et constructible sans LLM.** Texte complet : issue JGrimbert/archimetrics#2.
+
+Sous-tâches (sous-issues), dans l'ordre de leurs dépendances :
+1. #5 audit et cadrage (racine, aucune implémentation) — fiche AM-11 ;
+2. #6 contrats d'artefacts, de provenance et de contexte (après #5) ;
+3. #7 inventaire des artefacts ArchiMetrics (après #5, #6) ;
+4. #8 recherche lexicale et assemblage déterministe (après #5, #6, #7) ;
+5. #4 mesure du coût et de la qualité des paquets (base après #5, comparaison après #8) ;
+6. #9 onglet Documents des lots (après #6, #8 ; dépôt cible fixé par l'audit) ;
+7. #3 synthèses par LLM local (après #4, conditionnel).
+
+Les fiches de #6 et suivantes s'écrivent après les arbitrages de l'auteur sur le rapport de l'audit.
+
+## archi:archimetrics:lots/AM-10:24-28 — § Critères d'acceptation
+(résultat de recherche n° 2 (score 77.7711))
+
+## Critères d'acceptation
+- [ ] Le rapport de cadrage (AM-11) est validé et ses décisions arbitrées
+- [ ] Le moteur déterministe (#7, #8) fonctionne sans LLM ni réseau
+- [ ] La mesure (#4) conclut sur la qualité, pas seulement sur le volume
+- [ ] Le LLM local (#3) est intégré, gardé en expérience ou abandonné, recommandation à l'appui
+
+## archi:archimetrics:lots/AM-10:30-33 — § Journal
+(résultat de recherche n° 3 (score 64.3592))
+
+## Journal
+- 2026-12-02 : fiche-cadre rédigée dans une session d'archi à la demande de l'auteur (« JE VEUX LANCER CA »), sans
+  import (App d'ArchiForge non configurée). En attente de l'accord de l'auteur.
+- 2026-12-02 : fiche écrite par `archi lot ecrire` (depuis C:\Users\33688\AppData\Local\Temp\claude\da35ea37291a2a04\b94018eb-4d0e-4457-9da4-02daa8ae57bf\scratchpad\AM-10.md). En attente de l'accord de l'auteur.
+
+## archi:archi:decisions/D-072:41-61 — § D-072 — Moteur d'exécution d'ArchiForge (cadrage « Development Execution Engine ») : comment l'intégrer à l'existant
+(résultat de recherche n° 4 (score 62.3262))
+
+  - Le pilote demandé (§12, phase 4 : contexte, exécution, validation, échec, correction, nouvelle validation, audit,
+    mesures) se compose de briques déjà livrées (AF-3, AF-5h, V-1, F-10, `run clore`), d'AF-6 (fiche écrite) et
+    d'AF-7r.
+  - L'étude d'archi tient lieu des phases 1 et 2, à la taille des besoins (§14 : « ne multiplie pas artificiellement
+    les modules »).
+  - Les principes non négociables du §11 sont déjà ceux de l'écosystème : F-8 (le code compte et vérifie), D-039
+    (une seule mémoire), D-050 (gestes de l'auteur).
+- **Sous-questions pour l'auteur** :
+  - L'audit final (§3.9) est-il un geste du cockpit qui lance une session de réviseur, ou une session d'archi comme
+    aujourd'hui ?
+  - Faut-il un budget en jetons par fiche dès F-11, ou seulement l'agrégat ?
+- **Sous-questions tranchées par l'auteur** (2026-11-24, session d'archi, avant la fiche AF-7r) : audit final par
+  la **session d'archi** qui clôt, comme aujourd'hui (un geste « réviseur » pourra venir avec AF-7 si le besoin se
+  confirme) ; **agrégat seul** pour les jetons (F-11 : coût par lot validé dans `archi report`, sans `budget.jetons`
+  dans les fiches).
+- **Conséquences** :
+  - (a) Fiches AF-7r et F-11 à écrire, une à la fois, après AF-6. La ligne AF-7 de la roadmap est resserrée sur les
+    états de l'étude §5. R-0 reçoit un critère de plus (contrat de tâche : catégorie d'opération, classe d'échec ;
+    escalade décidée par le routeur). Le cadrage complet reste la cible à long terme.
+  - (b) Une fiche documentaire AF-6d, avant AF-6.
+  - (c) Un écart au plan directeur à acter, et un nouveau dépôt.
+
+## archi:archi:decisions/D-072:1-40 — § D-072 — Moteur d'exécution d'ArchiForge (cadrage « Development Execution Engine ») : comment l'intégrer à l'existant
+(résultat de recherche n° 5 (score 62.0389))
+
+### D-072 — Moteur d'exécution d'ArchiForge (cadrage « Development Execution Engine ») : comment l'intégrer à l'existant
+- **Date** : 2026-11-24 · **Statut** : **validée** (2026-11-24, par l'auteur : « D-072 (a) »), option **(a)** recommandée
+  et F-11 et l'amendement de R-0) · s'appuie sur D-015, D-039, D-050 (a), D-053 (a), D-059 (a) et D-071 (a)
+  (validées) · cadrage : [prompts/archiforge-moteur-cadrage.md](prompts/archiforge-moteur-cadrage.md) · étude :
+  [etudes/archiforge-moteur.md](etudes/archiforge-moteur.md)
+- **Contexte** : l'auteur fournit le 2026-11-24, « concernant le volet archiRouteur », un cadrage du sous-système
+  central d'ArchiForge, à « accorder et intégrer à l'existant ». Ce cadrage décrit un cycle d'une issue en dix étapes,
+  une machine à quinze états, un Failure & Recovery Manager borné, environ vingt-quatre modules, le routage des
+  modèles, des coûts mesurés nativement, quatre phases (étude, conception, planification, pilote) et onze livrables.
+  - [CONSTAT, étude §3] Environ la moitié des modules existent déjà sous un autre nom : le bac (Workspace), `git.js`
+    (Git), `lancer` (exécution), `archi verify` (tests, ArchiMetrics), `promptDeSession` et `archi relais` (prompts),
+    `runs/` (coûts), l'historique du flux (traces), les rôles d'`agents/` (responsabilités).
+  - Manquent : la classification des échecs et la relance bornée (`budget.iterations` est stocké mais jamais
+    comparé), la machine d'états (AF-7, prévue) et l'agrégat « coût par lot validé ».
+  - Le §8 (Model Router) relève d'ArchiRouteur (D-053 (a)).
+  - [INTERPRÉTATION] Deux demandes heurtent des décisions validées. L'intégration dans la branche cible est un geste
+    de l'auteur (D-050 (a)). Un appel LLM par étape, que le cadrage suppose implicitement, multiplierait le coût de
+    contexte : les journaux mesurés lisent 8 à 9 millions de jetons en cache par lot
+    (`runs/archiforge-AF-5h-20261124-1612.json`).
+- **Options** :
+  - (a) **Cible d'ArchiForge, atteinte par les lots prévus et deux petits lots.**
+    - Le DEE est le moteur de production d'ArchiForge (`src/moteur/`), pas un sous-système nouveau.
+    - Les quinze états sont ramenés à ceux qu'un code peut observer (étude §5) et forment le contenu d'AF-7.
+    - Nouveau lot **AF-7r**, entre AF-6 et AF-7 : récupération bornée (classes d'échec déterministes lues dans les
+      sorties d'`archi verify`, empreinte de non-progression, relance `--resume` ciblée, budget comparé ; étude §6).
+    - Petit lot **F-11** côté archi : coût par lot validé dans `archi report`, `budget.jetons` facultatif.
+    - **R-0 amendé** : son contrat de tâche reçoit d'ArchiForge une catégorie d'opération et une classe d'échec ;
+      l'escalade de modèle est une décision du routeur.
+    - Une session par lot, reprise pour chaque correction ; une session distincte seulement pour la revue ou le
+      retour à la conception. La fusion et le push restent des gestes de l'auteur.
+    - Ni Knowledge Base, ni Context Registry, ni Policy Engine propres : archi, ArchiMetrics et la fiche en tiennent
+      lieu.
+  - (b) **Étude complète d'abord, à la lettre du cadrage.** Un lot documentaire (environ 2 à 3 h) produit les onze
+    livrables du §13 dans `docs/moteur/` d'ArchiForge, puis on planifie. C'est conforme au §14 (« ne commence pas à
+    coder »). Mais ce lot refait en grande partie l'étude ci-dessus, fait double emploi avec R-0 sur le routage, et
+    retarde AF-6 et AF-7, contre la consigne « boucle de production d'abord » (D-053).
+  - (c) **Sous-système ou dépôt à part (« moteur d'exécution »).** Le moteur est nettement séparé du cockpit. Mais
+    l'orchestration gagne un troisième propriétaire, entre ArchiForge et ArchiRouteur, contre le plan directeur §3
+    et la frontière de D-053 (a).
+- **Recommandation** : **(a)** [INTERPRÉTATION].
+
+## archi:archi:decisions/D-099:1-40 — § D-099 — Fiche-cadre : une issue à sous-issues devient une fiche de type `cadre`, qui gouverne ses sous-tâches
+(résultat de recherche n° 6 (score 46.9752))
+
+### D-099 — Fiche-cadre : une issue à sous-issues devient une fiche de type `cadre`, qui gouverne ses sous-tâches
+- **Date** : 2026-12-01 · **Statut** : **validée** (2026-12-01, par l'auteur), option **(a)** recommandée · révise, dans D-098 (validée), la ligne
+  « Issue-cadre » de la typologie (« jamais un lot ») et la réponse recommandée à sa question 1 ; touche AF-59, AF-60,
+  AF-61, AF-62
+- **Contexte** : à la lecture d'AF-60 (issue-cadre sans fiche), l'auteur (2026-12-01) : « Une issue avec subissues
+  devrait devenir une fiche avec une typologie spéciale: Elle gouverne le workflow des tâches (subissues) qui
+  entrainent sa résolution ».
+  - [CONSTAT `schemas/lot.md`] `archi.lot/1` n'a qu'une sorte de fiche : un lot exécuté par une session, avec
+    périmètre, branche et critères ; aucun champ de parenté entre fiches (seul `depend_de`).
+  - [CONSTAT `C:/jgr/archiforge/docs/plans.md:40`] ArchiForge a déjà un parent : le plan `archiforge.plan/1`
+    (`donnees/plans/`), publié en issue parente et sous-issues (AF-5, AF-10m), puis chaque sous-issue → fiche
+    (`fiche-ecrire`). Le plan vit dans ArchiForge, pas dans archi, et ne suit pas l'avancement des lots.
+  - [CONSTAT, 2026-12-01] JGrimbert/Archi#3 (« Use cases ») : texte de cadrage, huit sous-issues #4 à #11, chacune avec
+    une ligne « Périmètre : ».
+- **Options** :
+  - (a) **Fiche-cadre dans archi.** `archi.lot/1` gagne un champ facultatif `type: cadre` (défaut : `lot`). Une
+    fiche-cadre n'a ni périmètre, ni branche, ni session : elle porte l'objectif (le texte de l'issue), les critères de
+    résolution et la liste de ses sous-tâches. Le lien est porté par chaque fiche enfant (champ `cadre: <id>`, règle 8 :
+    un seul propriétaire). Son statut se **calcule** : `prévu` → `en cours` (un enfant démarré) → `à valider` (tous
+    les enfants `validé` ou `abandonné`) → `validé` (geste de l'auteur). Depuis une issue à sous-issues,
+    « Écrire la fiche » écrit la fiche-cadre ; chaque sous-issue garde son propre « Écrire la fiche », qui pose `cadre:`.
+  - (b) **Le plan d'ArchiForge sert de cadre.** Une issue à sous-issues importée devient un plan `archiforge.plan/1` ;
+    l'avancement se lit sur les lots des sous-issues. Rien ne change dans archi, mais le cadre reste hors du référentiel
+    et deux formes de parent coexistent (plan, issue importée).
+  - (c) **Pas de type nouveau** : la fiche de l'issue-cadre est un lot ordinaire qui `depend_de` ses enfants, sans
+    périmètre propre. Aucun contrat changé, mais une session lancée sur ce lot n'aurait rien à faire, et `lot verifier`
+    refuse un périmètre vide.
+- **Recommandation** : **(a)**. Le cadre devient un élément d'archi au même titre que les lots (une page, une ligne de
+  vie, une issue liée), son avancement se calcule (D-029 : pas de saisie), et le plan d'ArchiForge pourra à terme
+  produire des fiches-cadres au lieu de vivre à part [INTERPRÉTATION].
+- **Questions ouvertes (à trancher avec l'option)** :
+  1. **Enfants hors issue** : une fiche-cadre peut-elle gouverner des fiches sans issue (créées dans archi) ?
+     Recommandé : oui, `cadre:` suffit.
+  2. **Cadre de cadres** : une fiche-cadre peut-elle avoir pour enfant une autre fiche-cadre ? Recommandé : non pour
+     commencer (un niveau).
+  3. **Critères de résolution** : seulement « tous les enfants clos », ou des cases propres à vérifier par l'auteur ?
+     Recommandé : les deux, cases de l'auteur hors critères calculés.
+  4. **Ordre des sous-tâches** : l'ordre des sous-issues de GitHub, ou `depend_de` entre enfants ? Recommandé :
+     `depend_de` (ce qui existe), l'ordre de GitHub seulement à l'affichage.
+- **Conséquences (si (a))** : un lot archi (contrat `type: cadre` et `cadre:`, `lot verifier`, `lot ecrire`, statut
+
+## archi:archi:decisions/D-080:1-30 — § D-080 — Atomes d'interface communs : où commencer la bibliothèque, avant U-1 et U-2
+(résultat de recherche n° 7 (score 46.6395))
+
+### D-080 — Atomes d'interface communs : où commencer la bibliothèque, avant U-1 et U-2
+- **Date** : 2026-11-25 · **Statut** : **validée** (2026-11-25, par l'auteur), option **(a)** recommandée · s'appuie sur D-009 (c), D-073 (a) (validées) ; touche la phase 5
+  (U-1, U-2, suspendus au chantier Identité d'ArchiScribe)
+- **Contexte** : l'auteur (2026-11-25) : « J'aimerais utiliser une disposition similaire à archiScribe et dès que
+  possible alimenter une bibliothèque d'atomes communs ».
+  - [CONSTAT `ARCHI_ROADMAP.md:262-275`] U-1 (audit, « aucune extraction ») puis U-2 (paquet `archi-ui` de
+    **tokens seulement**), suspendus ; l'UI d'ArchiScribe est « la base » d'archi-ui, le cockpit son premier
+    consommateur.
+  - [CONSTAT `C:/jgr/marvarid/scribe/frontend/src/components/ui/`] ArchiScribe range ses primitives en
+    `atoms/` (BaseButton, BaseChip, SectionTitle, UiCallout, UiHint, NavLink, CustomScrollbar…), `molecules/`
+    (UiCard, UiTable, TreeRow, JobProgress, PageState, DisclosureToggle…) et `organisms/`, chacune avec sa story ;
+    les icônes viennent de PrimeIcons (`pi-*`).
+  - [CONSTAT `C:/jgr/archiforge/ui/src/`] Le cockpit n'a aucun atome : 10 composants de vue, un bouton de geste,
+    un seul `style.css` (44 lignes, variables `--af-*`) ; `vue` est sa seule dépendance d'exécution.
+- **Options** :
+  - (a) **Atomes dans ArchiForge, calqués sur ArchiScribe.** Dossier `ui/src/ui/atoms|molecules` du cockpit, mêmes
+    noms, props et classes qu'ArchiScribe pour ceux qui existent là-bas (réécrits, pas copiés tels quels : sans
+    PrimeIcons ni store) ; ceux qui manquent (ligne de liste, console de sortie) y naissent. L'extraction vers
+    `archi-ui` devient mécanique après U-1. Aucun dépôt ni paquet nouveau.
+  - (b) **Paquet `archi-ui` tout de suite**, avec composants : nouveau dépôt, lien local ou `file:` ; le cockpit le
+    consomme. Avance la phase 5 sans l'audit U-1, que la roadmap place avant toute extraction.
+  - (c) **Le cockpit importe les fichiers d'ArchiScribe** par un alias Vite vers `C:/jgr/marvarid/scribe` : aucune
+    copie, mais un couplage entre dépôts et les dépendances d'ArchiScribe (PrimeIcons, stores) tirées dans le cockpit.
+- **Recommandation** : **(a)** [INTERPRÉTATION]. Elle donne des atomes dès le prochain lot (AF-8f), sans attendre la
+  phase 5 ni créer de dépôt, et garde la convergence : même vocabulaire qu'ArchiScribe, extraction plus tard. (b)
+  saute l'audit U-1 ; (c) lie deux dépôts par un chemin local.
+- **Conséquences** :
+  - (a) : AF-8f crée `ui/src/ui/` ; U-1 inventoriera aussi ces atomes ; AF-8c (tokens) inchangé.
+  - (b) : un lot de création de dépôt avant AF-8f ; U-1 et U-2 réordonnés.
+  - (c) : alias Vite et dépendances d'ArchiScribe dans `ui/package.json`.
+
+## git:archimetrics:src/review/context.mjs:59-84 — § measuredContext
+(résultat de recherche n° 8 (score 45.6035))
+
+/**
+ * Le contexte mesuré d'un changement de `root`, ou `{ disponible: false, raison }` si la mesure échoue.
+ * @param {string} root
+ * @param {{ base: string, head: string }} range
+ * @param {string[]} paths fichiers touchés et lus
+ */
+export function measuredContext(root, { base, head }, paths) {
+  // Préfixe hors de « archimetrics-* » : test/diff.test.mjs surveille ces dossiers pendant que les tests tournent en parallèle.
+  const tmp = mkdtempSync(join(tmpdir(), 'am-revue-'))
+  try {
+    const after = measureSha(root, head, tmp)
+    const before = base === EMPTY_TREE ? null : measureSha(root, base, tmp)
+    const fichiers = Object.fromEntries(paths.map((p) => [p, {
+      ...neighboursOf(p, after.edges),
+      lignesAvant: linesOf(before?.result, p),
+      lignesApres: linesOf(after.result, p),
+    }]))
+    const resume = Object.fromEntries(['files', 'codeLines', 'functions', 'cycles', 'deadExports', 'violations']
+      .map((k) => [k, { avant: before?.result.summary[k] ?? null, apres: after.result.summary[k] }]))
+    return { disponible: true, resume, fichiers, violations: touchedViolations(before?.result.violations, after.result.violations, paths) }
+  } catch (e) {
+    return { disponible: false, raison: e.message, fichiers: {}, violations: [] }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true })
+  }
+}
+
+## git:archimetrics:README.md:77-87 — § archimetrics › En local, sans rien installer dans le projet
+(résultat de recherche n° 9 (score 41.296))
+
+## En local, sans rien installer dans le projet
+
+```
+git clone https://github.com/JGrimbert/archimetrics && cd archimetrics && npm ci
+node bin/archimetrics.mjs all --root ../mon-projet            # rapport dans ../mon-projet/.archimetrics + garde-fous
+node bin/archimetrics.mjs check --root ../mon-projet --no-git  # garde-fous seuls
+node bin/archimetrics.mjs baseline --root ../mon-projet         # tolérer l'existant (écrit archimetrics.baseline.json)
+node bin/archimetrics.mjs readme --root ../mon-projet --write README.md   # pose le bloc des images dans le README
+```
+
+(`npx github:JGrimbert/archimetrics all --root .` marche aussi.) Ajouter `.archimetrics/` au `.gitignore` du projet.
+
+## git:archimetrics:README.md:21-41 — § archimetrics › Dans la CI d'un projet
+(résultat de recherche n° 10 (score 40.3029))
+
+## Dans la CI d'un projet
+
+```yaml
+  metriques:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write          # pour publier sur la branche des rapports
+    concurrency:
+      group: metriques-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # l'historique complet, pour les points chauds
+      - uses: JGrimbert/archimetrics@v1
+```
+
+Sur un pull request : relevé, garde-fous, compte rendu dans le résumé du job, rapport en pièce jointe. Sur un push de la
+branche par défaut : en plus, le rapport est publié sur la branche `metriques` (créée orpheline au premier passage).
+
+Entrées : `root`, `config`, `branch` (`metriques`), `publish` (`auto` | `true` | `false`), `check` (`true`),
+`setup-node` (`true`), `artifact` (`true`).
+
+## git:archimetrics:README.md:234-246 — § archimetrics › `CLAUDE.md` généré : `archimetrics claude-md`
+(résultat de recherche n° 11 (score 39.6699))
+
+## `CLAUDE.md` généré : `archimetrics claude-md`
+
+```
+node bin/archimetrics.mjs claude-md src/analyze                # imprime le bloc calculé du dossier
+node bin/archimetrics.mjs claude-md src/analyze --ecrire       # le pose dans src/analyze/CLAUDE.md
+```
+
+La partie calculée du `CLAUDE.md` d'un dossier : ses fichiers de code directs, le rôle de chacun (première phrase de son
+commentaire d'en-tête), ses exports, ce qu'il importe (fichiers du projet, paquets) et qui l'importe. Le bloc est posé
+entre `<!-- archimetrics:debut -->` et `<!-- archimetrics:fin -->` ; le texte écrit à la main hors des balises est
+gardé tel quel (sans balises, le bloc est ajouté à la fin). Aucune date : deux passages sur le même code rendent un
+fichier identique. **Sans `--ecrire`, rien n'est écrit.** Le dossier est relatif à `--root` s'il est donné, sinon au
+dossier courant ; la racine est `--root`, sinon le dépôt Git qui contient le dossier.
+
+## git:M3-archirouteur:docs/R-0-criteres.md:1-40 — § R-0 — Critères d'acceptation
+(résultat de recherche n° 12 (score 37.4535))
+
+# R-0 — Critères d'acceptation
+
+Mêmes cases que la fiche R-0, dans le même ordre, cochées d'après ce qui est fait.
+
+- [x] `README.md` (présentation, liste des huit documents, « documents seuls, aucun code ») et `CLAUDE.md` (français,
+      lecture seule hors du dépôt, statut de chaque affirmation, aucun développement avant R-1)
+- [x] `ARCHIROUTEUR_VISION.md` : mission, principes (§3 du cadrage), frontière routeur / orchestrateur, ce que
+      le routeur ne fait pas
+- [x] `ARCHIROUTEUR_ARCHITECTURE.md` : composants minimaux pour deux exécutants (soumission, décision, catalogue,
+      ressources, adaptateurs, journal, mesures), flux, contrat de tâche v0 (champs du §4.1 retenus et écartés),
+      persistance (fichiers, ou base dérivée comme D-039), limites de chaque couche ; chaque composant du §6 du cadrage
+      jugé : retenu, simplifié ou reporté, avec sa raison
+- [x] `ARCHIROUTEUR_MODEL_CATALOG.md` : fiche catalogue v0 (champs théoriques et champs mesurés séparés), remplie pour
+      Qwen (mesures d'AM-3 et d'AM-4b citées) et pour les modèles de Claude Code accessibles par `claude -p`
+- [x] `ARCHIROUTEUR_ROUTING_POLICY.md` : règles déterministes v0 (nature de tâche, confidentialité, taille du
+      contexte → Qwen ou Claude, et quel modèle ou quelles options de Claude), repli, escalade humaine, mode LOCAL
+      STRICT (Qwen seul, aucun appel distant) et mode « Claude autorisé » (sur geste de l'auteur, journalisé)
+- [x] `ARCHIROUTEUR_HARDWARE.md` : faisabilité sur le ThinkPad (4 Go de VRAM, 16 Go de RAM) : un seul modèle chargé,
+      quantifications testables, temps de chargement ; ce qui change avec plus de RAM ou une station, en quelques
+      lignes
+- [x] `ARCHIROUTEUR_PILOT.md` : périmètre de R-1, les cinq scénarios du §11 étape D (le 4ᵉ : « impossible en local »
+      → Claude ou suspension), au moins deux catégories de tâches, critères d'acceptation mesurables et suite de tests
+      (`node --test`, exécutants simulés)
+- [x] `ARCHIROUTEUR_ROADMAP.md` : socle, pilote (R-1), première version exploitable, avancé, hybride élargi,
+      adaptatif ; dépendances avec ArchiForge (AF-6) et ArchiMetrics (adaptateurs), sans bloquer le routeur
+- [x] `ARCHIROUTEUR_DECISIONS.md` : arbitrages pris, avec leurs raisons, et décisions ouvertes `proposée` (au moins :
+      propriété des adaptateurs LLM entre ArchiMetrics et ArchiRouteur ; clé API OpenAI ; options de `claude -p`
+      réellement réglables [À VÉRIFIER] ; conditions d'usage de Claude Code en automatisé [À VÉRIFIER])
+- [x] Interface avec ArchiForge (D-072 (a) ; `C:/jgr/archi/etudes/archiforge-moteur.md` §6-7) : le contrat de tâche v0
+      reçoit une **catégorie d'opération** (préparer, implémenter, corriger, réviser, analyser un échec) et, pour une
+      correction, la **classe d'échec** et le numéro de tentative ; l'escalade vers un modèle plus puissant est une
+      décision du routeur, jamais d'ArchiForge ; tant que R-1 n'existe pas, l'escalade est humaine
+- [x] Posture critique (§14 du cadrage) : une section « Écarté ou simplifié » (dans `ARCHIROUTEUR_DECISIONS.md`) liste
+      ce qui, dans le cadrage, est inutile pour deux exécutants ou sous-estimé, avec la solution plus simple
+- [x] Chaque affirmation porte son statut ([CONSTAT] avec chemin ou source, [INTERPRÉTATION], [HYPOTHÈSE],
+      [À VÉRIFIER]) ; aucun fichier hors du périmètre ; aucun code
+- [x] `node --test` vert (aucun test : la commande doit simplement ne rien trouver et réussir)
+
+Où chaque critère est tenu : `README.md`, `CLAUDE.md`, puis un document `ARCHIROUTEUR_*.md` par case ; l'interface
+avec ArchiForge est dans `ARCHIROUTEUR_ARCHITECTURE.md` (contrat de tâche v0), `ARCHIROUTEUR_VISION.md` (frontière)
+
+## git:archimetrics:chantiers/evolution/state.md:54-67 — § Chantier « évolution » d'ArchiMetrics — état › Audit de l'existant face à la cible de la Phase 2
+(résultat de recherche n° 13 (score 36.4765))
+
+## Audit de l'existant face à la cible de la Phase 2
+
+| Capacité | État | Preuve | Ce qui manque |
+|---|---|---|---|
+| Découverte zero config | **partiel** | [CONSTAT] `src/config.mjs` (`DEFAULTS` complets, config facultative ; `detectWorkspaces` lit `workspaces` du `package.json`) ; `src/metrics/groups.mjs` (groupes déduits) | [CONSTAT] les workspaces à motif (`packages/*`) sont ignorés (`config.mjs`, `if (w.includes('*')) continue`) ; aucune lecture de `vite.config` / `tsconfig` / `jsconfig` ; aucune détection de code généré (seul `exclude` par nom de dossier) |
+| Groupes et alias | **partiel** | [CONSTAT] groupes : `groups.mjs` (config, sinon workspaces, sinon dossiers de premier niveau) ; alias : `src/graph.mjs:36,80`, lus seulement dans `cfg.aliases` | Alias jamais déduits ; [CONSTAT] sur ArchiMetrics lui-même, `test/` devient un groupe vide (0 fichier source) dans `groups` — bruit mineur |
+| Racines Python | **partiel** | [CONSTAT] `graph.mjs:38` résout les imports absolus sous `cfg.pythonRoots` | Aucune détection (`pyproject.toml`, `setup.cfg`, dossiers à `__init__.py`) : scribe les déclare dans `archimetrics.config.json` [CONSTAT registre d'`archi`] |
+| Points d'entrée | **partiel** | [CONSTAT] `src/metrics/coupling.mjs:14` (`ENTRY` : `main`/`index`/`app`/`server`/`cli`, `*.config.*`, `bin/`, `__main__.py`…) + `cfg.entries` déclarés | Ni `bin`/`main`/`exports` du `package.json`, ni routes de frameworks (pages Vue/Nuxt, contrôleurs Nest, routeurs FastAPI) |
+| Niveaux observé / inféré / déclaré | **absent** | [CONSTAT] aucune occurrence de `origine` ni `confiance` dans `src/` | Tout : champ `origine`, `confiance`, `indices` sur groupes et modules |
+| Contrat JSON | **partiel** → **existant** après AM-1 | [CONSTAT] `src/report/index.mjs:47` écrit `metrics.json` (`tool`, `name`, `date`, `commit`, `limits`, `summary`, `groups`, `sizes`, `functions`, `organisation`, `coupling`, `duplication`, `history`, `violations`, `warnings`, `durationMs`, `baselinePath`, `check`) | `schemaVersion`, schéma publié, règle de compatibilité, test de non-régression du format |
+| Comparaison avant / après | **partiel** → **existant** après AM-1 | [CONSTAT] `src/baseline.mjs` `compare` (violations face à la baseline) ; `report/index.mjs:34-36` (`history.json`, `summary` du relevé précédent montré dans le rapport) | Comparaison entre **deux relevés** ou **deux commits** (`archimetrics diff`, `--base`), écart par groupe, fichiers apparus / disparus |
+| Revue LLM | **absent** → adaptateurs et banc après AM-3 | [CONSTAT] aucun appel réseau ni module `src/llm/` ; aucune commande `review` dans `bin/archimetrics.mjs` | Tout (AM-3, AM-4) |
+| Restitution en quatre niveaux | **partiel** | [CONSTAT] `src/report/markdown.mjs` : `README.md` (accueil), puis pages thématiques `taille`, `complexite`, `couplage`, `redondances`, `organisation`, `historique` ; `svg.mjs`, `mermaid.mjs` | [INTERPRÉTATION] l'accueil tient lieu de vue d'ensemble et les pages thématiques d'exploration ; **absents** : « points d'attention » hiérarchisés et « recommandations » (aucune occurrence dans `src/report`) |
+| Autodiagnostic | **partiel** | [CONSTAT] `warnings` (`src/analyze/index.mjs` : fichier illisible, analyse en échec, Python absent) ; `sizes.byLang` (`src/metrics/sizes.mjs`) ; `npm run self` et la CI passent l'outil sur lui-même | Constructions non reconnues (imports calculés, `require` dynamiques…), limites connues dans le JSON (elles ne sont que dans `README.md` §« Limites connues »), couplage interne d'ArchiMetrics commenté |
+
+## git:archimetrics:README.md:43-75 — § archimetrics › Versions : l'étiquette `v1`
+(résultat de recherche n° 14 (score 36.3975))
+
+## Versions : l'étiquette `v1`
+
+La ligne `uses: JGrimbert/archimetrics@v1` ne prend pas la dernière version du code. Elle prend le commit qui porte
+l'**étiquette** (le *tag*) `v1`, un marque-page posé sur un commit précis. Sans cette étiquette sur GitHub, le job du
+projet échoue : GitHub ne trouve rien à exécuter.
+
+L'intérêt : on travaille sur archimetrics sans casser les projets qui l'emploient. Les nouveaux commits ne déplacent
+pas l'étiquette, et les projets gardent la version étiquetée tant qu'on ne l'a pas déplacée.
+
+**Première fois**, après le premier commit poussé :
+
+```
+git tag v1              # pose l'étiquette v1 sur le dernier commit (en local)
+git push origin v1      # l'envoie sur GitHub (un simple `git push` n'envoie pas les étiquettes)
+```
+
+Sur GitHub, le sélecteur de branches a un onglet **Tags** qui doit afficher `v1`.
+
+**Quand une nouvelle version est prête** (tests passés, essayée en local sur un projet) :
+
+```
+git tag -f v1           # déplace l'étiquette sur le dernier commit (-f : elle existe déjà, Git refuserait sinon)
+git push -f origin v1   # remplace celle de GitHub
+```
+
+Seule l'étiquette bouge : l'historique des commits reste le même. Au prochain passage de leur CI, les projets prennent
+la nouvelle version.
+
+**Un changement qui casse** l'usage (une option renommée, un format de baseline modifié) : poser plutôt une nouvelle
+étiquette `v2`, et passer chaque projet de `@v1` à `@v2` quand il est prêt.
+
+**Sans étiquette** : `uses: JGrimbert/archimetrics@main` prend toujours la dernière version, même inachevée.
+C'est plus simple, mais un commit en cours sur archimetrics peut alors faire échouer la CI d'un projet.
+
+## archi:archi:decisions/D-013:1-5 — § D-013 — Pas de document de vision séparé
+(résultat de recherche n° 17 (score 33.3632))
+
+### D-013 — Pas de document de vision séparé
+- **Date** : 2026-11-23 · **Statut** : proposée
+- **Contexte** : `prompt2` demandait `ARCHI_ECOSYSTEM_VISION.md` ; `start.md` demande cinq autres documents.
+- **Proposition** : le plan directeur (§1-§3) et le registre tiennent lieu de vision ; un 6ᵉ document créerait deux
+  sources pour la même chose.
+
+## archi:archi:decisions/D-099:41-42 — § D-099 — Fiche-cadre : une issue à sous-issues devient une fiche de type `cadre`, qui gouverne ses sous-tâches
+(résultat de recherche n° 20 (score 32.1827))
+
+  calculé) ; AF-60 réécrite (fiche-cadre depuis une issue à sous-issues, page et avancement au cockpit) ; la ligne de vie
+  d'AF-59 montre le cadre et ses enfants. AF-60 ne se lance pas avant cette décision.

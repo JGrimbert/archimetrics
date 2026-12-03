@@ -1,0 +1,597 @@
+{
+ "schemaVersion": "archimetrics.contexte/1",
+ "tool": "archimetrics",
+ "profondeur": 1,
+ "budget": 2000,
+ "cibles": [
+  {
+   "chemin": "src/cockpit/etat.js",
+   "symbole": null,
+   "lignes": [
+    1,
+    466
+   ],
+   "texte": "/** Valeur affichée de la citation du geste `fiche-accorder` : la citation est saisie par l'auteur (AF-8b). */\nconst CITATION_A_ECRIRE = '<texte>'\n\n/**\n * La fin de la dernière session d'un lot (contrat `archiforge.fin/1`, D-071 (a)) telle que la montre le cockpit.\n * @param {import('../sources/production.js').Lancement | undefined} l\n */\nfunction finDeSession(l)\n\n/** @param {string[]} argv */\nconst enCommande = (argv) => …\n\n/**\n * Le modèle et les décisions d'un dossier d'archi, relus.\n * @param {string} archi\n * @param {Date} maintenant\n */\nfunction relireArchi(archi, maintenant)\n\n/**\n * Les lignes d'une série, comme `requete patches <lot>` : rang, commit, titre, nombre de fichiers, tests, drapeaux,\n * dépendances, péremption.\n * @param {import('../sources/production.js').Serie} serie\n * @param {import('../sources/production.js').Peremption | null} peremption\n */\nfunction lignesSerie(serie, peremption)\n\n/** Nombre de lancements rendus par `GET /api/etat` (vue « Journal », AF-8a). */\nconst DERNIERS_LANCEMENTS = 10\n\n/**\n * Les derniers comptes rendus de lancement, du plus récent au plus ancien (vue « Journal »).\n * @param {import('../sources/production.js').Lancement[]} lus\n */\nfunction derniersLancements(lus)\n\n/**\n * Livraison d'un lot validé (AF-39) : `fusionne` (`lot/<id>` dans la branche principale du projet, D-125 (a), `null`\n * si Git ne répond pas ou lot non validé) et `avance` (cette branche locale en avance sur `origin/<principale>`, lue seulement pour un lot fusionné ; `null` si\n * inconnue). Lectures de `lecturesGit` (AF-34) : une seule lecture par dépôt et par recalcul.\n * @param {import('./gestes.js').ContexteGestes} c @param {import('../domaine/types.js').Lot} lot\n * @returns {{ fusionne: boolean | null, avance: boolean | null }}\n */\nfunction livraisonDuLot(c, lot)\n\n/**\n * La disposition d'un lot « à valider » avec « Réparer les écarts » (AF-76, D-104 (c)) : écart critique ajouté et\n * geste offert sans raison → `reparer` devient le geste principal à la place de `valider-livrer` (qui passe en tête\n * des « Autres gestes ») ; sinon `reparer` reste dans les « Autres gestes ». Pure.\n * @param {import('./disposition.js').Disposition} d @param {{ geste: string, raison?: string | null }[]} gestes\n * @param {number} critiques\n * @returns {import('./disposition.js').Disposition}\n */\nfunction dispositionAvecReparation(d, gestes, critiques)\n\n/**\n * Un geste de plan (AF-10) tel que le rend `GET /api/etat` : paramètres, commande exacte (vérifiée par\n * `preparerGeste`, rien n'est exécuté) ou raison du refus, confirmation nommée éventuelle.\n * @param {import('./gestes.js').ContexteGestes} c @param {string} geste @param {Record<string, string>} parametres\n * @param {string | null} [confirmation]\n */\nfunction gesteDePlan(c, geste, parametres, confirmation = null)\n\n/**\n * L'issue prioritaire au cockpit (AF-26) : le suivi lu, et ses lignes de « À toi » (parente, sous-issues ouvertes),\n * chacune avec le lot qui la porte (champ `issues` des fiches) ou, sans lot, le geste `fiche-ecrire` ; `null` sans\n * priorité. AF-60 : `cadre` (« k/N closes ») quand la fiche qui porte la ligne est une fiche-cadre, sinon `null`.\n * @param {import('./gestes.js').ContexteGestes} c @param {ReturnType<typeof suiviPriorite>} s\n */\nfunction prioriteDeLEtat(c, s)\n\n/** Marques du modèle de commande de `planifier`, remplacées par la page (projet choisi, chemin saisi). */\nconst MARQUES_PLANIFIER = ({ projet: '{projet}', idee: '{idee}' })\n\n/**\n * Les plans au cockpit (AF-10) : plans, fiches candidates, erreurs de lecture et les trois demandes de « À toi »,\n * chacune avec ses gestes ; modèle de commande du geste `planifier` ; geste `importer` pour chaque dépôt de chaque plan\n * (AF-10m, `importer` : plan → gestes).\n * @param {import('./gestes.js').ContexteGestes} c @param {string} issues @param {Date} maintenant\n */\nfunction plansDeLEtat(c, issues, maintenant)\n\n/**\n * @param {{ contexte: import('./gestes.js').ContexteGestes, lancements: string, historique?: string, aBlanc: boolean,\n *   clics: import('./clics.js').Clics, maintenant: Date, issues?: string, prochaines?: import('./prochaines.js').LuProchaines | null }} o\n *   (`issues` : dossier des instantanés d'issues, pour les plans, AF-10 ; `prochaines` : le cache d'`archi prochaines`, AF-22)\n */\nfunction calculerEtat({ contexte: c0, lancements, historique, aBlanc, clics, maintenant, issues, prochaines: luProchaines })\n\n/**\n * Les idées de `GET /api/etat` (AF-20) : id, titre, projet, statut, date, lot, première phrase, plus récente d'abord ;\n * `lot_propose` (idée `notée`) : prochain id du préfixe le plus fréquent des fiches de son projet, même règle\n * qu'`archi idee fiche` (F-21) ; `perimetre_propose` (AF-29, idée `notée`, sinon `[]`) : `[{ chemin, raison }]` tiré\n * du texte de l'idée par un `git grep` dans le dépôt de son projet, gardé en mémoire par idée et tête du dépôt ;\n * `perimetre_notes` : termes écartés, ou raison d'une liste vide ; `perimetre_court` (AF-73) : aucune entrée hors des\n * attendus (`estPerimetreCourt`), faux hors `notée` ; `cadrer` (AF-77) : geste `idee-cadrer` offert ou refusé.\n * @param {import('./gestes.js').ContexteGestes} c\n */\nfunction ideesDeLEtat(c)",
+   "jetons": 1320
+  },
+  {
+   "chemin": "src/cockpit/disposition.js",
+   "symbole": null,
+   "lignes": [
+    1,
+    151
+   ],
+   "texte": "/** Sections possibles en tête de la page du lot. */\nconst TETES = (['console', 'question', 'fiche', 'verdict', 'bloque'])\n\n/** Le geste composé qui étend le périmètre d'un lot bloqué en `perimetre` (AF-40, src/cockpit/gestes.js). */\nconst GESTE_ETENDRE = 'perimetre-etendre'\n\n/** La raison d'un lot validé déjà fusionné dans main, sans geste principal (AF-39). */\nconst LIVRE = 'livré'\n\n/** Le geste principal d'un lot en attente du quota (AF-38) : désactivé jusqu'à la reprise ; jamais `relais`. */\nconst GESTE_REPRISE = 'avancer'\n\n/**\n * La disposition de la page d'un lot : `primaire` est un nom de `lot.gestes` ou `null` ; `autres`, les autres noms\n… (30 ligne(s) coupée(s))",
+   "jetons": 188
+  },
+  {
+   "chemin": "ui/src/composants/VueLot.vue",
+   "symbole": null,
+   "lignes": [
+    1,
+    217
+   ],
+   "texte": "default",
+   "jetons": 24
+  },
+  {
+   "chemin": "ui/src/composants/element/GestesEntete.vue",
+   "symbole": null,
+   "lignes": [
+    1,
+    32
+   ],
+   "texte": "default",
+   "jetons": 28
+  },
+  {
+   "chemin": "ui/src/composants/DetailIssue.vue",
+   "symbole": null,
+   "lignes": [
+    1,
+    118
+   ],
+   "texte": "default",
+   "jetons": 26
+  },
+  {
+   "chemin": "ui/src/logique/lot.js",
+   "symbole": null,
+   "lignes": [
+    1,
+    173
+   ],
+   "texte": "… (75 ligne(s) coupée(s))",
+   "jetons": 23
+  },
+  {
+   "chemin": "ui/src/logique/colonne.js",
+   "symbole": null,
+   "lignes": [
+    1,
+    301
+   ],
+   "texte": "… (101 ligne(s) coupée(s))",
+   "jetons": 25
+  }
+ ],
+ "voisins": [],
+ "tests": [
+  {
+   "chemin": "test/accueil.test.js"
+  },
+  {
+   "chemin": "test/blocage.test.js"
+  },
+  {
+   "chemin": "test/branche-principale-af93.test.js"
+  },
+  {
+   "chemin": "test/cadre-cockpit-af60.test.js"
+  },
+  {
+   "chemin": "test/cadrer-af77.test.js"
+  },
+  {
+   "chemin": "test/cockpit-apercu.test.js"
+  },
+  {
+   "chemin": "test/cockpit-cache-etat.test.js"
+  },
+  {
+   "chemin": "test/cockpit-cartes-ui.test.js"
+  },
+  {
+   "chemin": "test/cockpit-colonne-module-actif.test.js"
+  },
+  {
+   "chemin": "test/cockpit-disposition.test.js"
+  },
+  {
+   "chemin": "test/cockpit-idee-page-af73.test.js"
+  },
+  {
+   "chemin": "test/cockpit-idees-attente.test.js"
+  },
+  {
+   "chemin": "test/cockpit-idees-lisibles.test.js"
+  },
+  {
+   "chemin": "test/cockpit-idees-module.test.js"
+  },
+  {
+   "chemin": "test/cockpit-index-archi.test.js"
+  },
+  {
+   "chemin": "test/cockpit-ligne-temps.test.js"
+  },
+  {
+   "chemin": "test/cockpit-livraison-ui.test.js"
+  },
+  {
+   "chemin": "test/cockpit-lot.test.js"
+  },
+  {
+   "chemin": "test/cockpit-maitre-detail.test.js"
+  },
+  {
+   "chemin": "test/cockpit-oeil-de-tigre.test.js"
+  },
+  {
+   "chemin": "test/cockpit-persistance.test.js"
+  },
+  {
+   "chemin": "test/cockpit-plans.test.js"
+  },
+  {
+   "chemin": "test/cockpit-rail.test.js"
+  },
+  {
+   "chemin": "test/cockpit-session-agent.test.js"
+  },
+  {
+   "chemin": "test/cockpit-session-colonnes.test.js"
+  },
+  {
+   "chemin": "test/cockpit-session-dernier-message.test.js"
+  },
+  {
+   "chemin": "test/cockpit-ui.test.js"
+  },
+  {
+   "chemin": "test/colonne-titres-entiers.test.js"
+  },
+  {
+   "chemin": "test/composes.test.js"
+  },
+  {
+   "chemin": "test/fiche-ecrire.test.js"
+  },
+  {
+   "chemin": "test/fin-lisible.test.js"
+  },
+  {
+   "chemin": "test/idees.test.js"
+  },
+  {
+   "chemin": "test/issue-fiche-af61.test.js"
+  },
+  {
+   "chemin": "test/lancer-ligne.test.js"
+  },
+  {
+   "chemin": "test/lectures-git.test.js"
+  },
+  {
+   "chemin": "test/liens-af62.test.js"
+  },
+  {
+   "chemin": "test/livrer.test.js"
+  },
+  {
+   "chemin": "test/pannes-environnement.test.js"
+  },
+  {
+   "chemin": "test/perimetre.test.js"
+  },
+  {
+   "chemin": "test/planifier-idees-af79.test.js"
+  },
+  {
+   "chemin": "test/plans-multidepot.test.js"
+  },
+  {
+   "chemin": "test/priorite.test.js"
+  },
+  {
+   "chemin": "test/qualifier-af78.test.js"
+  },
+  {
+   "chemin": "test/quota.test.js"
+  },
+  {
+   "chemin": "test/reparer-af76.test.js"
+  }
+ ],
+ "coupe": {
+  "budget": 2000,
+  "retires": [
+   {
+    "chemin": "ui/src/logique/idees.js",
+    "distance": 1,
+    "jetons": 3929
+   },
+   {
+    "chemin": "src/cockpit/gestes.js",
+    "distance": 1,
+    "jetons": 2157
+   },
+   {
+    "chemin": "ui/src/logique/grille-lot.js",
+    "distance": 1,
+    "jetons": 2100
+   },
+   {
+    "chemin": "ui/src/logique/magasin.js",
+    "distance": 1,
+    "jetons": 1958
+   },
+   {
+    "chemin": "src/cockpit/lot.js",
+    "distance": 1,
+    "jetons": 1740
+   },
+   {
+    "chemin": "ui/src/logique/cartes.js",
+    "distance": 1,
+    "jetons": 1535
+   },
+   {
+    "chemin": "src/plans/cadrer.js",
+    "distance": 1,
+    "jetons": 1526
+   },
+   {
+    "chemin": "src/cockpit/idees.js",
+    "distance": 1,
+    "jetons": 1304
+   },
+   {
+    "chemin": "ui/src/logique/atoi.js",
+    "distance": 1,
+    "jetons": 1125
+   },
+   {
+    "chemin": "src/cockpit/composes.js",
+    "distance": 1,
+    "jetons": 1091
+   },
+   {
+    "chemin": "ui/src/logique/format.js",
+    "distance": 1,
+    "jetons": 1081
+   },
+   {
+    "chemin": "ui/src/logique/element.js",
+    "distance": 1,
+    "jetons": 1009
+   },
+   {
+    "chemin": "src/cockpit/perime.js",
+    "distance": 1,
+    "jetons": 885
+   },
+   {
+    "chemin": "src/moteur/avancer.js",
+    "distance": 1,
+    "jetons": 883
+   },
+   {
+    "chemin": "src/sources/liens.js",
+    "distance": 1,
+    "jetons": 867
+   },
+   {
+    "chemin": "src/cockpit/accueil.js",
+    "distance": 1,
+    "jetons": 793
+   },
+   {
+    "chemin": "src/sources/production.js",
+    "distance": 1,
+    "jetons": 775
+   },
+   {
+    "chemin": "src/moteur/etats.js",
+    "distance": 1,
+    "jetons": 757
+   },
+   {
+    "chemin": "src/analyse/patches.js",
+    "distance": 1,
+    "jetons": 729
+   },
+   {
+    "chemin": "src/sources/priorite.js",
+    "distance": 1,
+    "jetons": 681
+   },
+   {
+    "chemin": "src/plans/issue-fiche.js",
+    "distance": 1,
+    "jetons": 655
+   },
+   {
+    "chemin": "src/sources/archi.js",
+    "distance": 1,
+    "jetons": 632
+   },
+   {
+    "chemin": "ui/src/logique/selection.js",
+    "distance": 1,
+    "jetons": 614
+   },
+   {
+    "chemin": "src/cockpit/sessions.js",
+    "distance": 1,
+    "jetons": 550
+   },
+   {
+    "chemin": "ui/src/logique/parcours.js",
+    "distance": 1,
+    "jetons": 536
+   },
+   {
+    "chemin": "src/moteur/etapes.js",
+    "distance": 1,
+    "jetons": 533
+   },
+   {
+    "chemin": "src/analyse/perimetre.js",
+    "distance": 1,
+    "jetons": 529
+   },
+   {
+    "chemin": "src/moteur/suivant.js",
+    "distance": 1,
+    "jetons": 510
+   },
+   {
+    "chemin": "src/moteur/maintenance.js",
+    "distance": 1,
+    "jetons": 488
+   },
+   {
+    "chemin": "ui/src/logique/plans.js",
+    "distance": 1,
+    "jetons": 475
+   },
+   {
+    "chemin": "src/cockpit/prochaines.js",
+    "distance": 1,
+    "jetons": 467
+   },
+   {
+    "chemin": "ui/src/logique/console.js",
+    "distance": 1,
+    "jetons": 459
+   },
+   {
+    "chemin": "src/moteur/etats-lots.js",
+    "distance": 1,
+    "jetons": 451
+   },
+   {
+    "chemin": "src/cockpit/apercu.js",
+    "distance": 1,
+    "jetons": 335
+   },
+   {
+    "chemin": "ui/src/logique/liens.js",
+    "distance": 1,
+    "jetons": 330
+   },
+   {
+    "chemin": "src/cockpit/accueil-cli.js",
+    "distance": 1,
+    "jetons": 318
+   },
+   {
+    "chemin": "ui/src/logique/perimetre.js",
+    "distance": 1,
+    "jetons": 312
+   },
+   {
+    "chemin": "src/moteur/environnement.js",
+    "distance": 1,
+    "jetons": 308
+   },
+   {
+    "chemin": "src/cockpit/issue.js",
+    "distance": 1,
+    "jetons": 300
+   },
+   {
+    "chemin": "src/cockpit/plans.js",
+    "distance": 1,
+    "jetons": 297
+   },
+   {
+    "chemin": "src/sources/depots.js",
+    "distance": 1,
+    "jetons": 289
+   },
+   {
+    "chemin": "src/cockpit/serveur.js",
+    "distance": 1,
+    "jetons": 240
+   },
+   {
+    "chemin": "src/sources/fichiers.js",
+    "distance": 1,
+    "jetons": 223
+   },
+   {
+    "chemin": "ui/src/logique/markdown.js",
+    "distance": 1,
+    "jetons": 184
+   },
+   {
+    "chemin": "src/sources/registre.js",
+    "distance": 1,
+    "jetons": 180
+   },
+   {
+    "chemin": "src/cockpit/lectures-git.js",
+    "distance": 1,
+    "jetons": 121
+   },
+   {
+    "chemin": "src/cockpit/accord.js",
+    "distance": 1,
+    "jetons": 114
+   },
+   {
+    "chemin": "ui/src/composants/lot/OngletsLot.vue",
+    "distance": 1,
+    "jetons": 24
+   },
+   {
+    "chemin": "ui/src/composants/element/LigneDeVie.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/composants/element/PageCadre.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/composants/lot/IconeInterdits.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/composants/lot/MesuresLot.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/composants/lot/ParcoursLot.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/composants/OngletConsole.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/ui/molecules/DisclosureToggle.vue",
+    "distance": 1,
+    "jetons": 22
+   },
+   {
+    "chemin": "ui/src/composants/BoutonGeste.vue",
+    "distance": 1,
+    "jetons": 21
+   },
+   {
+    "chemin": "ui/src/composants/lot/ModuleLot.vue",
+    "distance": 1,
+    "jetons": 21
+   },
+   {
+    "chemin": "ui/src/composants/VueAccueil.vue",
+    "distance": 1,
+    "jetons": 21
+   },
+   {
+    "chemin": "ui/src/ui/molecules/PageState.vue",
+    "distance": 1,
+    "jetons": 21
+   },
+   {
+    "chemin": "ui/src/composants/CitePar.vue",
+    "distance": 1,
+    "jetons": 20
+   },
+   {
+    "chemin": "ui/src/composants/RenduMd.vue",
+    "distance": 1,
+    "jetons": 20
+   },
+   {
+    "chemin": "ui/src/composants/LienId.vue",
+    "distance": 1,
+    "jetons": 19
+   },
+   {
+    "chemin": "ui/src/ui/atoms/BaseChip.vue",
+    "distance": 1,
+    "jetons": 19
+   },
+   {
+    "chemin": "ui/src/App.vue",
+    "distance": 1,
+    "jetons": 16
+   }
+  ],
+  "profondeurGardee": 0,
+  "tenu": true,
+  "cibles": {
+   "reduites": [
+    {
+     "chemin": "src/cockpit/etat.js",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 6684
+    },
+    {
+     "chemin": "src/cockpit/disposition.js",
+     "symbole": null,
+     "reduction": "tronquée",
+     "jetonsRetires": 2324
+    },
+    {
+     "chemin": "ui/src/composants/VueLot.vue",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 4925
+    },
+    {
+     "chemin": "ui/src/composants/element/GestesEntete.vue",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 494
+    },
+    {
+     "chemin": "ui/src/composants/DetailIssue.vue",
+     "symbole": null,
+     "reduction": "signatures",
+     "jetonsRetires": 1986
+    },
+    {
+     "chemin": "ui/src/logique/lot.js",
+     "symbole": null,
+     "reduction": "tronquée",
+     "jetonsRetires": 2171
+    },
+    {
+     "chemin": "ui/src/logique/colonne.js",
+     "symbole": null,
+     "reduction": "tronquée",
+     "jetonsRetires": 4530
+    }
+   ],
+   "jetonsRetires": 23114
+  }
+ },
+ "jetons": {
+  "cibles": 1634,
+  "voisins": 0,
+  "tests": 357,
+  "total": 1991
+ },
+ "avertissements": []
+}
