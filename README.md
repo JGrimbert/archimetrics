@@ -250,13 +250,17 @@ dossier courant ; la racine est `--root`, sinon le dépôt Git qui contient le d
 ```
 node bin/archimetrics.mjs inventaire                          # résumé par producteur et par fraîcheur
 node bin/archimetrics.mjs inventaire --archi ../archi --json  # avec fiches et décisions d'archi, liste JSON
+node bin/archimetrics.mjs inventaire --depot ../archiforge    # avec un dépôt lié, lu sans écriture
 ```
 
 Liste les artefacts documentaires au contrat `archi.doc.artifact/1` de trois producteurs : `git` (fichiers `.md`
-suivis par Git), `archimetrics` (relevés déjà écrits dans `.archimetrics/`) et `archi` (fiches `lots/*.md` et
+suivis par Git, `git.markdown`, et fichiers de code suivis `.js` `.mjs` `.cjs` `.ts` `.vue` `.svelte` `.py`, `git.code` ;
+fichier de plus de 256 Ko ou à ligne de plus de 1 000 caractères écarté et signalé), `archimetrics` (relevés déjà écrits dans `.archimetrics/`) et `archi` (fiches `lots/*.md` et
 décisions d'un référentiel passé par `--archi`). Empreinte `sha256` après normalisation des fins de ligne ; un fichier
 modifié, supprimé ou illisible depuis le passage précédent passe `à vérifier`, sans être retiré. Sans LLM, sans réseau,
-sans base : seule écriture, le cache `.archimetrics/documents/inventaire.json`. Détails et limites :
+sans base : seule écriture, le cache `.archimetrics/documents/inventaire.json`. `--depot <dossier>` (répétable, aussi
+sur `chercher` et `paquet`) lit un dépôt lié comme la racine, avec son propre `project_id`, sans y rien écrire ; un
+dossier hors Git est signalé. Volumes, détails et limites :
 [`docs/document-context-engine/inventaire.md`](docs/document-context-engine/inventaire.md).
 
 ## Recherche de passages : `archimetrics chercher`
@@ -267,7 +271,8 @@ node bin/archimetrics.mjs chercher D-127 --archi ../archi --lot AM-15 --json --m
 ```
 
 Découpe les artefacts de l'inventaire en passages `archi.doc.passage/1` (sections Markdown par titres, lignes
-1-indexées, sections longues bornées ; relevés JSON par pointeur) et les classe pour la requête : BM25 en JavaScript
+1-indexées, sections longues bornées ; relevés JSON par pointeur ; code par en-tête puis une déclaration de premier
+niveau par passage, nom déclaré en section, `.vue` / `.svelte` par blocs) et les classe pour la requête : BM25 en JavaScript
 pur sur le titre (poids 3), le chemin de titres (2), le chemin du fichier (1,5) et le texte (1), références explicites
 `D-xxx`, `AM-15`, `#n` (4), bonus du lot visé (2). Le score est la somme de ses raisons, affichées ; égalités départagées
 par l'identifiant, doublons fusionnés, fraîcheur de la source reportée. Sans LLM, sans réseau, sans base, sans écriture.

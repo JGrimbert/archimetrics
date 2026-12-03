@@ -7,7 +7,7 @@ raison) et se rejoue (mêmes entrées, mêmes sources → même sortie, ordre co
 L'assemblage budgété d'un paquet de contexte est la partie 2 (AM-16).
 
 ```
-archimetrics chercher <requête> [--root .] [--archi <dossier>] [--lot <id>] [--max n] [--json]
+archimetrics chercher <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]
 ```
 
 Sans `--json` : une ligne par résultat (rang, score, `document:lignes` ou `document#pointeur`, ⚠ si la source n'est
@@ -17,7 +17,8 @@ Avec `--json` : `{ "query", "results": [...], "unread": [...], "invalid": [...] 
 sans requête, 1 si un résultat échouait au contrat, 0 sinon. `--max` vaut 10 par défaut.
 
 La recherche lance l'inventaire **sans écrire son cache** (`runInventory({ write: false })`) : la fraîcheur reportée
-est celle constatée face au dernier `archimetrics inventaire`.
+est celle constatée face au dernier `archimetrics inventaire`. `--depot` (répétable, AM-18) ajoute les artefacts et
+passages des dépôts liés, chacun avec son `project_id` ([`inventaire.md`](inventaire.md)) ; rien n'y est écrit.
 
 ## Passages
 
@@ -27,12 +28,26 @@ est celle constatée face au dernier `archimetrics inventaire`.
 | Section longue | tranches consécutives de `maxLines` lignes au plus (40 par défaut, paramètre de `passagesOf`) | même chemin | lignes de la tranche |
 | JSON (`location` en `.json`) | un passage par membre de premier niveau ; un membre sérialisé de plus de `maxLines` × 80 caractères est descendu, jusqu'à 3 niveaux | clés du chemin | `pointer` RFC 6901 (`/files/0`, `~0` et `~1` échappés), `lines: null` |
 | JSON invalide ou scalaire | repli sur le découpage par lignes | `[]` | lignes |
+| Code (`git.code`, AM-18) | en-tête (lignes avant la première déclaration : commentaire de tête, imports), puis un passage par déclaration de premier niveau | `[]` pour l'en-tête, `[nom déclaré]` | lignes 1-indexées, lignes vides de début et de fin retirées |
+| Déclaration longue | tranches de `maxLines` lignes, comme une section Markdown | même nom | lignes de la tranche |
+| Code sans déclaration reconnue | repli par tranches de `maxLines` lignes | `[]` | lignes |
+| `.vue`, `.svelte` | le bloc `<template>` (Svelte : le balisage hors `<script>` et `<style>`), puis l'en-tête et les déclarations du bloc `<script>`, puis le bloc `<style>` | `['<template>']`, `['<script>']`, `[nom]`, `['<style>']` | lignes du fichier |
+
+**Déclaration de premier niveau** (découpage lexical, sans analyseur syntaxique) : ligne en colonne 0 commençant par
+`export`, `function`, `async function`, `class`, `const|let|var <nom> =` (ou `<nom>:` en TypeScript) ; en Python,
+`def`, `async def`, `class`. Le nom est l'identifiant qui suit le mot-clé (`export default` sans nom → `default` ;
+réexport `export { … }` → la ligne abrégée). Les commentaires (`//`, `/*`, `*`, `#`) et décorateurs (`@`) collés
+au-dessus d'une déclaration, sans ligne vide, lui appartiennent ; la déclaration court jusqu'à la suivante.
+Limites : une ligne en colonne 0 dans une chaîne multiligne peut ouvrir une fausse déclaration ; une déclaration
+indentée (dans un `if`, un `namespace`) reste dans la précédente ; une interface ou un type TypeScript non exporté n'est
+pas une déclaration.
 
 Chaque passage porte `artifact_hash` (empreinte du texte relu) et `content_hash` (empreinte de son extrait), avec la
 normalisation CRLF→LF d'AM-14 : même découpage et mêmes empreintes sous Windows et sous Linux. Jetons estimés
 (`caractères/4`). Le champ facultatif `text` sert au classement et n'est pas publié dans les résultats.
 
-Relecture des sources (`src/documents/recherche/sources.mjs`) : `{ path }` sous la racine du dépôt ;
+Relecture des sources (`src/documents/recherche/sources.mjs`) : `{ path }` sous le dossier du `project_id` de
+l'artefact (racine ou dépôt lié, `roots` de l'inventaire), sinon sous la racine ;
 `archi://lots/<id>` → `lots/<id>.md` du référentiel (sinon la fiche dont l'en-tête porte cet `id`) ;
 `archi://decisions/<D-xxx>` → la section du registre, **lignes relatives à la section** (l'artefact est la section).
 Une source illisible est listée dans `unread`, sans passage.

@@ -1,4 +1,4 @@
-# Paquet de contexte budgété (AM-16)
+# Paquet de contexte budgété (AM-16, AM-18)
 
 Le paquet rassemble, pour une mission, les passages qui tiennent dans un budget de jetons, dit ce qu'il garde, ce qu'il
 écarte et pourquoi, et **ne retire jamais en silence ce que l'auteur a choisi**. Il s'appuie sur l'inventaire d'AM-14
@@ -8,8 +8,13 @@ sans base, sans écriture. Code : `src/documents/paquet/` ; tests : `test/docume
 
 ```
 archimetrics paquet --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t]
-                    [--archi <dossier>] [--root .] [--json | --texte]
+                    [--archi <dossier>] [--depot <dossier>]… [--root .] [--json | --texte]
 ```
+
+`--depot` (répétable, AM-18) ajoute à l'inventaire les dépôts liés, lus sans écriture, chacun avec son `project_id`
+([`inventaire.md`](inventaire.md)) : leurs passages (Markdown, code) concourent comme les autres ; un passage d'un dépôt
+lié se sélectionne par `--inclure git:<projet>:<chemin>`. La mission garde le `project_id` du `--root`. Les poids du
+classement et les règles d'assemblage ne changent pas.
 
 | Sortie | Contenu |
 |---|---|

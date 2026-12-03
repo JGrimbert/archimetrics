@@ -69,7 +69,7 @@ function collectRepo(dir, project) {
 }
 
 /** Les dépôts lus : la racine puis chaque dépôt lié, sans doublon de `project_id` (doublon signalé, écarté). */
-export function repositories(root, depots = []) {
+function repositories(root, depots = []) {
   const repos = [{ dir: root, project: projectName(root), linked: false }]
   const warnings = []
   for (const depot of depots.map((d) => resolve(d))) {

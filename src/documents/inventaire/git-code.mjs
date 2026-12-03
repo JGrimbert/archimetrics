@@ -7,10 +7,10 @@ import { join } from 'node:path'
 import { tryGit } from '../../git.mjs'
 import { gitOrigin, makeArtifact, readSource, warning } from './commun.mjs'
 
-export const PRODUCER = 'git'
-export const CODE_EXTENSIONS = ['.js', '.mjs', '.cjs', '.ts', '.vue', '.svelte', '.py']
-export const MAX_BYTES = 256 * 1024
-export const MAX_LINE_CHARS = 1000
+const PRODUCER = 'git'
+const CODE_EXTENSIONS = ['.js', '.mjs', '.cjs', '.ts', '.vue', '.svelte', '.py']
+const MAX_BYTES = 256 * 1024
+const MAX_LINE_CHARS = 1000
 
 /** Vrai si le chemin porte une extension de code inventoriée. */
 export const isCodePath = (path) => CODE_EXTENSIONS.some((ext) => path.endsWith(ext))

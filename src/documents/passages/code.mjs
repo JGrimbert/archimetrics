@@ -44,7 +44,7 @@ function trimRange(lines, start, end) {
 }
 
 /** Tranches de `size` lignes d'une plage, même section, lignes 1-indexées. */
-export function slices(lines, start, end, section, size) {
+function slices(lines, start, end, section, size) {
   const range = trimRange(lines, start, end)
   if (!range) return []
   const out = []
@@ -59,7 +59,7 @@ export function slices(lines, start, end, section, size) {
  * Les passages d'une région de code `lines[from..to]` : en-tête, puis une déclaration par passage ; sans déclaration,
  * des tranches de section `fallback`.
  */
-export function regionPassages(lines, from, to, { size, python = false, head = [], fallback = [] }) {
+function regionPassages(lines, from, to, { size, python = false, head = [], fallback = [] }) {
   const starts = declarationStarts(lines, from, to, python)
   if (starts.length === 0) return slices(lines, from, to, fallback, size)
   const bounds = starts.map((s, i) => attachedStart(lines, s, i === 0 ? from : starts[i - 1] + 1))
@@ -75,7 +75,7 @@ const BLOCK_OPEN = /^<(template|script|style)\b[^>]*>/
 const blockClose = (tag) => new RegExp(`</${tag}\\s*>`)
 
 /** Les blocs de premier niveau d'un composant : `{ tag, start, end }` (lignes de balise comprises, 0-based). */
-export function componentBlocks(lines) {
+function componentBlocks(lines) {
   const out = []
   for (let i = 0; i < lines.length; i += 1) {
     const m = BLOCK_OPEN.exec(lines[i])
@@ -102,7 +102,7 @@ function markupRanges(lines, blocks) {
 }
 
 /** Passages d'un composant `.vue` ou `.svelte` ; sans bloc reconnu, `null` (repli par l'appelant). */
-export function componentPassages(lines, { size, svelte = false }) {
+function componentPassages(lines, { size, svelte = false }) {
   const blocks = componentBlocks(lines)
   if (blocks.length === 0) return null
   const templates = svelte && !blocks.some((b) => b.tag === 'template') ? markupRanges(lines, blocks) : blocks.filter((b) => b.tag === 'template')
