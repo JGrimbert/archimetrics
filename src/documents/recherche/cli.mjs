@@ -1,10 +1,11 @@
-// COMMANDE `archimetrics chercher <requête> [--root .] [--archi <dossier>] [--lot <id>] [--max n] [--json]` (AM-15) :
+// COMMANDE `archimetrics chercher <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]` (AM-15) :
 // la liste lisible (rang, score, document:lignes, raisons) ou le JSON des résultats `archi.doc.search-result/1`.
 
 import { validateSearchResult } from '../contrats/index.mjs'
+import { depotsOf } from '../inventaire/cli.mjs'
 import { search } from './index.mjs'
 
-const VALUED = ['root', 'archi', 'lot', 'max']
+const VALUED = ['root', 'archi', 'depot', 'lot', 'max']
 
 function option(argv, name) {
   const i = argv.indexOf('--' + name)
@@ -45,11 +46,11 @@ export function formatResults(query, { results, unread, passages }) {
 export function runChercher(argv) {
   const query = queryOf(argv)
   if (!query) {
-    console.error('usage : archimetrics chercher <requête> [--root .] [--archi <dossier>] [--lot <id>] [--max n] [--json]')
+    console.error('usage : archimetrics chercher <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]')
     return 2
   }
   const max = Number.parseInt(option(argv, 'max') ?? '10', 10)
-  const run = search({ root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), lot: option(argv, 'lot'), query, max: Number.isFinite(max) ? max : 10 })
+  const run = search({ root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), depots: depotsOf(argv), lot: option(argv, 'lot'), query, max: Number.isFinite(max) ? max : 10 })
   const invalid = run.results.flatMap((r) => validateSearchResult(r).errors)
   if (argv.includes('--json')) console.log(JSON.stringify({ query, results: run.results, unread: run.unread, invalid }, null, 1))
   else console.log(formatResults(query, run))

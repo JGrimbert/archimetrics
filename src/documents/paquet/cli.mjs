@@ -1,11 +1,12 @@
 // COMMANDE `archimetrics paquet --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t]
-// [--archi <dossier>] [--root .] [--json | --texte]` (AM-16) : résumé du paquet (inclus, exclus, dépassements, budget
+// [--archi <dossier>] [--depot <dossier>]… [--root .] [--json | --texte]` (AM-16, AM-18) : résumé du paquet (inclus, exclus, dépassements, budget
 // estimé), manifeste `archi.doc.context-pack/1` en JSON, ou texte assemblé.
 
 import { validateContextPack } from '../contrats/index.mjs'
+import { depotsOf } from '../inventaire/cli.mjs'
 import { DEFAULT_BUDGET, DEFAULT_MAX, buildPack, parseIds, renderPack, summarizePack } from './index.mjs'
 
-const USAGE = 'usage : archimetrics paquet --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t] [--archi <dossier>] [--root .] [--json | --texte]'
+const USAGE = 'usage : archimetrics paquet --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--max n] [--objectif t] [--archi <dossier>] [--depot <dossier>]… [--root .] [--json | --texte]'
 
 function option(argv, name) {
   const i = argv.indexOf('--' + name)
@@ -28,7 +29,7 @@ export function parsePaquetArgs(argv) {
   if (!query.trim() && explicit.length === 0) return { error: 'requête ou sélection explicite attendue' }
   if (budget === null || max === null) return { error: '--budget et --max attendent un entier positif ou nul' }
   return {
-    root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), lot: option(argv, 'lot'),
+    root: option(argv, 'root') ?? '.', archi: option(argv, 'archi'), depots: depotsOf(argv), lot: option(argv, 'lot'),
     objective: option(argv, 'objectif'), query, explicit, budget, max,
   }
 }

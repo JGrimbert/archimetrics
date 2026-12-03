@@ -1,12 +1,15 @@
 // INVENTAIRE DÉTERMINISTE (AM-14, D-127) : rassemble les artefacts `archi.doc.artifact/1` des trois producteurs de la
 // V1 (git, archimetrics, archi) et constate leur fraîcheur face au passage précédent, gardé dans un cache JSON hors Git
-// (`.archimetrics/documents/inventaire.json`). Sans LLM, sans réseau, sans base. Seule écriture : ce cache.
+// (`.archimetrics/documents/inventaire.json`). Sans LLM, sans réseau, sans base. Seule écriture : ce cache, toujours
+// sous `--root`. Dépôts liés (AM-18, `depots`) : lus comme la racine, chacun avec son `project_id`, jamais écrits.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { refreshArtifact, validateArtifact } from '../contrats/index.mjs'
 import { inventoryArchi, PRODUCER as ARCHI } from './archi.mjs'
-import { projectName } from './commun.mjs'
+import { projectName, warning } from './commun.mjs'
+import { tryGit } from '../../git.mjs'
+import { inventoryGitCode } from './git-code.mjs'
 import { inventoryGitMarkdown, PRODUCER as GIT } from './git-markdown.mjs'
 import { inventoryReports, PRODUCER as REPORTS } from './releves.mjs'
 
@@ -53,39 +56,87 @@ export function reconcile(current, previous) {
   return out.sort(byId)
 }
 
-function collect(root, archiRoot) {
-  const project = projectName(root)
-  const runs = [
-    [GIT, () => inventoryGitMarkdown({ root, project })],
-    [REPORTS, () => inventoryReports({ root, project })],
-  ]
-  if (archiRoot) runs.push([ARCHI, () => inventoryArchi({ archiRoot })])
+/** Les artefacts et signalements d'un dépôt (racine ou dépôt lié) : Markdown et code suivis, relevés. */
+function collectRepo(dir, project) {
   const artifacts = []
   const warnings = []
-  for (const [, run] of runs) {
-    const r = run()
+  for (const run of [inventoryGitMarkdown, inventoryGitCode, inventoryReports]) {
+    const r = run({ root: dir, project })
     artifacts.push(...r.artifacts)
     warnings.push(...r.warnings)
   }
-  return { producers: runs.map(([p]) => p), artifacts, warnings }
+  return { artifacts, warnings }
+}
+
+/** Les dépôts lus : la racine puis chaque dépôt lié, sans doublon de `project_id` (doublon signalé, écarté). */
+export function repositories(root, depots = []) {
+  const repos = [{ dir: root, project: projectName(root), linked: false }]
+  const warnings = []
+  for (const depot of depots.map((d) => resolve(d))) {
+    const project = projectName(depot)
+    if (repos.some((r) => r.project === project || r.dir === depot)) {
+      warnings.push(warning(GIT, depot, 'écarté', `dépôt lié en double (project_id ${project})`))
+      continue
+    }
+    repos.push({ dir: depot, project, linked: true })
+  }
+  return { repos, warnings }
+}
+
+/** Préfixe un signalement d'un dépôt lié de son `project_id` ; un dossier lié hors Git est signalé une fois. */
+function linkedWarnings(repo, warnings) {
+  const isGit = tryGit(['rev-parse', '--is-inside-work-tree'], { cwd: repo.dir })?.trim() === 'true'
+  const own = warnings
+    .filter((w) => isGit || !(w.producer_id === GIT && w.where === '.'))
+    .map((w) => ({ ...w, where: `${repo.project}:${w.where}` }))
+  if (!isGit) own.push(warning(GIT, `${repo.project}:.`, 'illisible', `pas un dépôt Git : ${repo.dir}`))
+  return own
+}
+
+function collect(root, archiRoot, depots) {
+  const { repos, warnings } = repositories(root, depots)
+  const artifacts = []
+  for (const repo of repos) {
+    const r = collectRepo(repo.dir, repo.project)
+    artifacts.push(...r.artifacts)
+    warnings.push(...(repo.linked ? linkedWarnings(repo, r.warnings) : r.warnings))
+  }
+  const producers = [GIT, REPORTS]
+  if (archiRoot) {
+    const r = inventoryArchi({ archiRoot })
+    artifacts.push(...r.artifacts)
+    warnings.push(...r.warnings)
+    producers.push(ARCHI)
+  }
+  return { producers, repos, artifacts, warnings }
+}
+
+/** Le cache d'un artefact est-il repris par ce passage ? archi : par producteur ; git et relevés : par dépôt lu. */
+const scopeOf = (producers, repos) => {
+  const active = new Set(producers)
+  const projects = new Set(repos.map((r) => r.project))
+  return (a) => active.has(a.producer_id) && (a.producer_id === ARCHI || projects.has(a.project_id))
 }
 
 /**
  * Lance un passage d'inventaire.
- * @param {{ root: string, archi?: string|null, write?: boolean }} opts `write: false` laisse le cache intact
- * @returns {{ producers: string[], artifacts: object[], warnings: object[], invalid: { artifact_id: string, errors: string[] }[] }}
+ * @param {{ root: string, archi?: string|null, depots?: string[], write?: boolean }} opts `write: false` laisse le
+ *   cache intact ; `depots` : dossiers des dépôts liés, lus seulement
+ * @returns {{ producers: string[], artifacts: object[], warnings: object[], invalid: { artifact_id: string, errors: string[] }[],
+ *   roots: Record<string, string> }} `roots` : dossier de chaque `project_id` lu (racine et dépôts liés)
  */
-export function runInventory({ root, archi = null, write = true }) {
+export function runInventory({ root, archi = null, depots = [], write = true }) {
   const absRoot = resolve(root)
-  const { producers, artifacts, warnings } = collect(absRoot, archi ? resolve(archi) : null)
+  const { producers, repos, artifacts, warnings } = collect(absRoot, archi ? resolve(archi) : null, depots)
   const cached = readCache(absRoot)
-  const active = new Set(producers)
-  const result = reconcile(artifacts, cached.filter((a) => active.has(a.producer_id)))
+  const inScope = scopeOf(producers, repos)
+  const result = reconcile(artifacts, cached.filter(inScope))
   const invalid = result
     .map((a) => ({ artifact_id: a.artifact_id, errors: validateArtifact(a).errors }))
     .filter((v) => v.errors.length > 0)
-  if (write) writeCache(absRoot, [...cached.filter((a) => !active.has(a.producer_id)), ...result])
-  return { producers, artifacts: result, warnings: warnings.sort(byWhere), invalid }
+  if (write) writeCache(absRoot, [...cached.filter((a) => !inScope(a)), ...result])
+  const roots = Object.fromEntries(repos.map((r) => [r.project, r.dir]))
+  return { producers, artifacts: result, warnings: warnings.sort(byWhere), invalid, roots }
 }
 
 /** Comptes par producteur et par fraîcheur. */

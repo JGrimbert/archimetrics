@@ -15,11 +15,12 @@
 //                          paquet de contexte d'une tâche : cibles en entier, voisins en signatures, tests associés, jetons
 //   archimetrics claude-md [<dossier>] [--ecrire] [--root r]   partie calculée du CLAUDE.md du dossier (imprimée ; posée
 //                          entre balises avec --ecrire, texte manuel gardé) (src/contexte/cli.mjs)
-//   archimetrics inventaire [--root .] [--archi <dossier>] [--json]   inventaire des artefacts documentaires
-//                          (archi.doc.artifact/1) : .md suivis, relevés, fiches et décisions d'archi ; fraîcheur (src/documents/inventaire)
-//   archimetrics chercher  <requête> [--root .] [--archi <dossier>] [--lot <id>] [--max n] [--json]   passages de
+//   archimetrics inventaire [--root .] [--archi <dossier>] [--depot <dossier>]… [--json]   inventaire des artefacts
+//                          documentaires (archi.doc.artifact/1) : .md et code suivis, relevés, fiches et décisions d'archi,
+//                          dépôts liés lus sans écriture ; fraîcheur (src/documents/inventaire)
+//   archimetrics chercher  <requête> [--root .] [--archi <dossier>] [--depot <dossier>]… [--lot <id>] [--max n] [--json]   passages de
 //                          l'inventaire classés par score lexical explicable (archi.doc.search-result/1) (src/documents/recherche)
-//   archimetrics paquet    --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--archi <dossier>] [--json | --texte]
+//   archimetrics paquet    --requete <q> [--lot <id>] [--inclure <id,…>] [--budget n] [--archi <dossier>] [--depot <dossier>]… [--json | --texte]
 //                          paquet de contexte budgété (archi.doc.context-pack/1) : sélection explicite gardée, exclusions
 //                          motivées, dépassements ; résumé, manifeste ou texte assemblé (src/documents/paquet)
 // Options : --no-git (sans points chauds) ; --summary <fichier> (compte rendu Markdown du check, ex. $GITHUB_STEP_SUMMARY).

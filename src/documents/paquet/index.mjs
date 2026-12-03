@@ -1,5 +1,5 @@
 // PAQUET DE CONTEXTE SUR L'INVENTAIRE (AM-16) : inventaire d'AM-14 (sans écrire son cache), passages et fraîcheur
-// d'AM-15, puis assemblage budgété. Le dépôt et le référentiel archi sont lus seulement.
+// d'AM-15, puis assemblage budgété. Le dépôt, les dépôts liés (AM-18) et le référentiel archi sont lus seulement.
 
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -20,16 +20,16 @@ export const ENGINE_VERSION = `archimetrics-documents ${PACKAGE.version}`
 
 /**
  * Assemble le paquet d'une mission sur l'inventaire du dépôt `root` (et du référentiel `archi`, s'il est donné).
- * @param {{ root: string, archi?: string|null, query?: string, lot?: string|null, objective?: string|null,
+ * @param {{ root: string, archi?: string|null, depots?: string[], query?: string, lot?: string|null, objective?: string|null,
  *   explicit?: string[], budget?: number, max?: number, maxLines?: number, artifacts?: object[] }} opts
  *   `artifacts` remplace l'inventaire (tests, appelant qui l'a déjà)
  * @returns {{ pack: object, texts: string[], missing: string[], unread: object[] }}
  */
-export function buildPack({ root, archi = null, query = '', lot = null, objective = null, explicit = [], budget, max, maxLines = DEFAULT_MAX_LINES, artifacts = null }) {
+export function buildPack({ root, archi = null, depots = [], query = '', lot = null, objective = null, explicit = [], budget, max, maxLines = DEFAULT_MAX_LINES, artifacts = null }) {
   const absRoot = resolve(root)
   const absArchi = archi ? resolve(archi) : null
-  const list = artifacts ?? runInventory({ root: absRoot, archi: absArchi, write: false }).artifacts
-  const { entries, unread } = collectPassages(list, { root: absRoot, archi: absArchi, maxLines })
+  const inv = artifacts ? { artifacts, roots: null } : runInventory({ root: absRoot, archi: absArchi, depots, write: false })
+  const { entries, unread } = collectPassages(inv.artifacts, { root: absRoot, archi: absArchi, roots: inv.roots, maxLines })
   const mission = { project_id: projectName(absRoot), lot, objective }
   const run = assemble({ mission, query, entries, explicit, budget, max, profile: lot ? 'lot' : null, engineVersion: ENGINE_VERSION })
   return { ...run, unread }

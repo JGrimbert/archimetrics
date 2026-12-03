@@ -19,13 +19,13 @@ export function freshnessOf(artifact, text) {
 /**
  * Les passages de tous les artefacts lisibles, avec leur artefact et leur fraîcheur.
  * @param {object[]} artifacts artefacts `archi.doc.artifact/1`
- * @param {{ root: string, archi?: string|null, maxLines?: number }} opts
+ * @param {{ root: string, archi?: string|null, roots?: Record<string, string>|null, maxLines?: number }} opts
  */
-export function collectPassages(artifacts, { root, archi = null, maxLines = DEFAULT_MAX_LINES }) {
+export function collectPassages(artifacts, { root, archi = null, roots = null, maxLines = DEFAULT_MAX_LINES }) {
   const entries = []
   const unread = []
   for (const artifact of artifacts) {
-    const src = readArtifactText(artifact, { root, archi })
+    const src = readArtifactText(artifact, { root, archi, roots })
     if (src.error) {
       unread.push({ artifact_id: artifact.artifact_id, reason: src.error, detail: src.detail })
       continue
@@ -37,15 +37,15 @@ export function collectPassages(artifacts, { root, archi = null, maxLines = DEFA
 }
 
 /**
- * Cherche une requête dans l'inventaire du dépôt `root` (et du référentiel `archi`, s'il est donné).
- * @param {{ root: string, query: string, archi?: string|null, lot?: string|null, max?: number, maxLines?: number,
- *   artifacts?: object[] }} opts `artifacts` remplace l'inventaire (tests, appelant qui l'a déjà)
+ * Cherche une requête dans l'inventaire du dépôt `root` (et du référentiel `archi`, des dépôts liés `depots`).
+ * @param {{ root: string, query: string, archi?: string|null, depots?: string[], lot?: string|null, max?: number,
+ *   maxLines?: number, artifacts?: object[] }} opts `artifacts` remplace l'inventaire (tests, appelant qui l'a déjà)
  * @returns {{ results: object[], unread: object[], passages: number }}
  */
-export function search({ root, query, archi = null, lot = null, max = 10, maxLines = DEFAULT_MAX_LINES, artifacts = null }) {
+export function search({ root, query, archi = null, depots = [], lot = null, max = 10, maxLines = DEFAULT_MAX_LINES, artifacts = null }) {
   const absRoot = resolve(root)
   const absArchi = archi ? resolve(archi) : null
-  const list = artifacts ?? runInventory({ root: absRoot, archi: absArchi, write: false }).artifacts
-  const { entries, unread } = collectPassages(list, { root: absRoot, archi: absArchi, maxLines })
+  const inv = artifacts ? { artifacts, roots: null } : runInventory({ root: absRoot, archi: absArchi, depots, write: false })
+  const { entries, unread } = collectPassages(inv.artifacts, { root: absRoot, archi: absArchi, roots: inv.roots, maxLines })
   return { results: rank(query, entries, { lot, max }), unread, passages: entries.length }
 }

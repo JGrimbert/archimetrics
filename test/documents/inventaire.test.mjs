@@ -51,7 +51,7 @@ test('trois producteurs couverts ; chaque artefact passe validateArtifact', () =
   assert.deepEqual(ids(run), [
     'archi:archi:decisions/D-001', 'archi:archi:decisions/D-002', 'archi:archiforge:lots/AF-2', 'archi:factice:lots/AM-1',
     'archimetrics:factice:.archimetrics/README.md', 'archimetrics:factice:.archimetrics/history.json', 'archimetrics:factice:.archimetrics/metrics.json',
-    'git:factice:README.md', 'git:factice:docs/guide.md',
+    'git:factice:README.md', 'git:factice:docs/guide.md', 'git:factice:src/a.js',
   ])
   const by = Object.fromEntries(run.artifacts.map((a) => [a.artifact_id, a]))
   const metrics = by['archimetrics:factice:.archimetrics/metrics.json']
@@ -100,12 +100,12 @@ test('CLI inventaire : résumé par producteur et liste JSON validée', () => {
   const bin = join(ROOT, 'bin', 'archimetrics.mjs')
   const text = spawnSync(process.execPath, [bin, 'inventaire', '--root', repo, '--archi', archi], { encoding: 'utf8' })
   assert.equal(text.status, 0, text.stderr)
-  assert.match(text.stdout, /9 artefact\(s\), producteurs git, archimetrics, archi/)
+  assert.match(text.stdout, /10 artefact\(s\), producteurs git, archimetrics, archi/)
   assert.match(text.stdout, /archi : 4 — confirmé 4 · à vérifier 0 · contradictoire 0/)
   const json = spawnSync(process.execPath, [bin, 'inventaire', '--root', repo, '--json'], { encoding: 'utf8' })
   assert.equal(json.status, 0, json.stderr)
   const doc = JSON.parse(json.stdout)
-  assert.equal(doc.artifacts.length, 5)
+  assert.equal(doc.artifacts.length, 6)
   assert.deepEqual(doc.invalid, [])
   for (const a of doc.artifacts) assert.equal(validateArtifact(a).ok, true)
 })

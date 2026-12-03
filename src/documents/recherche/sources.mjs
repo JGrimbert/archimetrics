@@ -1,6 +1,7 @@
 // LECTURE DES SOURCES (AM-15) : le texte d'un artefact de l'inventaire, relu depuis son producteur. Chemin relatif →
 // fichier sous la racine du dépôt ; `archi://lots/<id>` → la fiche ; `archi://decisions/<D-xxx>` → la section du
 // registre (les lignes d'un passage de décision sont relatives à cette section). Lecture seule, sans erreur levée.
+// Dépôts liés (AM-18) : le chemin se lit sous le dossier du `project_id` de l'artefact (`roots`), sinon sous `root`.
 
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -31,12 +32,13 @@ function readDecision(archi, id) {
 /**
  * Le texte d'un artefact.
  * @param {{ location: { path?: string, uri?: string } }} artifact
- * @param {{ root: string, archi?: string|null }} where racine du dépôt et du référentiel archi
+ * @param {{ root: string, archi?: string|null, roots?: Record<string, string>|null }} where racine du dépôt, du
+ *   référentiel archi, et dossier de chaque `project_id` lu
  * @returns {{ text: string } | { error: string, detail: string }}
  */
-export function readArtifactText(artifact, { root, archi = null }) {
+export function readArtifactText(artifact, { root, archi = null, roots = null }) {
   const { path, uri } = artifact.location ?? {}
-  if (path) return readSource(join(root, path))
+  if (path) return readSource(join(roots?.[artifact.project_id] ?? root, path))
   const m = /^archi:\/\/(lots|decisions)\/(.+)$/.exec(uri ?? '')
   if (!m || !archi) return { error: 'illisible', detail: `source non lisible ici : ${uri ?? '?'}` }
   return m[1] === 'lots' ? readLot(archi, m[2]) : readDecision(archi, m[2])
