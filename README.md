@@ -274,6 +274,20 @@ par l'identifiant, doublons fusionnés, fraîcheur de la source reportée. Sans 
 Critères, existant repris (lolve-cartography, Claudicator, cockpit) et limites :
 [`docs/document-context-engine/recherche.md`](docs/document-context-engine/recherche.md).
 
+## Paquet de contexte budgété : `archimetrics paquet`
+
+```
+node bin/archimetrics.mjs paquet --requete "budget jetons" --lot AM-16 --budget 4000          # résumé
+node bin/archimetrics.mjs paquet --requete D-127 --archi ../archi --inclure archi:archimetrics:lots/AM-16 --texte
+```
+
+Assemble pour une mission un paquet au contrat `archi.doc.context-pack/1` : les passages choisis par `--inclure`
+d'abord, gardés même au-delà du budget (chaque dépassement est un `overrun`), puis les résultats de `chercher` par rang
+tant que le budget tient. Chaque passage écarté a son motif (`doublon`, `périmé`, `score`, `budget`). Jetons estimés
+`caractères/4`, `measured` à `null`. Résumé, manifeste (`--json`) ou texte assemblé avec `document:lignes` (`--texte`).
+Sans LLM, sans réseau, sans base, sans écriture. Règles et limites :
+[`docs/document-context-engine/paquet.md`](docs/document-context-engine/paquet.md).
+
 ## Limites connues
 
 - Complexité cognitive approchée : ni sauts étiquetés ni récursion ; une fonction imbriquée est mesurée à part.
