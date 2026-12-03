@@ -10,4 +10,4 @@
 - [x] Jetons toujours `estimé` avec leur méthode, `measured` à `null` ; manifeste valide (test)
   — « jetons toujours estimés caractères/4, measured à null ; manifeste valide avec engine_version » ; `--json` validé
   dans `paquet-cli.test.mjs`
-- [x] `node --test` vert — 154 tests, 154 réussis (2026-12-03)
+- [x] `node --test` vert — 154 tests, 154 réussis (2026-12-03, après correction) ; sans `node_modules`, les commandes documentaires (inventaire, chercher, paquet) passent aussi : bin les charge sans src/metrics

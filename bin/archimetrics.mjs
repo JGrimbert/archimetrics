@@ -26,18 +26,11 @@
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { compare, readBaseline, writeBaseline } from '../src/baseline.mjs'
-import { loadConfig } from '../src/config.mjs'
-import { runDiff } from '../src/diff-cli.mjs'
-import { runClaudeMd, runContexte } from '../src/contexte/cli.mjs'
-import { runReview } from '../src/review/cli.mjs'
+// Commandes documentaires chargées seules (moteur isolé, D-127) : elles ne tirent ni src/metrics ni ses analyseurs
+// (typescript, @vue/compiler-sfc) ; les autres modules sont importés à la demande, après l'aiguillage.
 import { runInventaire } from '../src/documents/inventaire/cli.mjs'
 import { runChercher } from '../src/documents/recherche/cli.mjs'
 import { runPaquet } from '../src/documents/paquet/cli.mjs'
-import { collect } from '../src/metrics/index.mjs'
-import { checkMarkdown } from '../src/report/markdown.mjs'
-import { writeReport } from '../src/report/index.mjs'
-import { readmeBlock, updateReadme } from '../src/readme.mjs'
 
 const argv = process.argv.slice(2)
 const cmd = argv[0] && !argv[0].startsWith('--') ? argv.shift() : 'all'
@@ -52,13 +45,20 @@ if (cmd === 'help' || flag('help')) {
   process.exit(0)
 }
 
-if (cmd === 'diff') process.exit(runDiff(argv, opt))
-if (cmd === 'review') process.exit(await runReview(argv))
-if (cmd === 'contexte') process.exit(runContexte(argv))
-if (cmd === 'claude-md') process.exit(runClaudeMd(argv))
 if (cmd === 'inventaire') process.exit(runInventaire(argv))
 if (cmd === 'chercher') process.exit(runChercher(argv))
 if (cmd === 'paquet') process.exit(runPaquet(argv))
+if (cmd === 'diff') process.exit((await import('../src/diff-cli.mjs')).runDiff(argv, opt))
+if (cmd === 'review') process.exit(await (await import('../src/review/cli.mjs')).runReview(argv))
+if (cmd === 'contexte') process.exit((await import('../src/contexte/cli.mjs')).runContexte(argv))
+if (cmd === 'claude-md') process.exit((await import('../src/contexte/cli.mjs')).runClaudeMd(argv))
+
+const { compare, readBaseline, writeBaseline } = await import('../src/baseline.mjs')
+const { loadConfig } = await import('../src/config.mjs')
+const { collect } = await import('../src/metrics/index.mjs')
+const { checkMarkdown } = await import('../src/report/markdown.mjs')
+const { writeReport } = await import('../src/report/index.mjs')
+const { readmeBlock, updateReadme } = await import('../src/readme.mjs')
 
 const root = resolve(opt('root', '.'))
 const cfg = loadConfig(root, opt('config'))
