@@ -88,6 +88,19 @@ test('au plus 10 propositions, dans l’ordre rendu ; prompt : une ligne par can
   for (const c of entree.candidats) assert.ok(user.content.includes(`${c.ref} · ${c.titre}`), c.ref)
 })
 
+test('fenêtre de contexte réglée sur la taille du prompt (num_ctx envoyé à Ollama)', async () => {
+  const corps = []
+  const fetch = async (url, init) => {
+    corps.push(JSON.parse(init.body))
+    return { ok: true, status: 200, text: async () => JSON.stringify({ message: { content: JSON.stringify(props()) } }) }
+  }
+  await lancer([IDEE, '--json'], fetch)
+  await lancer([`${DIR}cas-noter-une-idee-100.entree.json`, '--json'], fetch)
+  assert.equal(corps[0].options.num_ctx, 4096)
+  assert.ok(corps[1].options.num_ctx >= 12288, `num_ctx ${corps[1].options.num_ctx}`)
+  assert.equal(corps[1].options.num_ctx % 4096, 0)
+})
+
 test('ref hors des candidats : rejet, réessais, puis invalide code 3', async () => {
   const fetch = fauxOllama(props('20990101-0000-inventee'))
   const { code, sortie } = await lancer([CAS, '--json', '--retries', '2'], fetch)

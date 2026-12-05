@@ -13,11 +13,13 @@ const repli = (statut, raison, extra = {}) => ({ code: CODE_REPLI, sortie: { sch
 /**
  * Les candidats de `entree` (`archiforge.liens-locaux/1`, déjà contrôlée) concernés par sa source, selon `provider`.
  * @param {object} entree
- * @param {import('../llm/provider.mjs').Provider} provider
+ * @param {import('../llm/provider.mjs').Provider | ((entree: object) => import('../llm/provider.mjs').Provider)} fournir
+ *   le fournisseur, ou la fabrique qui le règle d'après l'entrée (fenêtre de contexte)
  * @param {{ retries?: number }} [o]
  * @returns {Promise<{ code: number, sortie: object }>}
  */
-export async function concernes(entree, provider, { retries = 2 } = {}) {
+export async function concernes(entree, fournir, { retries = 2 } = {}) {
+  const provider = typeof fournir === 'function' ? fournir(entree) : fournir
   let res
   try {
     res = await completeJson(provider, messagesUsages(entree), { schema: REPONSE, check: controle(entree), retries })

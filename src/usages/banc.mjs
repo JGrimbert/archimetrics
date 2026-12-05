@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { concernes } from './concernes.mjs'
+import { contexteNecessaire } from './prompt.mjs'
 import { erreursEntree } from './schema.mjs'
 
 export const BANC_SCHEMA = 'archimetrics.usages-concernes-banc/1'
@@ -37,7 +38,7 @@ async function unCas({ nom, entree, attendu }, provider, { retries, now }) {
   const { sortie } = await concernes(entree, provider, { retries })
   const note = noter(attendu, sortie)
   const ligne = {
-    nom, sens: entree.sens, source: entree.source.id, candidats: entree.candidats.length, statut: sortie.statut,
+    nom, sens: entree.sens, source: entree.source.id, candidats: entree.candidats.length, contexte: contexteNecessaire(entree), statut: sortie.statut,
     dureeMs: Math.round(now() - t0), attendues: attendu.attendues.length, exclues: attendu.exclues.length, ...note,
   }
   if (sortie.statut === 'ok') Object.assign(ligne, { essais: sortie.essais, propositions: sortie.propositions })
@@ -50,7 +51,8 @@ const part = (n, d) => (d ? Math.round((n / d) * 100) / 100 : null)
 /**
  * Exécute le banc sur `dir` ; rend `{ code, sortie }` (code 3 si aucune fixture n'a reçu d'avis).
  * @param {string} dir
- * @param {import('../llm/provider.mjs').Provider} provider
+ * @param {import('../llm/provider.mjs').Provider | ((entree: object) => import('../llm/provider.mjs').Provider) & { model: string }} provider
+ *   le fournisseur, ou sa fabrique par entrée (voir concernes)
  * @param {{ retries?: number, now?: () => number }} [o]
  */
 export async function banc(dir, provider, { retries = 2, now = () => performance.now() } = {}) {

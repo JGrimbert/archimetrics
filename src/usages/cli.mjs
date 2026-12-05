@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 import { createProvider } from '../llm/index.mjs'
 import { banc, bancTexte } from './banc.mjs'
 import { concernes, concernesTexte } from './concernes.mjs'
+import { CONTEXTE_MIN, contexteNecessaire } from './prompt.mjs'
 import { erreursEntree } from './schema.mjs'
 
 // Le modèle par défaut de D-007 (celui de `review` et d'`idees-synthese`).
@@ -28,9 +29,13 @@ const USAGE = 'Usage : archimetrics usages-concernes <entree.json | -> [--json] 
 class UsageError extends Error {}
 
 /** Le fournisseur de la sous-commande : Ollama local, sans autorisation distante possible. */
-export function fournisseur(o, { fetch } = {}) {
-  return createProvider({ type: 'ollama', model: o.model, timeoutMs: Number(o.delai) }, { allowRemote: false, fetch })
+export function fournisseur(o, { fetch } = {}, numCtx = CONTEXTE_MIN) {
+  const spec = { type: 'ollama', model: o.model, timeoutMs: Number(o.delai), options: { num_ctx: numCtx } }
+  return createProvider(spec, { allowRemote: false, fetch })
 }
+
+/** La fabrique de fournisseurs : un par entrée, fenêtre de contexte réglée sur la taille du prompt. */
+const fabrique = (o, deps) => Object.assign((entree) => fournisseur(o, deps, contexteNecessaire(entree)), { model: o.model })
 
 function lireOptions(argv) {
   if (argv.includes('--allow-remote')) throw new UsageError('--allow-remote refusé : usages-concernes reste local (AM-22, D-007)')
@@ -68,9 +73,10 @@ export async function runUsagesConcernes(argv, deps = {}) {
     const { values: o, positionals } = lireOptions(argv)
     if (o.banc ? positionals.length : positionals.length !== 1) throw new UsageError(USAGE)
     const entree = o.banc ? null : lireEntreeJson(positionals[0], lireEntree)
-    const provider = fournisseur(o, deps)
+    fournisseur(o, deps) // garde locale vérifiée avant toute lecture du banc
+    const fournir = fabrique(o, deps)
     const retries = Number(o.retries)
-    const { code, sortie } = o.banc ? await banc(o.banc, provider, { retries }) : await concernes(entree, provider, { retries })
+    const { code, sortie } = o.banc ? await banc(o.banc, fournir, { retries }) : await concernes(entree, fournir, { retries })
     const texte = o.banc ? bancTexte : concernesTexte
     print(o.json ? JSON.stringify(sortie, null, 1) : texte(sortie))
     return code

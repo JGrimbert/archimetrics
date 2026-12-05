@@ -34,6 +34,19 @@ export function texteEntree(entree) {
   return lignes.join('\n')
 }
 
+// Ollama tronque sans le dire un prompt plus long que sa fenêtre (4 096 jetons par défaut, mesuré le 2026-12-05) :
+// la fenêtre est réglée d'après la taille du prompt (≈ 3 caractères par jeton en français, + 1 024 pour la réponse et
+// les réessais), par paliers de 4 096 pour limiter les rechargements du modèle.
+export const CONTEXTE_MIN = 4096
+export const CONTEXTE_MAX = 32768
+
+/** La fenêtre de contexte (`num_ctx`) nécessaire pour `entree`. */
+export function contexteNecessaire(entree) {
+  const caracteres = messagesUsages(entree).reduce((s, m) => s + m.content.length, 0)
+  const jetons = Math.ceil(caracteres / 3) + 1024
+  return Math.min(CONTEXTE_MAX, Math.max(CONTEXTE_MIN, Math.ceil(jetons / CONTEXTE_MIN) * CONTEXTE_MIN))
+}
+
 /** Les messages envoyés au modèle pour `entree`. */
 export function messagesUsages(entree) {
   return [

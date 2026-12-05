@@ -315,6 +315,20 @@ voisines parlent du même sujet que le pivot, et un texte fusionné prêt à cor
 (réessai, puis `invalide`) ; Ollama absent ou délai dépassé : `indisponible`. Code 3 dans ces deux cas, jamais de repli
 distant (`--allow-remote` refusé). Avis non bloquant. Détails et banc : [`docs/idees-synthese.md`](docs/idees-synthese.md).
 
+## Liens proposés par le LLM local : `archimetrics usages-concernes`
+
+```
+node bin/archimetrics.mjs usages-concernes entree.json --json        # entrée archiforge.liens-locaux/1 (ou - : entrée standard)
+node bin/archimetrics.mjs usages-concernes --banc test/fixtures/usages/   # banc sur des cas réels d'archi
+```
+
+D'une idée vers ses cas d'usage, d'un cas d'usage vers ses idées et ses lots (D-156 (a), appelé par ArchiForge dans
+AF-133) : le LLM local (Ollama, D-007) rend les candidats concernés, 10 au plus, chacun avec sa raison
+([`archimetrics.usages-concernes/1`](schemas/usages-concernes.md)). Entrée refusée (sens inconnu, sorte hors du sens,
+ref en double, 0 ou plus de 200 candidats, résumé de plus de 300 caractères) : code 2. Ref inventée ou en double dans la
+réponse : réessai, puis `invalide` ; Ollama absent : `indisponible` ; code 3 dans ces deux cas, jamais de repli distant
+(`--allow-remote` refusé). Détails, limites et banc : [`docs/usages-concernes.md`](docs/usages-concernes.md).
+
 ## Limites connues
 
 - Complexité cognitive approchée : ni sauts étiquetés ni récursion ; une fonction imbriquée est mesurée à part.
