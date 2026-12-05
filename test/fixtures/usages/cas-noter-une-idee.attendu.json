@@ -1,0 +1,13 @@
+{
+ "attendues": [
+  "20261201-1500-agent-idees",
+  "20261203-1338-refus-idee-voisine-au-co",
+  "20261203-1029-faux-positifs-des-titres"
+ ],
+ "exclues": [
+  "20261205-1241-qwen-4",
+  "20261205-1250-verification-outils-du-d",
+  "20261204-1041-aiguillage-en-double-de",
+  "20261204-0956-af-120-archiforge-doit-i"
+ ]
+}

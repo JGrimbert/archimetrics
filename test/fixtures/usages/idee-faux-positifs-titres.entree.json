@@ -1,0 +1,35 @@
+{
+ "schema": "archiforge.liens-locaux/1",
+ "sens": "idee",
+ "source": {
+  "id": "20261203-1029-faux-positifs-des-titres",
+  "titre": "Faux positifs des titres courts au voisinage",
+  "texte": "Avec le seuil de 0,6 sur la part des mots du titre, un titre de deux mots (« Agent idées ») a des voisines à 1,0 sans rapport. On pourrait exiger au moins deux mots communs du titre ; mesure à refaire sur idees/."
+ },
+ "candidats": [
+  {
+   "ref": "cas-noter-une-idee",
+   "sorte": "cas",
+   "titre": "L'utilisateur note une idée",
+   "resume": "Depuis la console ou le cockpit, l'utilisateur note une idée, une remarque, un constat ou une question ; archi cherche les voisines pour éviter un doublon ; le LLM local cherche ensuite les cas d'usage concernés."
+  },
+  {
+   "ref": "cas-noter-un-cas",
+   "sorte": "cas",
+   "titre": "L'utilisateur note un use-case",
+   "resume": "L'utilisateur décrit un cas d'usage d'ArchiForge et le lie à un plan ; le LLM local cherche dans les idées vivantes et les lots ouverts ceux qui concernent ce cas."
+  },
+  {
+   "ref": "cas-exporter-facture",
+   "sorte": "cas",
+   "titre": "Le client exporte sa facture en PDF",
+   "resume": "Depuis son espace client, le client télécharge la facture du mois au format PDF, avec le logo et la TVA."
+  },
+  {
+   "ref": "cas-theme-sombre",
+   "sorte": "cas",
+   "titre": "Le lecteur choisit le thème sombre de l'application mobile",
+   "resume": "Dans les réglages de l'application mobile, le lecteur bascule entre thème clair et sombre ; le choix est gardé."
+  }
+ ]
+}

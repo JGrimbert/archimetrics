@@ -1,0 +1,9 @@
+{
+ "attendues": [],
+ "exclues": [
+  "cas-noter-une-idee",
+  "cas-noter-un-cas",
+  "cas-exporter-facture",
+  "cas-theme-sombre"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "attendues": [
+  "AF-130",
+  "AF-133",
+  "20261205-1431-use-cases-noter-une-idee",
+  "20261204-2050-archi-usecase-lier-plan"
+ ],
+ "exclues": [
+  "20261205-1241-qwen-4",
+  "20261205-1250-verification-outils-du-d",
+  "20261204-1041-aiguillage-en-double-de",
+  "20261204-0956-af-120-archiforge-doit-i",
+  "AF-65",
+  "AF-42"
+ ]
+}

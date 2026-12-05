@@ -1,0 +1,155 @@
+{
+ "schema": "archiforge.liens-locaux/1",
+ "sens": "cas",
+ "source": {
+  "id": "cas-noter-un-cas",
+  "titre": "L'utilisateur note un use-case",
+  "texte": "L'utilisateur décrit un cas d'usage (use-case) d'ArchiForge, le lie à un plan ou à des lots, puis le suit et l'enrichit. Effet attendu : le LLM local part à la recherche, dans les idées vivantes et les lots ouverts, de ceux qui concernent ce cas, et propose de les rattacher, chacun avec sa raison."
+ },
+ "candidats": [
+  {
+   "ref": "20261201-1500-agent-idees",
+   "sorte": "idee",
+   "titre": "Agent idées",
+   "resume": "Il faut pouvoir noter les idées depuis la console. Sans nécessairement choisir soi même le titre ou le projet. Ca peut être une idée, une remarque, un constat, une question .. Il faut que le LLM qualifie cette \"idée\" dans un premier échange. Il faut créer un agent spécialisé à c…"
+  },
+  {
+   "ref": "20261203-1029-faux-positifs-des-titres",
+   "sorte": "idee",
+   "titre": "Faux positifs des titres courts au voisinage",
+   "resume": "Avec le seuil de 0,6 sur la part des mots du titre, un titre de deux mots (« Agent idées ») a des voisines à 1,0 sans rapport. On pourrait exiger au moins deux mots communs du titre ; mesure à refaire sur idees/."
+  },
+  {
+   "ref": "20261203-1057-fusion-de-f-37-les-idees",
+   "sorte": "idee",
+   "titre": "Fusion de F-37 : les idées disparaissent du disque de la copie principale",
+   "resume": "Fusionner un commit qui fait git rm --cached idees supprime les fichiers idees/ de la copie de travail qui fusionne ; il faut les sauvegarder avant, ou les restaurer après (git restore --source=ORIG_HEAD --worktree -- idees), puis refaire git rm -r --cached idees pour les idées …"
+  },
+  {
+   "ref": "20261203-1331-suivi-tokens-et-temps",
+   "sorte": "idee",
+   "titre": "Suivi tokens et temps",
+   "resume": "De l'idée jusqu'au lot livré, il faut comptabiliser tous les temps et tokens engagés"
+  },
+  {
+   "ref": "20261203-1338-refus-idee-voisine-au-co",
+   "sorte": "idee",
+   "titre": "Refus idée voisine au cockpit : enchaîner sur rattacher ou noter quand même",
+   "resume": "Au cockpit, « Noter une idée » (geste `idee-noter`, depuis une fiche de lot) appelle `archi idee ajouter <f> --titre <t> --projet <p> --commit` sans option de voisinage (F-35). Quand une voisine dépasse le seuil (0,6), archi refuse (« rien n'est écrit ; --malgre <id,…>, --rattac…"
+  },
+  {
+   "ref": "20261203-1716-bulles-des-sous-agents-d",
+   "sorte": "idee",
+   "titre": "Bulles des sous-agents dans le rang « Agent » de la colonne unique",
+   "resume": "La fiche dit « la bulle du dernier message de l'agent, seule » ; les bulles des sous-agents (AF-89) et les puces de profils (AF-90) ont été gardées sous elle. À confirmer ou à retirer dans une fiche suivante. - `ui/src/composants/lot/ResumeSession.vue:73` En passant l'onglet en …"
+  },
+  {
+   "ref": "20261203-1832-retirer-les-regles-css-a",
+   "sorte": "idee",
+   "titre": "Retirer les règles CSS .af-cadre__sous-taches devenues inutilisées",
+   "resume": "Le tableau « Sous-tâches » de PageCadre.vue est remplacé par la liste « Étapes du plan » ; les règles .af-cadre__sous-taches de style.css ne servent plus. - `ui/src/style.css#af-cadre__sous-taches` En remplaçant le tableau par la liste des étapes (AF-106), j'ai laissé les ancien…"
+  },
+  {
+   "ref": "20261204-0956-af-120-archiforge-doit-i",
+   "sorte": "idee",
+   "titre": "AF-120 : ArchiForge doit ignorer runs/*.suites.json dans sa lecture des journaux",
+   "resume": "C:/jgr/archiforge/src/sources/archi.js:206 liste tous les runs/*.json et les passe à lireJournal ; les nouveaux fichiers runs/<run>.suites.json (F-46) y seront lus comme des journaux et produiront des erreurs au cockpit. À filtrer dans AF-120, comme archi le fait désormais dans …"
+  },
+  {
+   "ref": "20261204-1041-aiguillage-en-double-de",
+   "sorte": "idee",
+   "titre": "Aiguillage en double de « lot cadre » dans archi.mjs",
+   "resume": "Deux branches `cmd === 'lot' && argv[0] === 'cadre'` se suivent (verifier-lots.mjs puis lot.mjs) ; la seconde est inatteignable. Les lignes d'aide `archi lot cadre` sont aussi en double. - `scripts/archi.mjs:105` - `scripts/archi.mjs:18` En ajoutant l'aide d'archi decision, j'ai…"
+  },
+  {
+   "ref": "20261204-1201-argument-de-vente-cout-e",
+   "sorte": "idee",
+   "titre": "Argument de vente : coût en jetons du pilotage autonome par ArchiForge",
+   "resume": "Pilotage par ArchiForge (outils déterministes, sessions CLI à ~30 k de socle) contre pilotage par un agent dans l'application de bureau (~70 k de socle, ~25 % du coût du pilotage d'après la rétro n° 3). À chiffrer proprement avec archi conso --comparer (F-49) avant de s'en servi…"
+  },
+  {
+   "ref": "20261204-2050-archi-usecase-lier-plan",
+   "sorte": "idee",
+   "titre": "archi usecase lier --plan refuse un plan de donnees/plans/",
+   "resume": "estPlan n'admet que lots/<ref>.md de type cadre ; le geste composé « Accepter et rattacher » d'AF-114 lance archi usecase lier <UC> --plan <projet>-<id>, qui sera refusé (référence inconnue pour plans). - `src/cockpit/usages.js#planAccepterRattacher` En construisant le geste com…"
+  },
+  {
+   "ref": "20261205-1241-qwen-4",
+   "sorte": "idee",
+   "titre": "Qwen 4",
+   "resume": "Je souhaite accélérer la mise en œuvre d'ArchiForge en exploitant les dernières évolutions des modèles LLM, notamment Qwen4 d'Alibaba. ArchiForge doit progressivement devenir un environnement intelligent de développement et de pilotage de projets logiciels, capable de mobiliser …"
+  },
+  {
+   "ref": "20261205-1250-verification-outils-du-d",
+   "sorte": "idee",
+   "titre": "Vérification : outils du dépôt absents du bac, typecheck ko selon le PATH",
+   "resume": "**Constat (2026-12-05, AF-114).** Lancé hors du cockpit, `archi verify AF-114` a rendu ko : `npm run typecheck` a échoué dans le bac `archiforge-bacs/AF-114-…` avec « Cannot find module …\\AppData\\Roaming\\npm\\node_modules\\typescript\\bin\\tsc ». Le bac n'a pas de `node_modules` : `…"
+  },
+  {
+   "ref": "20261205-1427-regrouper-les-idees-en-p",
+   "sorte": "idee",
+   "titre": "Regrouper les idées en plans par un LLM local (doublons, voisines)",
+   "resume": "Créer une fonctionnalité pour les idées qui lance un LLM local pour regrouper les idées en plan (traite les doublons et fusionne les voisines)... + il faut utiliser les outils de archiforge (grappes, etc), ou en créer (scripts) pour satisfaire ce genre de besoin."
+  },
+  {
+   "ref": "20261205-1431-use-cases-noter-une-idee",
+   "sorte": "idee",
+   "titre": "Use-cases « noter une idée » et « noter un use-case », recherche des lots liés par LLM local",
+   "resume": "À lancer comme nouveau plan dès que le plan archi-issue-3 est terminé. Créer les use-cases « l'utilisateur note une idée » et « l'utilisateur note un use-case », puis suivre et enrichir ces use-cases. Dans « l'utilisateur note un use-case », spécifier un effet attendu : le LLM l…"
+  },
+  {
+   "ref": "20261205-1450-preparer-un-plan-voisine",
+   "sorte": "idee",
+   "titre": "Préparer un plan : voisines hors sujet, identifier d'abord les modules concernés par chaque idée",
+   "resume": "Les propositions automatiques de « préparer un plan » (idée active et ses voisines) sont hors sujet. Cas du 2026-12-05 : pour l'idée 20261205-1431-use-cases-noter-une-idee, les voisines proposées (Qwen 4, typecheck du bac, aiguillage de « lot cadre », runs/*.suites.json, fusion …"
+  },
+  {
+   "ref": "20261205-1529-idee-notee-affichee-deux",
+   "sorte": "idee",
+   "titre": "« Idée notée » affichée deux fois après « Noter » d'une proposition avec voisines",
+   "resume": "Après idee-noter-brouillon écrit d'office avec --malgre, la console montre la ligne « Idée notée : <id> » de la saisie (AF-78) et l'encadré « Idée notée <id> » des voisines signalées. - `ui/src/composants/OngletConsole.vue:186` En montant VoisinesSignalees.vue sous la saisie, j'…"
+  },
+  {
+   "ref": "AF-130",
+   "sorte": "lot",
+   "titre": "Noter une idée et noter un cas d'usage, avec la recherche des liens par le LLM local, sur des voisines fondées sur les modules du code",
+   "resume": "**Écrire les cas « l'utilisateur note une idée » et « l'utilisateur note un use-case », puis les servir. Noter une idée ne bloque plus sur une voisine. Les idées proches se calculent d'après les modules du code et non d'après des mots isolés. À chaque notation, le LLM local prop…"
+  },
+  {
+   "ref": "AF-133",
+   "sorte": "lot",
+   "titre": "Recherche par LLM local, d'une idée notée vers ses cas d'usage et d'un cas noté vers ses idées et ses lots — avis non bloquant, propositions de `usecase-lier`, repli sur l'impact déterministe",
+   "resume": "**C'est l'effet attendu des deux cas du cadre. À la notation d'une idée, le LLM local cherche les cas d'usage concernés. À la notation d'un cas, il cherche les idées et les lots concernés. Chaque proposition vient avec sa raison et se rattache par un `usecase-lier` confirmé.** -…"
+  },
+  {
+   "ref": "AF-134",
+   "sorte": "lot",
+   "titre": "Regrouper les idées en plans — depuis une grappe (AF-117), dossier d'archi, avis local (idees-synthese) et modules communs (AF-132) cochent les idées de « Préparer le plan » ; doublons renvoyés vers «",
+   "resume": "**Depuis une grappe d'idées, proposer un plan. Les membres sont cochés d'après l'avis local et les modules communs. Les doublons probables sont envoyés vers « Rassembler » plutôt que dans le plan. Il n'y a ni nouvelle commande ni nouveau modèle : les outils existants suffisent.*…"
+  },
+  {
+   "ref": "AF-124",
+   "sorte": "lot",
+   "titre": "Cockpit — entités composables à plusieurs niveaux de vue et modales ; trancher depuis la page d'un plan la décision qui le bloque (D-152 à D-155)",
+   "resume": "**Depuis la page d'un plan, voir la décision qui le bloque, l'ouvrir en modale, la trancher d'un clic, relancer le plan.** Cas qui motive le plan (2026-12-04) : le plan `archi-issue-3` s'est arrêté sur « aucune étape prête (dépendances non satisfaites) ». La cause, D-139 encore …"
+  },
+  {
+   "ref": "AF-65",
+   "sorte": "lot",
+   "titre": "« Ouvrir la PR » d'un lot à valider : push de lot/<id> seule et PR lot/<id> → main, fusion locale inchangée (D-100 (a))",
+   "resume": "**Sur un lot `à valider`, le geste « Ouvrir la PR » pousse la seule branche `lot/<id>` et ouvre la PR `lot/<id>` → `main` sur le dépôt du lot, avec un corps tiré de la fiche ; « Livrer » ne change pas, et son push fait passer la PR à « merged ».** D-100 (a), validée le 2026-12-0…"
+  },
+  {
+   "ref": "AF-42",
+   "sorte": "lot",
+   "titre": "cockpit, périmètre choisi dans l'arborescence du dépôt",
+   "resume": "**Dans la page d'une idée, le périmètre se choisit en cochant un arbre des fichiers du projet.** Idée [périmètre choisi dans l'arborescence](../idees/20261130-1059-perimetre-choisi-dans-l.md) : « comment puis-je déterminer plus aisément moi-même un périmètre qu'en tapant des lie…"
+  },
+  {
+   "ref": "F-48",
+   "sorte": "lot",
+   "titre": "Économie de jetons, deuxième passe — appliquer ce que la rétrospective n° 3 a relevé (D-146 à D-151)",
+   "resume": "**Faire baisser le coût des sessions de lot, qui n'a pas bougé depuis la première passe, et finir d'appliquer les décisions validées restées sans effet.** Source : [rétrospective n° 3](../retrospectives/2026-12-04-retrospective.md) (pilotage −19 % par tour ; lots inchangés ; D-1…"
+  }
+ ]
+}

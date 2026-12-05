@@ -1,0 +1,611 @@
+{
+ "schema": "archiforge.liens-locaux/1",
+ "sens": "cas",
+ "source": {
+  "id": "cas-noter-une-idee",
+  "titre": "L'utilisateur note une idée",
+  "texte": "Depuis la console ou le cockpit, l'utilisateur note une idée (idée, remarque, constat, question) sans forcément choisir le titre ni le projet ; un agent la qualifie dans un premier échange. Archi cherche les idées voisines pour éviter les doublons : en cas de voisine, l'utilisateur doit pouvoir rattacher ou noter quand même, et le voisinage ne doit pas reposer sur des mots isolés. Effet attendu : le LLM local cherche les cas d'usage concernés."
+ },
+ "candidats": [
+  {
+   "ref": "20261127-1133-cloture-pointeur-de-road",
+   "sorte": "idee",
+   "titre": "Clôture : pointeur de roadmap hors du tableau de priorité",
+   "resume": "Défaut vu le 2026-11-27 en écrivant AF-22 : `archi run clore F-22` a inséré la ligne « - **Clôture** : F-22 … » sous la première ligne de la roadmap qui cite F-22, c'est-à-dire dans le tableau `archi:priorite` (rang 1). Le tableau était alors mal formé et `archi prochaines` écho…"
+  },
+  {
+   "ref": "20261127-1556-console-globale-enchaine",
+   "sorte": "idee",
+   "titre": "Console globale : enchaîner la session lancée par un clic à la sortie du clic",
+   "resume": "Défaut vu par l'auteur le 2026-11-27 en lançant AF-24 depuis le cockpit (« Accord et lancement », clic `20261127-145027-a5a03d4`) : l'onglet console global ne montre que la sortie du clic (« ── lot-accorder », la ligne d'accord, « commit afec661 », « ── avancer »), puis plus rie…"
+  },
+  {
+   "ref": "20261127-1804-cockpit-perime-apres-la",
+   "sorte": "idee",
+   "titre": "Cockpit périmé après la livraison d'un lot d'ArchiForge : rebuild et redémarrage",
+   "resume": "Défaut vu par l'auteur le 2026-11-27 : « AF-24 est terminé et livré, mais il est resté dans ArchiForge » ; le cockpit en marche ne montre pas ce qu'AF-24 a livré. - [CONSTAT `git -C C:/jgr/archiforge reflog main`] `lot/AF-24` a été fusionné dans `main` à 18:02 (fast-forward, `ce…"
+  },
+  {
+   "ref": "20261127-1842-quota-de-l-agent-atteint",
+   "sorte": "idee",
+   "titre": "Quota de l'agent atteint : le classer, ne pas relancer, afficher la reprise",
+   "resume": "Défaut vu le 2026-11-27 sur AF-24b : la session de l'agent s'est arrêtée, et l'auteur l'a vécue comme « une interruption de session ». - [CONSTAT `C:/jgr/archiforge/.archiforge/lancements/AF-24b-20261127-173755.json`] code 1 après 75 s, `resume` « You've hit your weekly limit · …"
+  },
+  {
+   "ref": "20261127-2054-lot-valide-deja-fusionne",
+   "sorte": "idee",
+   "titre": "Lot validé déjà fusionné : boutons fusionner, pousser, livrer en trop",
+   "resume": "Un lot `validé` déjà fusionné dans `main` garde ses boutons « fusionner », « pousser » et « livrer » au cockpit. Le défaut a été constaté le 2026-11-27, après la fusion d'AF-24b, et transmis par la session de correctif d'AF-24b. - [CONSTAT `C:/jgr/archiforge/src/cockpit/etat.js:…"
+  },
+  {
+   "ref": "20261129-2152-use-cases",
+   "sorte": "idee",
+   "titre": "use cases",
+   "resume": "On va encore reprendre archi. J'ai posté des issues sur github, j'aimerais développer [use-cases] ... https://github.com/JGrimbert/Archi/issues/3 Avant ça, il faudrait que archi possède une routine basée sur le suivi de issues ... Ici par exemple, on mettrait https://github.com/…"
+  },
+  {
+   "ref": "20261129-2249-console-dans-la-fiche",
+   "sorte": "idee",
+   "titre": "console dans la fiche",
+   "resume": "Dans la page d'un lot, dans session, il faut mettre la sortie de la console en balises, qui est actuellement affichée dans la console globale."
+  },
+  {
+   "ref": "20261129-2322-relancer-sans-prompt-a-c",
+   "sorte": "idee",
+   "titre": "Relancer sans prompt à copier",
+   "resume": "Le cockpit ne doit jamais demander à l'auteur de copier un « prompt de session » (relais) pour reprendre un lot. Quand un lot est bloqué, un mécanisme relance lui-même la suite, après le geste de l'auteur s'il en faut un. Constat sur AF-26, le 2026-11-29 : - [CONSTAT `C:/jgr/arc…"
+  },
+  {
+   "ref": "20261129-2331-listes-rail-des-modules",
+   "sorte": "idee",
+   "titre": "listes rail des modules",
+   "resume": "Les listes .af-module de la colonne de gauche devraient uniquement présenter le button actif du rail des modules ..."
+  },
+  {
+   "ref": "20261130-0849-retro-af-26-et-chemins-d",
+   "sorte": "idee",
+   "titre": "Rétro AF-26 et chemins de résolution",
+   "resume": "Faire une rétrospective d'AF-26 : ce qui n'est pas passé dans le lot, et pourquoi il a fallu une session de chat pour le débloquer. En tirer une règle : quand un lot bloque, le cockpit propose lui-même les chemins de résolution possibles, au lieu d'un prompt de relais à copier. …"
+  },
+  {
+   "ref": "20261130-0906-perimetre-propose-depuis",
+   "sorte": "idee",
+   "titre": "Périmètre proposé depuis l'idée",
+   "resume": "Pré-remplir le champ « Périmètre » de « Lancer maintenant » (console des idées) avec une proposition calculée depuis le texte de l'idée, que l'auteur corrige avant de lancer. Aujourd'hui, le champ est vide et `src/**, test/**` n'y est qu'un exemple affiché [CONSTAT `C:/jgr/archi…"
+  },
+  {
+   "ref": "20261130-1004-rejuger-et-livrer-en-un",
+   "sorte": "idee",
+   "titre": "Rejuger et livrer en un geste",
+   "resume": "Un lot validé dont la série n'est plus à jour se livre en un seul clic : un geste composé « Rejuger et livrer » enchaîne « Produire la série », « Juger la péremption » puis « Livrer ». « Avancer » ne clôt plus un lot dont la branche a bougé depuis la série. Cas vus deux fois le …"
+  },
+  {
+   "ref": "20261130-1009-lot-livre-quitter-la-sel",
+   "sorte": "idee",
+   "titre": "Lot livré : quitter la sélection",
+   "resume": "Un lot qui vient d'être livré ne reste pas épinglé dans la colonne. Après la livraison, l'auteur croit que le lot « persiste » (AF-26 et AF-27, 2026-11-30), alors qu'il est `valide`, sans demande, et seulement gardé parce qu'il est l'élément choisi. - [CONSTAT `C:/jgr/archiforge…"
+  },
+  {
+   "ref": "20261130-1059-perimetre-choisi-dans-l",
+   "sorte": "idee",
+   "titre": "Périmètre choisi dans l'arborescence",
+   "resume": "Choisir le périmètre d'un lot dans une arborescence graphique du dépôt, et non en tapant des chemins. Dans « Lancer maintenant » (console des idées), et partout où le cockpit demande un périmètre, l'auteur voit l'arbre des dossiers et fichiers du projet et coche ce qui entre dan…"
+  },
+  {
+   "ref": "20261130-1207-attentes-du-cockpit-visi",
+   "sorte": "idee",
+   "titre": "Attentes du cockpit visibles et courtes",
+   "resume": "Le cockpit change sans rien signaler, et l'auteur ne comprend pas ce qui se passe : la fiche AF-33 a mis du temps à apparaître, sans état d'attente nulle part. Cause principale : l'état se calcule en 35 s, dont 97 % en appels `git` répétés lot par lot. Inventaire des huit moment…"
+  },
+  {
+   "ref": "20261130-1448-parcours-du-lot-en-plan",
+   "sorte": "idee",
+   "titre": "Parcours du lot en plan de métro",
+   "resume": "Un module « Parcours » dans la page du lot, dessiné comme un plan de métro parisien : une ligne verticale aubergine, des stations nommées en biais à 45°, qui montrent les étapes à franchir avant ce lot. Exemple de l'auteur (2026-11-30) : pour lancer AF-47, il faut d'abord AF-41,…"
+  },
+  {
+   "ref": "20261130-1503-le-plan-de-metro-structu",
+   "sorte": "idee",
+   "titre": "Le plan de métro structure l'écran",
+   "resume": "Le plan de métro structure l'écran du cockpit. Chaque fiche est une station de la ligne ; la fiche ouverte est sa station en vue étendue. Proposition de l'auteur, le 2026-11-30, après les fiches AF-48 (en-tête du lot en aubergine) et AF-49 (module « Parcours » en plan de métro) …"
+  },
+  {
+   "ref": "20261130-1840-diff-des-commits-du-lot",
+   "sorte": "idee",
+   "titre": "Diff des commits du lot dans sa page",
+   "resume": "« On prévoit aussi de garder une trace de tous les fichiers affectés, et on voudrait à terme pouvoir afficher le diff du/des commits du lot. » (l'auteur, 2026-11-30, à propos de l'écran du lot ; la trace des fichiers d'une session est dans AF-51)"
+  },
+  {
+   "ref": "20261201-1248-amelioration-de-la-vue-s",
+   "sorte": "idee",
+   "titre": "amélioration de la vue session",
+   "resume": "Sans over sur le colone, ne montre jamais que le dernier Outil en date. Quand over dessus, tu mets la dernière active en tête et les autres liées à la dernière row d'activité ... ça ne doit pas bouger l'interface en hauteur. La colonne agent et la colone outil on chacun leur pro…"
+  },
+  {
+   "ref": "20261201-1359-amelioration-mesures",
+   "sorte": "idee",
+   "titre": "amélioration Mesures",
+   "resume": "fiche \"Mesures\" dans un lot: liste des violations ajoutées pas assez explicite; pas actionnable. Il faut plus de détail et un levier pour engager un commit de réparation."
+  },
+  {
+   "ref": "20261201-1500-agent-idees",
+   "sorte": "idee",
+   "titre": "Agent idées",
+   "resume": "Il faut pouvoir noter les idées depuis la console. Sans nécessairement choisir soi même le titre ou le projet. Ca peut être une idée, une remarque, un constat, une question .. Il faut que le LLM qualifie cette \"idée\" dans un premier échange. Il faut créer un agent spécialisé à c…"
+  },
+  {
+   "ref": "20261201-1521-gestes-de-la-page-issue",
+   "sorte": "idee",
+   "titre": "gestes de la page issue",
+   "resume": "Les gestes dans une issue doivent rejoindre le panneau avec titre de la colonne de gauche.. Comme c'est présenté actuellement dans les actions des lots."
+  },
+  {
+   "ref": "20261201-1529-de-idees-a-plan",
+   "sorte": "idee",
+   "titre": "de idées à plan",
+   "resume": "On a des idées, des fiches, des issues .. il y a aussi les plans .. Je me dis qu'un plan pourrait rassembler différentes idées, pour préparer une fiche/lot avec ou sans sa issue. Le panel \"idées\" pourrait avoir un bouton \"préparer un plan\", qui lancerait un agent créateur de pla…"
+  },
+  {
+   "ref": "20261201-1559-presenter-evolution-ui",
+   "sorte": "idee",
+   "titre": "Présenter évolution UI",
+   "resume": "Il faut aider à la validation d'une fiche en fournissant des screenshots des zones concernées dans l'interface"
+  },
+  {
+   "ref": "20261202-1756-violation-resorbee-basel",
+   "sorte": "idee",
+   "titre": "Violation résorbée : baseline à réécrire, pas un échec d'environnement",
+   "resume": "Une violation résorbée bloque un lot sain, classé « environnement ». Cas réel : AF-93, 2026-12-02. Tests 728/728, critères 9/9, 0 violation ajoutée, 1 résorbée (`src/sources/registre.js#forEach(…)`, cyclomatic). `archimetrics check` sort en code 1, parce qu'en `strictBaseline` u…"
+  },
+  {
+   "ref": "20261202-1804-enchainer-les-etats-bloq",
+   "sorte": "idee",
+   "titre": "Enchainer les états bloqués",
+   "resume": "Chaque fois qu'un ticket archiforge est bloqué, il faut proposer un moyen de résolution simple (un bouton). Etudier les blocages et les moyens de les débloquer."
+  },
+  {
+   "ref": "20261202-2259-exports-morts-ajoutes-pa",
+   "sorte": "idee",
+   "titre": "Exports morts ajoutés par AF-95",
+   "resume": "archimetrics diff signale deadExports +2 (DELAI_EXTENSION_MS de src/cockpit/livrer.js, ETATS_EXTENSION de src/moteur/avancer.js) : à rendre locaux ou à utiliser dans un test."
+  },
+  {
+   "ref": "20261202-2259-extension-pendant-l-exec",
+   "sorte": "idee",
+   "titre": "Extension pendant l'exécution de la session (lancer/corriger)",
+   "resume": "Le contrôle du périmètre après lancer, repondre et corriger (ecarts de src/moteur/production.js) nomme encore les fichiers hors périmètre comme écarts du compte rendu ; l'extension automatique n'a lieu qu'au pas suivant d'avancer. À voir si le compte rendu doit les présenter com…"
+  },
+  {
+   "ref": "20261202-2321-aligner-les-conditions-d",
+   "sorte": "idee",
+   "titre": "Aligner les conditions d'affichage et d'exécution des gestes de lot",
+   "resume": "repondre, avancer, corriger, fiche-accorder (fiche déjà accordée) et valider-livrer ont une condition d'affichage (blocageDuGeste, src/cockpit/disposition.js) sans équivalent dans leur plan (src/cockpit/gestes.js) : un POST direct n'est refusé que par le plan. AF-94 interdisait …"
+  },
+  {
+   "ref": "20261202-2321-lien-debloque-par-vers-l",
+   "sorte": "idee",
+   "titre": "Lien « débloqué par » vers le geste principal",
+   "resume": "Dans GroupesGestes.vue, le lien vers le geste qui débloque fait défiler jusqu'à sa ligne dans « Autres gestes » ; s'il est le geste principal de la page, rien ne défile."
+  },
+  {
+   "ref": "20261203-0001-app-d-archiforge-non-con",
+   "sorte": "idee",
+   "titre": "App d'ArchiForge non configurée : découverte seulement au clic",
+   "resume": "Constat (2026-12-02, issue JGrimbert/archimetrics#2) : `importer` et « Écrire la fiche » s'arrêtent au premier pas sur « App GitHub d'ArchiForge non configurée » (ARCHIFORGE_APP_ID, ARCHIFORGE_PRIVATE_KEY_PATH absents de `process.env`, `src/cli.js:277`). Depuis AF-58 (D-097 (b))…"
+  },
+  {
+   "ref": "20261203-0001-fiche-cadre-sans-geste-l",
+   "sorte": "idee",
+   "titre": "Fiche-cadre sans geste : l'auteur cherche le cadre pour lancer",
+   "resume": "Constat (2026-12-02) : AM-10 (cadre) est bien dans `/api/etat` (« étape cadre », aucun geste), AM-11 (son enfant) porte `accorder-lancer`. L'auteur a cherché AM-10 pour lancer le chantier et n'a rien trouvé à cliquer : rien ne dit qu'un cadre se lance par ses enfants, ni lequel …"
+  },
+  {
+   "ref": "20261203-0001-issue-absente-de-l-insta",
+   "sorte": "idee",
+   "titre": "Issue absente de l'instantané : aucune entrée au cockpit",
+   "resume": "Constat (2026-12-02) : l'issue JGrimbert/archimetrics#2 n'apparaissait nulle part au cockpit, faute d'instantané `.archiforge/issues/JGrimbert-archimetrics.json` ; aucun moyen d'y désigner une issue par sa référence. Contournement : fiches AM-10 et AM-11 rédigées à la main dans …"
+  },
+  {
+   "ref": "20261203-0001-sous-issues-importees-se",
+   "sorte": "idee",
+   "titre": "Sous-issues importées seulement pour l'issue prioritaire",
+   "resume": "Constat (2026-12-02) : `importer --depot` ne lit les sous-issues que si le dépôt importé est celui de `donnees/priorite.json` (docs/cockpit.md:342-347). Pour écrire une fiche-cadre depuis JGrimbert/archimetrics#2, il fallait d'abord changer la priorité (fichier versionné d'Archi…"
+  },
+  {
+   "ref": "20261203-0007-am-10-et-am-11-absents-d",
+   "sorte": "idee",
+   "titre": "AM-10 et AM-11 absents de la roadmap, des prochaines actions et de status.json",
+   "resume": "status.json pointe aussi ArchiMetrics sur edb6b7d au lieu de 086e7be ; ARCHI_PROJECT_REGISTRY.md date du 2026-11-23."
+  },
+  {
+   "ref": "20261203-0007-am-5-annonce-sans-fiche",
+   "sorte": "idee",
+   "titre": "AM-5 annoncé sans fiche",
+   "resume": "ARCHI_ROADMAP.md:16 affiche « AM-5 ▶ » mais lots/AM-5.md n'existe pas ; le champ discovery de D-021 n'est pas codé."
+  },
+  {
+   "ref": "20261203-0007-bac-sans-node-modules-no",
+   "sorte": "idee",
+   "titre": "Bac sans node_modules : node --test échoue dans le worktree",
+   "resume": "Le worktree n'a pas de node_modules (typescript introuvable). Les tests ont dû tourner sur un clone temporaire relié aux node_modules du dépôt principal. ArchiForge pourrait relier ou installer les dépendances à la création du bac."
+  },
+  {
+   "ref": "20261203-0007-contenu-des-documents-no",
+   "sorte": "idee",
+   "titre": "Contenu des documents non traité comme donnée dans le prompt de session",
+   "resume": "L'agent tourne avec --dangerously-skip-permissions (archiforge:src/sources/agent.js:18) et aucun garde-fou n'encadre les extraits injectés ; à traiter avant que le moteur documentaire alimente le prompt."
+  },
+  {
+   "ref": "20261203-0007-decision-transverse-dr-1",
+   "sorte": "idee",
+   "titre": "Décision transverse DR-1 d'ArchiRouteur non reportée dans archi",
+   "resume": "ARCHIROUTEUR_DECISIONS.md:21-22 demande son report dans ARCHI_DECISIONS.md ; aucune occurrence."
+  },
+  {
+   "ref": "20261203-0007-mettre-state-md-d-archim",
+   "sorte": "idee",
+   "titre": "Mettre state.md d'ArchiMetrics à jour pour AM-8 et AM-9",
+   "resume": "state.md:38 dit AM-8 « ni poussé ni fusionné : à valider » alors qu'archi le donne validé et que main le contient ; AM-9 (validé, sur main) n'y figure pas."
+  },
+  {
+   "ref": "20261203-0034-bacs-d-archimetrics-sans",
+   "sorte": "idee",
+   "titre": "Bacs d'ArchiMetrics sans node_modules",
+   "resume": "node --test est rouge dans chaque bac neuf d'ArchiMetrics (AM-11, AM-12) faute de dépendances installées. Une règle permanente (npm ci autorisé, ou lien vers les node_modules du dépôt) éviterait l'arbitrage à chaque lot."
+  },
+  {
+   "ref": "20261203-0034-cout-en-dollars-par-lanc",
+   "sorte": "idee",
+   "titre": "Coût en dollars par lancement probablement cumulé",
+   "resume": "Les trois lancements d'AM-11 donnent 2,25, 2,45 et 2,59 $, des valeurs croissantes alors que les jetons de chaque lancement sont faibles : la valeur semble cumulée sur la session reprise. À vérifier dans mesuresDeSession."
+  },
+  {
+   "ref": "20261203-0034-le-budget-de-contexte-n",
+   "sorte": "idee",
+   "titre": "Le budget de contexte n'est pas tenu quand les cibles le dépassent seules",
+   "resume": "Pour AF-94, les 7 cibles font 24,7 k jetons pour un budget de 12 k : contexte retire tous les voisins, dont gestes.js qui est critique, sans pouvoir couper les cibles (tenu: false), puis ArchiForge tronque le JSON à 60 000 caractères. Le JSON joint coûte aussi 11 à 41 % de plus …"
+  },
+  {
+   "ref": "20261203-0034-le-paquet-archimetrics-c",
+   "sorte": "idee",
+   "titre": "Le paquet archimetrics contexte n'est jamais joint au prompt des lots",
+   "resume": "ArchiForge (src/sources/contexte.js, ciblesDuPerimetre) passe toutes les entrées sans joker du périmètre, dont les .md (docs/<id>-criteres.md y est toujours), et archimetrics contexte refuse toute cible non-code (code 2). Résultat : contexte.statut = echec dans les lancements d'…"
+  },
+  {
+   "ref": "20261203-0034-les-sous-agents-echappen",
+   "sorte": "idee",
+   "titre": "Les sous-agents échappent aux runs et à archi conso",
+   "resume": "archi conso ne lit que les .jsonl du premier niveau (scripts/conso.mjs:7) et le run reprend les mêmes chiffres. Les transcriptions subagents/agent-*.jsonl d'AM-11 (environ 2,1 M jetons d'entrée et de cache, 57 k en sortie) ne sont comptées nulle part."
+  },
+  {
+   "ref": "20261203-0034-npm-run-controle-af-83-a",
+   "sorte": "idee",
+   "titre": "npm run controle (AF-83) absent d'ArchiMetrics",
+   "resume": "Les consignes de session demandent npm run controle, mais le package.json d'ArchiMetrics ne définit que test et self."
+  },
+  {
+   "ref": "20261203-0045-normaliser-les-fins-de-l",
+   "sorte": "idee",
+   "titre": "Normaliser les fins de ligne avant hachage (lot inventaire #7)",
+   "resume": "Git convertit LF en CRLF dans ce bac ; sans normalisation, deux postes produiraient des empreintes différentes pour le même document."
+  },
+  {
+   "ref": "20261203-0045-publier-les-contrats-arc",
+   "sorte": "idee",
+   "titre": "Publier les contrats archi.doc en JSON Schema",
+   "resume": "Pour les consommateurs non JavaScript ; le validateur de src/schema.mjs ne couvre pas les contraintes croisées (estimé contre réel, commit ou version)."
+  },
+  {
+   "ref": "20261203-0055-dossier-des-releves-fixe",
+   "sorte": "idee",
+   "titre": "Dossier des relevés fixe dans l'inventaire",
+   "resume": "Le producteur archimetrics lit toujours .archimetrics/, même si --out ou la configuration en a choisi un autre ; il pourrait lire archimetrics.config.json."
+  },
+  {
+   "ref": "20261203-0055-garder-a-verifier-jusqu",
+   "sorte": "idee",
+   "titre": "Garder « à vérifier » jusqu'à une confirmation explicite",
+   "resume": "La V1 compare au passage précédent : un fichier modifié redevient « confirmé » au passage suivant. Une empreinte de référence qui ne change qu'à la confirmation (par exemple archimetrics inventaire --confirmer) rendrait la péremption durable ; c'est une décision à prendre, hors …"
+  },
+  {
+   "ref": "20261203-0113-calibrer-les-poids-du-cl",
+   "sorte": "idee",
+   "titre": "Calibrer les poids du classement sur un corpus de requêtes",
+   "resume": "Les poids (3 / 2 / 1,5 / 1 / 4 / 2) sont fixés à la main. Un petit jeu de requêtes avec les passages attendus permettrait de les mesurer et de les ajuster, par exemple avant ou pendant AM-16."
+  },
+  {
+   "ref": "20261203-0113-champ-duplicates-des-res",
+   "sorte": "idee",
+   "titre": "Champ duplicates des résultats de recherche à faire entrer dans le contrat",
+   "resume": "AM-15 publie les doublons fusionnés dans un champ `duplicates` en plus, accepté par le contrat archi.doc.search-result/1. Décider s'il entre dans une version /2 ou s'il reste une extension."
+  },
+  {
+   "ref": "20261203-0113-lignes-d-une-decision-re",
+   "sorte": "idee",
+   "titre": "Lignes d'une décision relatives à sa section du registre",
+   "resume": "L'artefact d'une décision est sa section de ARCHI_DECISIONS.md : les lignes d'un passage sont comptées dans la section, pas dans le fichier. Pour pointer le fichier, il faudrait garder la ligne de début de la section dans l'inventaire."
+  },
+  {
+   "ref": "20261203-0346-remplissage-du-budget-au",
+   "sorte": "idee",
+   "titre": "Remplissage du budget au-delà du premier passage qui ne tient pas",
+   "resume": "Le paquet remplit strictement par rang : un gros passage bien classé qui ne tient pas arrête le remplissage, et des passages plus courts moins bien classés restent exclus pour budget. Avec --budget 300 sur ArchiMetrics, aucun résultat n'entre. Une variante qui saute les passages…"
+  },
+  {
+   "ref": "20261203-0346-seuil-score-rang-maximal",
+   "sorte": "idee",
+   "titre": "Seuil score : rang maximal plutôt que score relatif",
+   "resume": "Le motif score exclut les résultats classés au-delà de --max (20). Un seuil relatif au meilleur score pourrait mieux écarter le bruit ; à calibrer sur un corpus de requêtes, avec les poids d'AM-15."
+  },
+  {
+   "ref": "20261203-0348-remplissage-du-budget-au",
+   "sorte": "idee",
+   "titre": "Remplissage du budget au-delà du premier passage qui ne tient pas",
+   "resume": "Le paquet remplit strictement par rang : un gros passage bien classé qui ne tient pas arrête le remplissage. Une variante qui saute les passages trop gros et continue serait plus utile pour les petits budgets ; à trancher par l'auteur."
+  },
+  {
+   "ref": "20261203-0404-archimetrics-contexte-ne",
+   "sorte": "idee",
+   "titre": "archimetrics contexte ne coupe pas ses cibles au budget",
+   "resume": "A′ garde les cibles entières et ne retire que les voisins : 27 598 jetons pour AF-94 avec un budget de 4 000. Couper les cibles au budget (lié à AF-96)."
+  },
+  {
+   "ref": "20261203-0404-inventaire-documentaire",
+   "sorte": "idee",
+   "titre": "Inventaire documentaire : passages de code et dépôts liés",
+   "resume": "13 des 17 manques du paquet B viennent de l'inventaire (code, ArchiForge, issues). Proposition : passages de code (en-têtes, signatures, fichier:lignes cités par la fiche) et lecture des dépôts liés ; puis refaire la mesure AM-17."
+  },
+  {
+   "ref": "20261203-0404-requete-du-paquet-enrich",
+   "sorte": "idee",
+   "titre": "Requête du paquet enrichie et références de la fiche incluses d'office",
+   "resume": "Le champ chantier: seul est pauvre (AM-8 : « evolution »). Proposition : requête = chantier + objectif + chemins du périmètre ; références citées par la fiche (AM-x, D-xxx, #n) incluses d'office ; bonus au project_id du lot (AM-9 : 47 % du paquet pris par les fiches d'autres pro…"
+  },
+  {
+   "ref": "20261203-0744-le-code-pese-68-a-85-des",
+   "sorte": "idee",
+   "titre": "Le code pèse 68 à 85 % des passages",
+   "resume": "Avec git.code, le code fournit 993 passages sur 1 169 pour ArchiMetrics seul et 4 466 sur 6 529 avec archi et ArchiForge ; chercher passe d'environ 0,25 s à 1,9 s. À prendre en compte à l'étape 2 de D-129 (bonus de projet, remplissage) et à la remesure."
+  },
+  {
+   "ref": "20261203-0744-node-modules-absent-des",
+   "sorte": "idee",
+   "titre": "node_modules absent des bacs ArchiForge",
+   "resume": "Comme pour AM-17, le bac n'a pas de node_modules : les tests qui chargent typescript échouent tant qu'on ne copie pas node_modules depuis C:/jgr/archimetrics. ArchiForge pourrait le préparer à la création du bac."
+  },
+  {
+   "ref": "20261203-0744-seuil-de-ligne-longue-po",
+   "sorte": "idee",
+   "titre": "Seuil de ligne longue pour les tests du cockpit",
+   "resume": "archiforge:test/cockpit-ui.test.js est écarté pour une ligne de plus de 1 000 caractères alors qu'il est écrit à la main ; un seuil sur la part de lignes longues plutôt que sur une seule ligne éviterait cette exclusion."
+  },
+  {
+   "ref": "20261203-0810-forme-du-json-de-paquet",
+   "sorte": "idee",
+   "titre": "Forme du --json de paquet avec --lot",
+   "resume": "Avec --lot, `paquet --json` rend { requete, fiche, references_introuvables, pack } au lieu du manifeste seul : un consommateur (ArchiForge) devra lire `pack`. À confirmer ou à remplacer par une option dédiée."
+  },
+  {
+   "ref": "20261203-0810-la-fiche-du-lot-elle-mem",
+   "sorte": "idee",
+   "titre": "La fiche du lot elle-même n'est pas prise d'office",
+   "resume": "La fiche du lot remonte par la recherche (rangs 1, 3, 5 sur AM-19) mais n'est pas prise d'office comme ses références ; à décider pour la remesure."
+  },
+  {
+   "ref": "20261203-0810-references-de-la-fiche-f",
+   "sorte": "idee",
+   "titre": "Références de la fiche : filtrer les faux chemins",
+   "resume": "Sur la fiche AM-19, `lot/AM-17` (une branche), `src/contexte/` (un dossier) et des noms de fichiers sans dossier (`recherche.md`) sont signalés introuvables. Un dossier pourrait désigner l'en-tête de ses fichiers, un nom seul pourrait être cherché par suffixe de chemin."
+  },
+  {
+   "ref": "20261203-0906-cout-reel-du-json-de-con",
+   "sorte": "idee",
+   "titre": "Coût réel du JSON de contexte au-delà de sa part de budget",
+   "resume": "contexte compte les textes (jetons.total 1 991) mais le JSON joint coûte 4 184 jetons estimés pour --budget 2000 (M4) ; compter l'enveloppe ou fournir une sortie compacte."
+  },
+  {
+   "ref": "20261203-0906-project-id-d-un-depot-li",
+   "sorte": "idee",
+   "titre": "project_id d'un dépôt lié sans package.json dépend du nom du dossier",
+   "resume": "Rejeu M3 d'AM-21 : git:M3-archirouteur contre git:M3-archirouteur-bis ; le manifeste n'est rejouable qu'à chemin égal. Prendre le nom du dépôt d'origine (remote, ou nom passé à --depot)."
+  },
+  {
+   "ref": "20261203-0906-reference-de-chemin-sans",
+   "sorte": "idee",
+   "titre": "Référence de chemin sans lignes : plus que l'en-tête",
+   "resume": "src/cockpit/gestes.js cité sans lignes n'apporte que ses imports (1-20) ; prendre au moins les déclarations exportées (M4 I3)."
+  },
+  {
+   "ref": "20261203-0906-reference-vue-a-b-introu",
+   "sorte": "idee",
+   "titre": "Référence .vue:a-b introuvable dans le paquet",
+   "resume": "AF-94 cite ui/src/composants/VueLot.vue:148-150 ; aucun passage ne recoupe ces lignes (passages .vue 30-51, 103-123…). Le découpage des .vue laisse des trous."
+  },
+  {
+   "ref": "20261203-0906-script-npm-controle-abse",
+   "sorte": "idee",
+   "titre": "Script npm « controle » absent d'ArchiMetrics",
+   "resume": "Les consignes de session demandent npm run controle (AF-83) ; package.json d'ArchiMetrics n'a que test et self."
+  },
+  {
+   "ref": "20261203-1004-epurer-composant-titre",
+   "sorte": "idee",
+   "titre": "Epurer composant 'titre'",
+   "resume": "Dans la vue lot, les mentions qui font bouger la taille du composant titre de la colonne de droite (ex: session AF-99-20261203-085942.jsonl · en cours depuis 2 min / 60 min ;;; État : en_session · session de l'agent en cours (historique sans ligne archiforge.fin) · fiche accepté…"
+  },
+  {
+   "ref": "20261203-1008-build-de-la-page-impossi",
+   "sorte": "idee",
+   "titre": "Build de la page impossible dans un bac sans réseau",
+   "resume": "ui/node_modules est absent des worktrees de bac ; npm --prefix ui run build échoue sans npm install (réseau). Réutiliser les node_modules du dépôt principal permettrait de construire la page dans le bac."
+  },
+  {
+   "ref": "20261203-1008-exports-inutilises-de-do",
+   "sorte": "idee",
+   "titre": "Exports inutilisés de documents.js",
+   "resume": "reduirePassage, reduirePaquet, exclusParMotif et DELAI_DOCUMENTS_MS sont exportés sans être utilisés ailleurs (+4 exports inutilisés dans archimetrics diff)."
+  },
+  {
+   "ref": "20261203-1008-requete-de-recherche-com",
+   "sorte": "idee",
+   "titre": "Requête de recherche commençant par un tiret",
+   "resume": "chercherDocuments passe la requête comme un seul argument ; si elle commence par « - », la CLI d'ArchiMetrics peut la lire comme une option. Un séparateur « -- » côté ArchiMetrics ou un refus côté ArchiForge réglerait le cas."
+  },
+  {
+   "ref": "20261203-1013-livrer-bloque-par-une-co",
+   "sorte": "idee",
+   "titre": "Livrer bloqué par une copie non propre : afficher les entrées et bouton « Ranger la copie »",
+   "resume": "Constat (2026-12-03) : « Valider et livrer » s'arrête au pas `livrer` sur « copie de travail de C:\\jgr\\archiforge non propre (1 entrée(s)) : rien n'est exécuté » (`src/cockpit/gestes.js:157-158`, `conditionsFusion`). L'entrée est `donnees/priorite.json`, changé à la main (`JGrim…"
+  },
+  {
+   "ref": "20261203-1024-retrospectives-via-menu",
+   "sorte": "idee",
+   "titre": "Retrospectives via menu",
+   "resume": "Dans le rail de modules de gauche, ajouter dans \"Journal\" les retrospectives. Ajouter un bouton \"retrospective\" qui lance une retro."
+  },
+  {
+   "ref": "20261203-1025-pas-de-commit-par-idee",
+   "sorte": "idee",
+   "titre": "Pas de commit par idée",
+   "resume": "On enlève le commit sur les idées, de toute façon le dossier /idees est ignoré par git"
+  },
+  {
+   "ref": "20261203-1029-appliquer-idee-rattacher",
+   "sorte": "idee",
+   "titre": "Appliquer idee rattacher au stock de doublons",
+   "resume": "Familles « script npm controle » (0007, 0034, 0045, 0055, 0113, 0346, 0348, 0744, 0810, 0906) et « node_modules des bacs » (0007 ×2, 0016, 0034, 0035, 0045, 0346, 0348, 0404, 0405, 0744) : `archi idee rattacher <id> --a <id>` à passer par l'auteur (F-35, point 3)."
+  },
+  {
+   "ref": "20261203-1029-faux-positifs-des-titres",
+   "sorte": "idee",
+   "titre": "Faux positifs des titres courts au voisinage",
+   "resume": "Avec le seuil de 0,6 sur la part des mots du titre, un titre de deux mots (« Agent idées ») a des voisines à 1,0 sans rapport. On pourrait exiger au moins deux mots communs du titre ; mesure à refaire sur idees/."
+  },
+  {
+   "ref": "20261203-1029-script-npm-controle-abse",
+   "sorte": "idee",
+   "titre": "Script npm controle absent du dépôt archi",
+   "resume": "Les consignes de session demandent `npm run controle` (AF-83), mais le package.json d'archi n'a que `test` et `status`."
+  },
+  {
+   "ref": "20261203-1036-recompter-les-commandes",
+   "sorte": "idee",
+   "titre": "Recompter les commandes du § Journal des idées du README",
+   "resume": "Le README annonçait « Huit commandes » alors que F-35 avait ajouté rattacher ; F-36 l'a passé à « Neuf » sans recompter toute la liste."
+  },
+  {
+   "ref": "20261203-1043-page-plans",
+   "sorte": "idee",
+   "titre": "Page plans",
+   "resume": "La page plan doit devenir plus importante. Un plan regroupe plusieurs tickets liés à réaliser dans un ordre choisi. Quand lot en cours, vision minimale avec un seul bouton / textarea pour éventuelle question posée par l'agent, loupiotte et dernier message de l'agent. Lien vers l…"
+  },
+  {
+   "ref": "20261203-1046-attendu-de-priorite-test",
+   "sorte": "idee",
+   "titre": "Attendu de priorite.test.js à réaligner sur donnees/priorite.json",
+   "resume": "Depuis 1b1db08 (priorité : JGrimbert/archimetrics#2), le test du réglage versionné attend encore JGrimbert/Archi#3 et son registre de test ne connaît pas archimetrics ; npm test échoue sur main."
+  },
+  {
+   "ref": "20261203-1057-fusion-de-f-37-les-idees",
+   "sorte": "idee",
+   "titre": "Fusion de F-37 : les idées disparaissent du disque de la copie principale",
+   "resume": "Fusionner un commit qui fait git rm --cached idees supprime les fichiers idees/ de la copie de travail qui fusionne ; il faut les sauvegarder avant, ou les restaurer après (git restore --source=ORIG_HEAD --worktree -- idees), puis refaire git rm -r --cached idees pour les idées …"
+  },
+  {
+   "ref": "20261203-1057-run-clore-commit-commite",
+   "sorte": "idee",
+   "titre": "run clore --commit : commiterFichiers peut rendre null",
+   "resume": "commiterFichiers rend désormais null si tous les fichiers sont ignorés ; clore.mjs passe ce résultat tel quel à ligneCommit, ce qui afficherait « commit null ». Cela n'arrive pas aujourd'hui (lots/, runs/ et la roadmap sont suivis) ; passer par commitSi éviterait le cas. - `scri…"
+  },
+  {
+   "ref": "20261203-1106-creer-idees-dans-la-cons",
+   "sorte": "idee",
+   "titre": "Creer idées dans la console",
+   "resume": "On doit pouvoir créer facilement une nouvelle idée depuis la console globale. Le programme détermine une contextualisation basique. .. Quand on rentre dans la console depuis une page genre lot, il apparait un label \"Lot#56 AF-54\" avec une croix pour le supprimer, entouré d'une l…"
+  },
+  {
+   "ref": "20261203-1331-suivi-tokens-et-temps",
+   "sorte": "idee",
+   "titre": "Suivi tokens et temps",
+   "resume": "De l'idée jusqu'au lot livré, il faut comptabiliser tous les temps et tokens engagés"
+  },
+  {
+   "ref": "20261203-1338-refus-idee-voisine-au-co",
+   "sorte": "idee",
+   "titre": "Refus idée voisine au cockpit : enchaîner sur rattacher ou noter quand même",
+   "resume": "Au cockpit, « Noter une idée » (geste `idee-noter`, depuis une fiche de lot) appelle `archi idee ajouter <f> --titre <t> --projet <p> --commit` sans option de voisinage (F-35). Quand une voisine dépasse le seuil (0,6), archi refuse (« rien n'est écrit ; --malgre <id,…>, --rattac…"
+  },
+  {
+   "ref": "20261203-1716-bulles-des-sous-agents-d",
+   "sorte": "idee",
+   "titre": "Bulles des sous-agents dans le rang « Agent » de la colonne unique",
+   "resume": "La fiche dit « la bulle du dernier message de l'agent, seule » ; les bulles des sous-agents (AF-89) et les puces de profils (AF-90) ont été gardées sous elle. À confirmer ou à retirer dans une fiche suivante. - `ui/src/composants/lot/ResumeSession.vue:73` En passant l'onglet en …"
+  },
+  {
+   "ref": "20261203-1832-retirer-les-regles-css-a",
+   "sorte": "idee",
+   "titre": "Retirer les règles CSS .af-cadre__sous-taches devenues inutilisées",
+   "resume": "Le tableau « Sous-tâches » de PageCadre.vue est remplacé par la liste « Étapes du plan » ; les règles .af-cadre__sous-taches de style.css ne servent plus. - `ui/src/style.css#af-cadre__sous-taches` En remplaçant le tableau par la liste des étapes (AF-106), j'ai laissé les ancien…"
+  },
+  {
+   "ref": "20261204-0956-af-120-archiforge-doit-i",
+   "sorte": "idee",
+   "titre": "AF-120 : ArchiForge doit ignorer runs/*.suites.json dans sa lecture des journaux",
+   "resume": "C:/jgr/archiforge/src/sources/archi.js:206 liste tous les runs/*.json et les passe à lireJournal ; les nouveaux fichiers runs/<run>.suites.json (F-46) y seront lus comme des journaux et produiront des erreurs au cockpit. À filtrer dans AF-120, comme archi le fait désormais dans …"
+  },
+  {
+   "ref": "20261204-1041-aiguillage-en-double-de",
+   "sorte": "idee",
+   "titre": "Aiguillage en double de « lot cadre » dans archi.mjs",
+   "resume": "Deux branches `cmd === 'lot' && argv[0] === 'cadre'` se suivent (verifier-lots.mjs puis lot.mjs) ; la seconde est inatteignable. Les lignes d'aide `archi lot cadre` sont aussi en double. - `scripts/archi.mjs:105` - `scripts/archi.mjs:18` En ajoutant l'aide d'archi decision, j'ai…"
+  },
+  {
+   "ref": "20261204-1201-argument-de-vente-cout-e",
+   "sorte": "idee",
+   "titre": "Argument de vente : coût en jetons du pilotage autonome par ArchiForge",
+   "resume": "Pilotage par ArchiForge (outils déterministes, sessions CLI à ~30 k de socle) contre pilotage par un agent dans l'application de bureau (~70 k de socle, ~25 % du coût du pilotage d'après la rétro n° 3). À chiffrer proprement avec archi conso --comparer (F-49) avant de s'en servi…"
+  },
+  {
+   "ref": "20261204-2050-archi-usecase-lier-plan",
+   "sorte": "idee",
+   "titre": "archi usecase lier --plan refuse un plan de donnees/plans/",
+   "resume": "estPlan n'admet que lots/<ref>.md de type cadre ; le geste composé « Accepter et rattacher » d'AF-114 lance archi usecase lier <UC> --plan <projet>-<id>, qui sera refusé (référence inconnue pour plans). - `src/cockpit/usages.js#planAccepterRattacher` En construisant le geste com…"
+  },
+  {
+   "ref": "20261205-1241-qwen-4",
+   "sorte": "idee",
+   "titre": "Qwen 4",
+   "resume": "Je souhaite accélérer la mise en œuvre d'ArchiForge en exploitant les dernières évolutions des modèles LLM, notamment Qwen4 d'Alibaba. ArchiForge doit progressivement devenir un environnement intelligent de développement et de pilotage de projets logiciels, capable de mobiliser …"
+  },
+  {
+   "ref": "20261205-1250-verification-outils-du-d",
+   "sorte": "idee",
+   "titre": "Vérification : outils du dépôt absents du bac, typecheck ko selon le PATH",
+   "resume": "**Constat (2026-12-05, AF-114).** Lancé hors du cockpit, `archi verify AF-114` a rendu ko : `npm run typecheck` a échoué dans le bac `archiforge-bacs/AF-114-…` avec « Cannot find module …\\AppData\\Roaming\\npm\\node_modules\\typescript\\bin\\tsc ». Le bac n'a pas de `node_modules` : `…"
+  },
+  {
+   "ref": "20261205-1427-regrouper-les-idees-en-p",
+   "sorte": "idee",
+   "titre": "Regrouper les idées en plans par un LLM local (doublons, voisines)",
+   "resume": "Créer une fonctionnalité pour les idées qui lance un LLM local pour regrouper les idées en plan (traite les doublons et fusionne les voisines)... + il faut utiliser les outils de archiforge (grappes, etc), ou en créer (scripts) pour satisfaire ce genre de besoin."
+  },
+  {
+   "ref": "20261205-1431-use-cases-noter-une-idee",
+   "sorte": "idee",
+   "titre": "Use-cases « noter une idée » et « noter un use-case », recherche des lots liés par LLM local",
+   "resume": "À lancer comme nouveau plan dès que le plan archi-issue-3 est terminé. Créer les use-cases « l'utilisateur note une idée » et « l'utilisateur note un use-case », puis suivre et enrichir ces use-cases. Dans « l'utilisateur note un use-case », spécifier un effet attendu : le LLM l…"
+  },
+  {
+   "ref": "20261205-1450-preparer-un-plan-voisine",
+   "sorte": "idee",
+   "titre": "Préparer un plan : voisines hors sujet, identifier d'abord les modules concernés par chaque idée",
+   "resume": "Les propositions automatiques de « préparer un plan » (idée active et ses voisines) sont hors sujet. Cas du 2026-12-05 : pour l'idée 20261205-1431-use-cases-noter-une-idee, les voisines proposées (Qwen 4, typecheck du bac, aiguillage de « lot cadre », runs/*.suites.json, fusion …"
+  },
+  {
+   "ref": "20261205-1529-idee-notee-affichee-deux",
+   "sorte": "idee",
+   "titre": "« Idée notée » affichée deux fois après « Noter » d'une proposition avec voisines",
+   "resume": "Après idee-noter-brouillon écrit d'office avec --malgre, la console montre la ligne « Idée notée : <id> » de la saisie (AF-78) et l'encadré « Idée notée <id> » des voisines signalées. - `ui/src/composants/OngletConsole.vue:186` En montant VoisinesSignalees.vue sous la saisie, j'…"
+  }
+ ]
+}

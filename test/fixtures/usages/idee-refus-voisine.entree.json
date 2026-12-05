@@ -1,0 +1,35 @@
+{
+ "schema": "archiforge.liens-locaux/1",
+ "sens": "idee",
+ "source": {
+  "id": "20261203-1338-refus-idee-voisine-au-co",
+  "titre": "Refus idée voisine au cockpit : enchaîner sur rattacher ou noter quand même",
+  "texte": "Au cockpit, « Noter une idée » (geste `idee-noter`, depuis une fiche de lot) appelle `archi idee ajouter <f> --titre\n<t> --projet <p> --commit` sans option de voisinage (F-35). Quand une voisine dépasse le seuil (0,6), archi refuse\n(« rien n'est écrit ; --malgre <id,…>, --rattacher <id> ou --si-voisine rattacher ») et le cockpit affiche le refus\nbrut : l'auteur reste bloqué, sans geste pour continuer, et le texte saisi n'est repris nulle part.\n\n- [CONSTAT `C:/jgr/archiforge/src/cockpit/idees.js:361-365`] `planIdeeNoter` : aucun `--malgre` ni `--rattacher`.\n- [CONSTAT `C:/jgr/archiforge/src/cockpit/idees.js:243-261`] même chose pour `idee-noter-brouillon`.\n- [CONSTAT `scripts/idee-voisinage.mjs:62-64`] le refus liste les voisines (`id · titre · score`), une par ligne.\n- Exemple du 2026-12-03 : texte d'AF-81 (« voir le prompt envoyé dans l'onglet session ») refusé sur\n  « Rétro AF-26 et chemins de résolution » (0,6), faux positif ; la bonne cible aurait été l'idée d'AF-72.\n\nRésolution proposée : sur ce refus, le cockpit enchaîne avec un choix, le texte saisi conservé :\n1. un bouton « Rattacher à <titre> » par voisine listée (`--rattacher <id>`) ;\n2. « Noter quand même » (`--malgre <ids>`) ;\n3. « Rattacher à une autre idée » (sélecteur d'idée, `--rattacher <id>`).\nLe plus simple côté archi : une sortie lisible par machine du refus (`--json`, ou code de sortie dédié et voisines\nsur stderr) pour que le cockpit n'analyse pas le texte. Périmètre probable : `src/cockpit/idees.js`, la vue du\ngeste dans `ui/`, `test/**`, `docs/cockpit.md` ; côté archi, éventuellement `scripts/idee.mjs` (sortie du refus)."
+ },
+ "candidats": [
+  {
+   "ref": "cas-noter-une-idee",
+   "sorte": "cas",
+   "titre": "L'utilisateur note une idée",
+   "resume": "Depuis la console ou le cockpit, l'utilisateur note une idée, une remarque, un constat ou une question ; archi cherche les voisines pour éviter un doublon ; le LLM local cherche ensuite les cas d'usage concernés."
+  },
+  {
+   "ref": "cas-noter-un-cas",
+   "sorte": "cas",
+   "titre": "L'utilisateur note un use-case",
+   "resume": "L'utilisateur décrit un cas d'usage d'ArchiForge et le lie à un plan ; le LLM local cherche dans les idées vivantes et les lots ouverts ceux qui concernent ce cas."
+  },
+  {
+   "ref": "cas-exporter-facture",
+   "sorte": "cas",
+   "titre": "Le client exporte sa facture en PDF",
+   "resume": "Depuis son espace client, le client télécharge la facture du mois au format PDF, avec le logo et la TVA."
+  },
+  {
+   "ref": "cas-theme-sombre",
+   "sorte": "cas",
+   "titre": "Le lecteur choisit le thème sombre de l'application mobile",
+   "resume": "Dans les réglages de l'application mobile, le lecteur bascule entre thème clair et sombre ; le choix est gardé."
+  }
+ ]
+}

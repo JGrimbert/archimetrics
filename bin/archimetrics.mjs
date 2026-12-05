@@ -27,6 +27,9 @@
 //   archimetrics idees-synthese <dossier.json | -> [--json] [--model m] | --banc <dossier>   avis du LLM local (Ollama, jamais
 //                          distant) sur un dossier d'idées voisines (archi.idee-dossier/1) : verdicts par paire, groupe, texte
 //                          fusionné (archimetrics.idees-synthese/1) ; code 3 si indisponible ou invalide (src/idees/cli.mjs)
+//   archimetrics usages-concernes <entree.json | -> [--json] [--model m] | --banc <dossier>   candidats (cas d'usage, idées,
+//                          lots) concernés par une idée ou un cas selon le LLM local, chacun avec sa raison
+//                          (archiforge.liens-locaux/1 → archimetrics.usages-concernes/1) ; code 3 si repli (src/usages/cli.mjs)
 // Options : --no-git (sans points chauds) ; --summary <fichier> (compte rendu Markdown du check, ex. $GITHUB_STEP_SUMMARY).
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -56,6 +59,7 @@ if (cmd === 'paquet') process.exit(runPaquet(argv))
 if (cmd === 'diff') process.exit((await import('../src/diff-cli.mjs')).runDiff(argv, opt))
 if (cmd === 'review') process.exit(await (await import('../src/review/cli.mjs')).runReview(argv))
 if (cmd === 'idees-synthese') process.exit(await (await import('../src/idees/cli.mjs')).runIdeesSynthese(argv))
+if (cmd === 'usages-concernes') process.exit(await (await import('../src/usages/cli.mjs')).runUsagesConcernes(argv))
 if (cmd === 'contexte')process.exit((await import('../src/contexte/cli.mjs')).runContexte(argv))
 if (cmd === 'claude-md') process.exit((await import('../src/contexte/cli.mjs')).runClaudeMd(argv))
 
