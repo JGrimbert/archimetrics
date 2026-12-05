@@ -97,6 +97,7 @@ test('fenêtre de contexte réglée sur la taille du prompt (num_ctx envoyé à 
   await lancer([IDEE, '--json'], fetch)
   await lancer([`${DIR}cas-noter-une-idee-100.entree.json`, '--json'], fetch)
   assert.equal(corps[0].options.num_ctx, 4096)
+  assert.equal(corps[0].options.num_predict, 1536, 'sortie bornée (boucle du modèle constatée au banc)')
   assert.ok(corps[1].options.num_ctx >= 12288, `num_ctx ${corps[1].options.num_ctx}`)
   assert.equal(corps[1].options.num_ctx % 4096, 0)
 })

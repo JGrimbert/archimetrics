@@ -25,12 +25,15 @@ archimetrics usages-concernes --banc test/fixtures/usages/ [--json] [--model <m>
    `ref · titre · resume` par candidat ; consigne : « même besoin ou même code ; un mot commun ne suffit pas ».
 3. Fenêtre de contexte : Ollama tronque **sans le dire** un prompt plus long que sa fenêtre (4 096 jetons par défaut,
    constaté le 2026-12-05 par `/api/ps`). `num_ctx` est donc réglé d'après la taille du prompt (≈ 3 caractères par
-   jeton + 1 024), par paliers de 4 096, entre 4 096 et 32 768. Une liste de 100 candidats demande ~16 k jetons.
+   jeton + 1 024), par paliers de 4 096, entre 4 096 et 32 768. Une liste de 100 candidats demande 12 288 jetons.
 4. Appel `completeJson` (schéma `REPONSE` passé à Ollama, contrôle des refs, réessais), puis sortie triée dans l'ordre
    du modèle (le plus concerné d'abord), coupée à 10 propositions.
 
 ## Limites
 
+- **Boucle du modèle** : au banc du 2026-12-05, sur deux fixtures de sens `idee` à 4 candidats, le modèle a écrit une
+  `raison` sans fin (plus de 300 s, puis `fetch failed`). La sortie est bornée à 1 536 jetons (`num_predict`,
+  `src/usages/cli.mjs`) : la réponse coupée est rejetée (JSON illisible), réessayée, puis rendue `invalide` (code 3).
 - Le modèle de 4 B paramètres juge sur les titres et résumés : un résumé pauvre donne un avis pauvre. Les `modules`
   d'AF-132 sont la piste pour fonder l'avis sur le code.
 - L'ordre des propositions est celui du modèle, sans score ; il n'est pas vérifié.

@@ -16,6 +16,9 @@ import { erreursEntree } from './schema.mjs'
 // Le modèle par défaut de D-007 (celui de `review` et d'`idees-synthese`).
 export const DEFAULT_MODEL = 'qwen3:4b-instruct-2507-q4_K_M'
 
+// Sortie bornée : sans borne, le modèle a tourné plus de 300 s sur une fixture à 4 candidats (banc du 2026-12-05).
+export const REPONSE_MAX_JETONS = 1536
+
 const OPTIONS = {
   json: { type: 'boolean', default: false },
   model: { type: 'string', default: DEFAULT_MODEL },
@@ -30,7 +33,7 @@ class UsageError extends Error {}
 
 /** Le fournisseur de la sous-commande : Ollama local, sans autorisation distante possible. */
 export function fournisseur(o, { fetch } = {}, numCtx = CONTEXTE_MIN) {
-  const spec = { type: 'ollama', model: o.model, timeoutMs: Number(o.delai), options: { num_ctx: numCtx } }
+  const spec = { type: 'ollama', model: o.model, timeoutMs: Number(o.delai), options: { num_ctx: numCtx, num_predict: REPONSE_MAX_JETONS } }
   return createProvider(spec, { allowRemote: false, fetch })
 }
 
